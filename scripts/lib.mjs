@@ -84,7 +84,7 @@ export function parseIcs(ics) {
     const info = Object.fromEntries((v('DESCRIPTION')?.w ?? '').split(/\\n|<br\s*\/?>/i).map(r => tekst(schoon(r)).match(/^(organisator|tel|mail|web|uren|disciplines?)\s*:\s*(.+)$/i)).filter(Boolean).map(r => [r[1].toLowerCase(), r[2]]));
     const m = naam.match(/^\[([^\]]+)\]\s*(.*)$/);
     uit.push({ id: 'eigen-' + v('UID')?.w.replace(/[^\w-]/g, '').slice(0, 40) + '-' + s.dag, titel: m?.[2] || naam, start: s.dag, uur: s.uur,
-      eind: e && e.dag > s.dag ? e.dag : undefined, plaats: schoon(v('LOCATION')?.w) || undefined,
+            eind: e && e.dag > s.dag ? e.dag : undefined, ...(l => l ? { plaats: l.match(/\b\d{4,5}(?: ?[A-Z]{2}\b)? +([^,\d]+)/)?.[1].trim() ?? l, adres: /\d/.test(l) ? l : undefined } : {})(schoon(v('LOCATION')?.w)),
       type: m?.[1] ?? 'Schieting', organisator: info.organisator, tel: info.tel, mail: info.mail, uren: info.uren, discipline: info.disciplines ?? info.discipline, url: info.web ?? v('URL')?.w });
   }
   return { events: uit, waarschuwing };
