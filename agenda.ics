@@ -22,17 +22,4 @@ TZOFFSETTO:+0100
 TZNAME:CET
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:eigen-tmg7omgsotqejdmh6m7bfevmlcgooglecom-2027-05-08@kleiduif.be
-DTSTAMP:20261225T224112Z
-SUMMARY:TEST Weideschieting Heers
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270510
-LOCATION:Dorpsstraat 1\, 3870 Heers
-DESCRIPTION:Weideschieting\nOrganisator: Kleiduif.be (test)\nUren: zaterd
- ag 13.30 tot 18 uur\, zondag 9 tot 18 uur\nDit is een test. Barbecue van
- af 12 uur\, inschrijven tot 16 uur.\nAffiche: https://www.kleiduif.be/da
- ta/affiches/c9b5e044-7996-48d7-ae63-88819e0a80ed.jpg\nControleer de datu
- m bij de organisator.
-END:VEVENT
 END:VCALENDAR

@@ -1,19 +1,4 @@
 {
  "fbtc": [],
- "eigen": [
-  {
-   "id": "eigen-tmg7omgsotqejdmh6m7bfevmlcgooglecom-2027-05-08",
-   "titel": "TEST Weideschieting Heers",
-   "start": "2027-05-08",
-   "eind": "2027-05-09",
-   "plaats": "Heers",
-   "adres": "Dorpsstraat 1, 3870 Heers",
-   "type": "Weideschieting",
-   "organisator": "Kleiduif.be (test)",
-   "uren": "zaterdag 13.30 tot 18 uur, zondag 9 tot 18 uur",
-   "discipline": "Compak",
-   "affiche": "c9b5e044-7996-48d7-ae63-88819e0a80ed.jpg",
-   "opmerking": "Dit is een test. Barbecue vanaf 12 uur, inschrijven tot 16 uur."
-  }
- ]
+ "eigen": []
 }
