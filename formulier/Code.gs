@@ -2,9 +2,10 @@
  * Kleiduif.be: schietingen ontvangen, goedkeuren en in de Google Agenda zetten.
  * Plak dit in een nieuw project op script.google.com. Zie LEESMIJ.md.
  */
-const AGENDA_ID = 'PLAK-HIER-DE-AGENDA-ID';   // Instellingen van de agenda > Agenda integreren > Agenda-ID
+const AGENDA_ID = '44865c3fd05795b6b62e5acbafde179bcf5d9a774a07cb2fc78a61fa944a1afb@group.calendar.google.com';   // Instellingen van de agenda > Agenda integreren > Agenda-ID
 const MELD_AAN = 'info@kleiduif.be';          // Hier komt elke aanvraag toe
 const VELDEN = { naam: 100, type: 20, disciplines: 150, start: 10, eind: 10, uren: 100, organisator: 100, adres: 200, tel: 40, web: 300, indiener: 150 };
+const SITE = 'https://www.kleiduif.be/';
 const MAP = 'Kleiduif affiches';                  // Map in Google Drive, wordt vanzelf gemaakt
 const SOORTEN = ['Weideschieting', 'Wedstrijd', 'Clubdag', 'Initiatie'];
 const DATUM = /^\d{4}-\d\d-\d\d$/;
@@ -13,6 +14,7 @@ function doPost(e) {
   const antwoord = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   try {
     const ruw = JSON.parse(e.postData.contents);
+    if (ruw.actie) return antwoord(behandel(ruw)); // goedkeuren of weigeren vanop de site
     if (ruw.fax) return antwoord({ ok: true }); // robot
     const g = nakijken(ruw);
     if (!g) return antwoord({ ok: false });
@@ -30,7 +32,7 @@ function doPost(e) {
     const bestand = affiche ? map().createFile(affiche) : null;
     p.setProperty('s_' + id, JSON.stringify({ g: g, op: Date.now(), f: bestand ? bestand.getId() : '', n: bestand ? affiche.getName() : '' }));
     try { MailApp.sendEmail({ to: MELD_AAN, replyTo: g.indiener, name: 'Kleiduif.be', subject: 'Nieuwe schieting: ' + g.naam, attachments: affiche ? [affiche] : [],
-      body: overzicht(g) + (affiche ? '\n\nDe affiche zit in de bijlage.' : '\n\nGeen affiche meegestuurd.') + '\n\nGoedkeuren of weigeren:\n' + ScriptApp.getService().getUrl() + '?id=' + id + '\n\nDeel deze link met niemand.' });
+      body: overzicht(g) + (affiche ? '\n\nDe affiche zit in de bijlage.' : '\n\nGeen affiche meegestuurd.') + '\n\nGoedkeuren of weigeren:\n' + SITE + '#goedkeuren=' + id + '\n\nDeel deze link met niemand.' });
     } catch (fout) { p.deleteProperty('s_' + id); if (bestand) weg(bestand.getId()); throw fout; } // dan valt de site terug op e-mail
     return antwoord({ ok: true });
   } catch (fout) { console.error(fout); return antwoord({ ok: false }); }
@@ -61,7 +63,17 @@ function overzicht(g) {
     ['Organisator', g.organisator], ['Tel', g.tel], ['Web', g.web], ['Ingediend door', g.indiener]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
 }
 
-// De link in de mail toont enkel de gegevens. Pas de knop beslist, zodat een mailscanner niets kan goedkeuren.
+// Vraagt een aanvraag op of beslist erover. Enkel wie de link uit de mail heeft, kent de code.
+function behandel(r) {
+  const id = String(r.id || ''), ruw = /^[\w-]{36}$/.test(id) && PropertiesService.getScriptProperties().getProperty('s_' + id);
+  if (!ruw) return { ok: true, klaar: true };
+  if (r.actie === 'beslis') { const t = beslis(id, r.ja === true); return { ok: true, tekst: t }; }
+  const s = JSON.parse(ruw), uit = { ok: true, tekst: overzicht(s.g), pdf: /pdf$/.test(s.n) };
+  if (s.n && !uit.pdf) try { uit.affiche = Utilities.base64Encode(DriveApp.getFileById(s.f).getBlob().getBytes()); } catch (fout) { console.error(fout); }
+  return uit;
+}
+
+// Reserve, voor wie de link van het script zelf opent. De link toont enkel de gegevens. Pas de knop beslist, zodat een mailscanner niets kan goedkeuren.
 function doGet(e) {
   // De site haalt hier goedgekeurde affiches op. Al de rest blijft verborgen.
   if (e.parameter && e.parameter.affiche) {

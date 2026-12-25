@@ -295,3 +295,30 @@ if (!rustig) {
   let eerder = ''; try { eerder = localStorage.getItem('stil'); } catch { /* geen opslag */ }
   if (eerder) setTimeout(() => zet(true), 2600);
 }
+
+// Beheer: de link in de aanvraagmail opent hier de aanvraag, met goedkeuren of weigeren
+async function toonAanvraag() {
+  const id = location.hash.match(/^#goedkeuren=([\w-]{36})$/)?.[1];
+  if (!id) return;
+  history.replaceState(null, '', location.pathname);
+  await formulierAdres;
+  const v = document.createElement('dialog'); v.id = 'aanvraag'; v.setAttribute('aria-labelledby', 'aanvraagkop');
+  v.innerHTML = '<h2 id="aanvraagkop" tabindex="-1">Aanvraag nakijken</h2><div id="aanvraaginhoud"></div><p id="aanvraagmelding" role="status">Even geduld…</p><p class="acties" hidden><button class="knop" data-ja="1" type="button">Goedkeuren</button><button class="knop lijn" data-ja="" type="button">Weigeren</button></p><button class="knop lijn klein" id="aanvraagsluit" type="button">Sluiten</button>';
+  document.body.append(v); v.showModal(); $('aanvraagkop').focus();
+  const zeg = t => { $('aanvraagmelding').textContent = t; }, knoppen = v.querySelector('.acties');
+  const vraag = async o => { const r = await (await fetch(formUrl, { method: 'POST', body: JSON.stringify({ id, ...o }) })).json(); if (!r.ok) throw 0; return r; };
+  $('aanvraagsluit').addEventListener('click', () => v.close()); v.addEventListener('close', () => v.remove());
+  try {
+    const r = await vraag({ actie: 'bekijk' });
+    if (r.klaar) return zeg('Deze aanvraag is al behandeld, of de link is verlopen.');
+    $('aanvraaginhoud').innerHTML = `<dl>${r.tekst.split('\n').map(x => x.match(/^([^:]+): (.*)$/)).filter(Boolean).map(m => `<div><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></div>`).join('')}</dl>` + (/^[A-Za-z0-9+/=]+$/.test(r.affiche ?? '') ? `<img alt="Meegestuurde affiche" src="data:image/jpeg;base64,${r.affiche}">` : `<p>${r.pdf ? 'De affiche is een pdf. Je vindt ze als bijlage in de mail.' : 'Er is geen affiche meegestuurd.'}</p>`);
+    zeg(''); knoppen.hidden = false;
+  } catch { return zeg('De aanvraag kon niet geladen worden. Open de link in de mail opnieuw.'); }
+  knoppen.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    knoppen.hidden = true; zeg('Even geduld…');
+    try { const r = await vraag({ actie: 'beslis', ja: !!b.dataset.ja }); zeg(r.klaar ? 'Deze aanvraag was al behandeld.' : r.tekst); }
+    catch { zeg('Dat lukte niet zeker. Open de link in de mail opnieuw om te zien of de aanvraag nog openstaat.'); }
+  });
+}
+toonAanvraag(); addEventListener('hashchange', toonAanvraag);

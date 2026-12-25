@@ -135,7 +135,7 @@ export function maakIcs(events, stempel) {
 // Vult het adres aan als de schieting op een bekende stand plaatsvindt
 export const metStand = (events, standen) => events.map(e => {
   const s = standen.find(s => `${e.plaats ?? ''} ${e.adres ?? ''}`.toLowerCase().includes(s.naam.toLowerCase()));
-  return s ? { ...e, stand: s.naam, adres: e.adres ?? (s.adres && `${s.naam}, ${s.adres}`) } : e;
+  return s ? { ...e, stand: s.naam, adres: e.adres ?? (s.adres && `${s.naam}, ${s.adres}`) } : e.id?.startsWith('eigen-') && e.plaats ? { ...e, adres: e.adres ?? e.plaats } : e;
 });
 
 // Affiches uit het formulier heten <code>.jpg of <code>.pdf
