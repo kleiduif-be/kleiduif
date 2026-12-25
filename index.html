@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>Kleiduifschieten in Vlaanderen: kalender, standen en clubs | Kleiduif.be</title>
+<meta name="claude:search" content="Zakelijke website over kleiduifschieten in en rond Vlaanderen, in donker jachtgroen en wit met één oranje accent en een brekende 3D-kleiduif bovenaan. Bezoekers vinden er een schietkalender om op te abonneren, nieuws, een kaart met kleiduifstanden, clubs, officiële wetgeving, een Facebookcommunity en ruimte voor partners.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Schietkalender, kleiduifstanden, clubs en wetgeving voor kleiduifschutters in Vlaanderen. Abonneer je op de kalender in Google Agenda, Apple of Outlook.">
+<meta property="og:title" content="Kleiduif.be">
+<meta property="og:description" content="Schietkalender, standen, clubs en wetgeving voor kleiduifschutters in Vlaanderen.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d2a22">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="merk/icoon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Kleiduif.be nieuws" href="nieuws.xml">
+<link rel="canonical" href="https://www.kleiduif.be/">
+<meta property="og:url" content="https://www.kleiduif.be/">
+<meta property="og:image" content="https://www.kleiduif.be/merk/deelbeeld.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#agenda">Naar de kalender</a>
+<header class="top" id="top">
+  <a class="merk" href="#top"><img src="merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a>
+  <nav class="breed" aria-label="Hoofdmenu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#community">Community</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#disciplines">Disciplines</a><a href="#community">Community</a></nav></details>
+<div class="voortgang" aria-hidden="true"><i></i></div>
+</header>
+<main>
+<div class="hero">
+  <div class="held">
+    <div class="beeld schot" aria-hidden="true">
+      <div class="flits"></div>
+      <div class="laag romp"><img src="beeld/romp-900.webp" srcset="beeld/romp-900.webp 900w, beeld/romp-1300.webp 1300w, beeld/romp-1800.webp 1800w" sizes="(max-width:860px) 100vw, 760px" width="1800" height="1560" alt="" fetchpriority="high"></div>
+      <div class="laag scherven"><img src="beeld/scherven-900.webp" srcset="beeld/scherven-900.webp 900w, beeld/scherven-1300.webp 1300w, beeld/scherven-1800.webp 1800w" sizes="(max-width:860px) 100vw, 760px" width="1800" height="1560" alt=""></div>
+    </div>
+    <button class="pauze" id="pauze" type="button" aria-pressed="false">Pauzeer animaties</button>
+    <canvas class="gruis" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>Kleiduif&shy;schieten in en rond Vlaanderen</h1>
+      <p>Alle schietingen, standen, clubs en regels op één plek. Elke dag bijgewerkt.</p>
+      <p class="acties"><a class="knop" href="#agenda">Bekijk de kalender</a><a class="knop lijn" href="#abonneer">Abonneer je agenda</a></p>
+    </div>
+  </div>
+  <section id="volgende" class="volgende" aria-label="Eerstvolgende schietingen"></section>
+  <noscript><p class="geenjs">De kalender en de kaart hebben JavaScript nodig. Zet het aan in je browser, of vraag je info via <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>.</p></noscript>
+</div>
+
+<section class="band" id="agenda">
+  <div class="kop"><h2>Schietkalender</h2><p id="agendastand"></p></div>
+  <div class="twee">
+    <div>
+      <div class="balk">
+        <label for="zoek">Zoek op naam of plaats</label><input id="zoek" type="search" autocomplete="off">
+        <div id="types" class="types" role="group" aria-label="Soort schieting"></div>
+      </div>
+      <div id="lijst" aria-live="polite"></div>
+    </div>
+    <aside class="abo" id="abonneer">
+      <h3>Zet de kalender in je eigen agenda</h3>
+      <p>Abonneer je één keer. Nieuwe schietingen verschijnen daarna vanzelf in je agenda.</p>
+      <a class="knop" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fwww.kleiduif.be%2Fagenda.ics">Google Agenda</a>
+      <a class="knop licht" href="webcal://www.kleiduif.be/agenda.ics">Apple of Outlook</a>
+      <button class="knop licht" id="kopie" type="button">Kopieer het adres</button>
+      <code>https://www.kleiduif.be/agenda.ics</code>
+      <p class="tip">Google Agenda op je telefoon? Abonneer je eenmalig op een computer, daarna staat de kalender ook in de app.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band grijs" id="indienen">
+  <div class="indien">
+    <div class="kop">
+      <h2>Organiseer je een schieting?</h2>
+      <p>Geef ze hier door. We kijken je gegevens na en zetten ze gratis in de kalender.</p>
+      <p>Heb je een affiche? Mail ze naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a> of stuur ze via <a href="https://m.me/kleiduifpagina">Messenger</a>.</p>
+      <img class="foto" src="beeld/schutter-800.webp" srcset="beeld/schutter-800.webp 800w, beeld/schutter-1500.webp 1500w" sizes="(max-width:940px) 92vw, 460px" width="1500" height="1000" loading="lazy" alt="Kleiduifschutter legt aan op een schietstand, van achteren gezien">
+    </div>
+    <form id="formulier" novalidate>
+      <div class="veld vol"><label for="f-naam">Naam van de schieting</label><input id="f-naam" name="naam" required maxlength="100"></div>
+      <div class="veld"><label for="f-type">Soort</label><select id="f-type" name="type"><option>Weideschieting</option><option>Wedstrijd</option><option>Clubdag</option><option>Initiatie</option></select></div>
+      <div class="veld"><label for="f-disc">Disciplines (niet verplicht)</label><input id="f-disc" name="disciplines" maxlength="150"></div>
+      <div class="veld"><label for="f-start">Datum</label><input id="f-start" name="start" type="date" required></div>
+      <div class="veld"><label for="f-eind">Laatste dag, als het er meer zijn</label><input id="f-eind" name="eind" type="date"></div>
+      <div class="veld"><label for="f-uren">Openingsuren (niet verplicht)</label><input id="f-uren" name="uren" maxlength="100" placeholder="Bijvoorbeeld 9 tot 18 uur"></div>
+      <div class="veld"><label for="f-org">Club of organisator</label><input id="f-org" name="organisator" required maxlength="100"></div>
+      <div class="veld vol"><label for="f-adres">Adres van het terrein</label><input id="f-adres" name="adres" required maxlength="200"></div>
+      <div class="veld"><label for="f-tel">Telefoon, komt op de site (niet verplicht)</label><input id="f-tel" name="tel" type="tel" maxlength="40"></div>
+      <div class="veld"><label for="f-web">Website of Facebookpagina (niet verplicht)</label><input id="f-web" name="web" type="url" pattern="https?://[^ ]+\.[^ ]+" maxlength="300" placeholder="www.jouwclub.be"></div>
+      <div class="veld vol"><label for="f-mail">Jouw e-mailadres (komt niet op de site)</label><input id="f-mail" name="indiener" type="email" autocomplete="email" required maxlength="150"></div>
+      <div class="pot" aria-hidden="true"><label for="f-fax">Niet invullen</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>
+      <div class="veld vol vink"><input id="f-ok" name="akkoord" type="checkbox" required><label for="f-ok">Deze gegevens mogen op Kleiduif.be verschijnen. Lees hoe we ermee omgaan in de <a href="privacy.html">privacyverklaring</a>.</label></div>
+      <div class="vol"><button class="knop" type="submit">Schieting doorgeven</button><p id="f-melding" role="status"></p>
+        <div id="f-klaar" hidden><p>Opent er geen e-mailprogramma? Mail deze gegevens dan zelf naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>.</p><textarea id="f-tekst" readonly rows="7" aria-label="Jouw gegevens"></textarea><p class="acties"><button class="knop lijn klein" id="f-kopie" type="button">Kopieer de gegevens</button><a class="knop lijn klein" id="f-gmail" href="https://mail.google.com/">Open in Gmail</a></p></div></div>
+    </form>
+  </div>
+</section>
+
+<section class="band duo" id="nieuws">
+  <div class="kop"><h2>Nieuws</h2></div>
+  <div class="inhoud">
+  <div id="nieuwslijst" class="nieuwslijst"></div>
+  </div>
+</section>
+
+<figure class="breedbeeld"><img src="beeld/weide-900.webp" srcset="beeld/weide-900.webp 900w, beeld/weide-2048.webp 2048w" sizes="(max-width:700px) 170vw, 100vw" width="2048" height="1000" loading="lazy" alt="Opbouw van een weideschieting: werpmachines vol oranje kleiduiven op een rij, tenten en een groot opvangnet"></figure>
+<section class="band donker" id="standen">
+  <div class="kop"><h2>Vaste kleiduifstanden</h2><p>Kies een stand voor het adres, de route en het weer van de komende dagen. Bel of kijk altijd na of de stand open is voor je vertrekt.</p></div>
+  <div class="kaartvak">
+    <svg id="kaart" viewBox="8 24 566 312" role="group" aria-label="Kaart van België met kleiduifstanden"></svg>
+    <div>
+      <label for="vanaf">Toon eerst wat het dichtst ligt bij</label>
+      <select id="vanaf"></select>
+      <div id="standlijst" class="standlijst"></div>
+    </div>
+  </div>
+  <div id="detail" class="detail" aria-live="polite"></div>
+</section>
+
+<section class="band duo" id="clubs">
+  <div class="kop"><h2>Kleiclubs bij VSK</h2><p id="clubstand"></p></div>
+  <div class="inhoud">
+  <div id="clublijst" class="clublijst"></div>
+  <p class="noot">De contactgegevens van elke club vind je op de <a href="https://www.google.com/maps/d/viewer?mid=19TIXlyeUbutzSpnhLypOFabJN9bxafw">clubkaart van VSK</a>. Er bestaan ook clubs bij <a href="https://www.fros.be">FROS</a> en, in Wallonië, bij <a href="https://clays.urstbf.org">URSTBF</a>.</p>
+  </div>
+</section>
+
+<section class="band grijs duo" id="wetgeving">
+  <div class="kop"><h2>Wetgeving, altijd bij de bron</h2><p>We vatten de wet hier niet samen. Je leest ze in de officiële databank, en wij tonen wanneer de tekst het laatst wijzigde.</p></div>
+  <div class="inhoud">
+  <div class="wetten" id="wetten"></div>
+  <h3>Je sportschutterslicentie bij VSK</h3>
+  <ol class="stappen">
+    <li><b>Voorlopige licentie</b><span>Om te beginnen</span><a href="https://www.sportschieten.be/voorlopige">Hoe aanvragen</a></li>
+    <li><b>Definitieve licentie</b><span>De volgende stap</span><a href="https://www.sportschieten.be/definitieve-1">Hoe aanvragen</a></li>
+    <li><b>Validering</b><span>Elk jaar</span><a href="https://www.sportschieten.be/validering">Hoe valideren</a></li>
+    <li><b>Hernieuwing</b><span>Om de vijf jaar, vraag ze minstens een maand vooraf aan</span><a href="https://www.sportschieten.be/hernieuwing">Hoe hernieuwen</a></li>
+  </ol>
+  <p class="noot">Ben je lid via een andere federatie, volg dan haar procedure. Achtergrond en rechtspraak vind je op <a href="https://www.wapenwet.be/regelgeving">wapenwet.be</a>, de site van de belangenvereniging Wapenunie. Twijfel je over je eigen situatie, vraag het aan je federatie of aan de wapendienst van je provincie.</p>
+  </div>
+</section>
+
+<section class="band" id="disciplines">
+  <div class="kop"><h2>De disciplines</h2><p>De officiële reglementen staan bij <a href="https://www.sportschieten.be/kleischieten">VSK</a>, <a href="https://www.issf-sports.org">ISSF</a> en <a href="https://www.fitasc.com">FITASC</a>.</p></div>
+  <div class="disc">
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 78h200v42H0z"/><path class="b" d="M84 74h32v10H84z"/><path class="v" d="M100 74L38 22M100 74V14M100 74L162 22"/><g class="k"><ellipse cx="38" cy="22" rx="9" ry="4"/><ellipse cx="100" cy="14" rx="9" ry="4"/><ellipse cx="162" cy="22" rx="9" ry="4"/></g><g class="p"><circle cx="40" cy="104" r="5"/><circle cx="70" cy="104" r="5"/><circle cx="100" cy="104" r="5"/><circle cx="130" cy="104" r="5"/><circle cx="160" cy="104" r="5"/></g></svg><h3>Trap</h3><p>Olympisch. De kleiduiven vertrekken uit een bunker voor de schutters, in een richting die je niet vooraf kent.</p></article>
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 58h200v62H0z"/><path class="b" d="M12 22h18v40H12zM170 38h18v24h-18z"/><path class="v" d="M30 28Q110 4 178 26M170 44Q100 4 26 14"/><g class="k"><ellipse cx="104" cy="16" rx="9" ry="4"/><ellipse cx="72" cy="13" rx="9" ry="4"/></g><g class="p"><circle cx="22" cy="72" r="5"/><circle cx="42" cy="90" r="5"/><circle cx="68" cy="102" r="5"/><circle cx="100" cy="106" r="5"/><circle cx="132" cy="102" r="5"/><circle cx="158" cy="90" r="5"/><circle cx="178" cy="72" r="5"/><circle cx="100" cy="70" r="5"/></g></svg><h3>Skeet</h3><p>Olympisch. Twee torens, een links en een rechts, werpen de kleiduiven naar elkaar toe.</p></article>
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 78h200v42H0z"/><path class="b" d="M84 74h32v10H84z"/><path class="v" d="M96 74L70 16M104 74L130 16"/><g class="k"><ellipse cx="70" cy="16" rx="9" ry="4"/><ellipse cx="130" cy="16" rx="9" ry="4"/></g><g class="p"><circle cx="40" cy="104" r="5"/><circle cx="70" cy="104" r="5"/><circle cx="100" cy="104" r="5"/><circle cx="130" cy="104" r="5"/><circle cx="160" cy="104" r="5"/></g></svg><h3>Dubbeltrap</h3><p>Niet meer olympisch. Er vertrekken telkens twee kleiduiven tegelijk.</p></article>
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 84q50-24 100-8t100-14v58H0z"/><path class="t" d="M28 76q-12-18 2-40q14 22 2 40zM150 66q-14-22 2-48q16 26 2 48zM170 66q-10-16 2-34q12 18 2 34z"/><path class="v" d="M48 74Q84 10 134 40M190 58Q130 20 84 52"/><g class="k"><ellipse cx="92" cy="32" rx="9" ry="4"/><ellipse cx="122" cy="38" rx="9" ry="4"/></g><g class="p"><circle cx="46" cy="102" r="5"/><circle cx="104" cy="94" r="5"/><circle cx="160" cy="92" r="5"/></g></svg><h3>Jachtparcours</h3><p>Je loopt van post naar post door het terrein. De banen bootsen wild in de jacht na.</p></article>
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 78h200v42H0z"/><path class="v" d="M10 70Q90 0 190 40M190 66Q110 10 14 30M60 74Q70 40 60 12"/><g class="k"><ellipse cx="100" cy="26" rx="9" ry="4"/><ellipse cx="136" cy="38" rx="9" ry="4"/><ellipse cx="64" cy="26" rx="9" ry="4"/></g><g class="p"><rect x="35" y="98" width="10" height="10"/><rect x="65" y="98" width="10" height="10"/><rect x="95" y="98" width="10" height="10"/><rect x="125" y="98" width="10" height="10"/><rect x="155" y="98" width="10" height="10"/></g></svg><h3>Compak Sporting</h3><p>De banen van het jachtparcours, maar op een vast en compact terrein met vijf schietposten naast elkaar.</p></article>
+    <article><svg viewBox="0 0 200 120" aria-hidden="true"><path class="g" d="M0 72h200v48H0z"/><path class="tent" d="M118 74l30-26l30 26v22h-60z"/><path class="tent2" d="M148 48l30 26v22h-30z"/><path class="v" d="M12 70Q50 10 104 26"/><g class="k"><ellipse cx="66" cy="28" rx="9" ry="4"/></g><g class="p"><circle cx="50" cy="100" r="5"/><circle cx="74" cy="100" r="5"/></g></svg><h3>Weideschieting</h3><p>Geen discipline maar een gezellige schieting op een weide, voor training en ontmoeting.</p></article>
+  </div>
+</section>
+<section class="band donker gemeenschap" id="community">
+  <img class="stof" src="beeld/stof-1100.webp" srcset="beeld/stof-600.webp 600w, beeld/stof-1100.webp 1100w" sizes="(max-width:860px) 100vw, 56vw" width="1100" height="934" loading="lazy" alt="">
+  <img class="embleem" src="merk/logo-vol.svg" width="1024" height="1024" loading="lazy" alt="Logo van Kleiduif.be">
+  <div class="kop"><h2>Praat mee met andere schutters</h2><p>Kleiduif.be leeft op Facebook. Deel er foto's, vraag raad of spreek af voor de volgende schieting.</p></div>
+  <div class="inhoud">
+  <div class="fb">
+    <a href="https://www.facebook.com/kleiduifpagina"><b>2100</b><strong>volgers op de pagina</strong><span>Nieuws en aankondigingen</span><em>Volg de pagina</em></a>
+    <a href="https://www.facebook.com/groups/476388579482802"><b>1500</b><strong>leden in de community</strong><span>Vragen, foto's en afspraken</span><em>Word lid van de groep</em></a>
+  </div>
+  </div>
+</section>
+
+<section class="band duo" id="partners" hidden>
+  <div class="kop"><h2>Partners</h2><p>Geen banners, geen pop-ups. Wel een vaste plaats voor een handvol bedrijven en clubs die de sport steunen, allemaal even groot en in dezelfde stijl.</p><p><a class="knop" href="https://m.me/kleiduifpagina">Word partner</a></p></div>
+  <div class="inhoud">
+  <div id="partnerlijst" class="partners"></div>
+  <p class="noot">Partners betalen voor hun plaats en hebben geen invloed op de kalender of het nieuws.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band voet">
+  <div class="voetrij">
+    <a class="voetlogo" href="#top"><img src="merk/logo-vol.svg" width="120" height="120" loading="lazy" alt="Kleiduif.be"></a>
+    <div><h3>Contact</h3><a href="mailto:info@kleiduif.be">info@kleiduif.be</a><a href="https://m.me/kleiduifpagina">Messenger</a><a href="#indienen">Schieting doorgeven</a></div>
+    <div><h3>Volg ons</h3><a href="https://www.facebook.com/kleiduifpagina">Facebookpagina</a><a href="https://www.facebook.com/groups/476388579482802">Facebookgroep</a><a href="nieuws.xml">Nieuws via RSS</a></div>
+    <div><h3>Praktisch</h3><a href="privacy.html">Privacy en gebruik</a><p id="agendastand2"></p></div>
+  </div>
+  <p class="noot">Data en openingsuren kunnen wijzigen. Vraag het na bij de organisator voor je vertrekt. Weer: <a href="https://open-meteo.com/">Open-Meteo.com</a>. Sfeerbeelden gemaakt met AI.</p>
+</footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

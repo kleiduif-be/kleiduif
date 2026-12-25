@@ -1,0 +1,85 @@
+# Kleiduif.be
+
+Statische site zonder database, login of plug-ins. Een taak op GitHub, drie keer per dag, haalt de gegevens op en publiceert de site.
+
+## Online zetten
+
+1. Maak een gratis account op github.com, met tweestapsverificatie.
+2. Maak een nieuwe **openbare** repository, bijvoorbeeld `kleiduif`, met `main` als hoofdtak.
+3. Upload de inhoud van deze map, **ook de verborgen map `.github`**. Op een Mac zie je die map met Cmd + Shift + punt. Lukt slepen niet, kies dan *Add file > Create new file*, geef als naam `.github/workflows/site.yml` op en plak de inhoud.
+4. Ga naar *Settings > Pages* en kies bij *Source* voor **GitHub Actions**.
+5. Ga naar *Actions > Site bijwerken en publiceren > Run workflow*. Na een paar minuten staat de site op het adres dat je daar ziet.
+6. Werkt alles, vul dan bij *Settings > Pages > Custom domain* `www.kleiduif.be` in. Laat daarna bij je domeinbeheerder een CNAME-record voor `www` naar `<jouw-gebruikersnaam>.github.io` wijzen. Volg voor `kleiduif.be` zonder www de A-records in de GitHub-documentatie. Vink ten slotte *Enforce HTTPS* aan.
+
+Laat de mailrecords (MX) van het domein ongemoeid als je er e-mail op gebruikt.
+
+## Een schieting toevoegen
+
+Het makkelijkst gaat dat vanuit Google Agenda, ook op je telefoon:
+
+1. Maak een aparte agenda "Kleiduif.be" en maak ze openbaar.
+2. Kopieer in de instellingen het **openbare adres in iCal-indeling**.
+3. Plak dat adres in `data/config.json` bij `googleAgendaIcal`.
+
+Zet het soort tussen vierkante haken voor de titel, en de details als aparte regels in de beschrijving:
+
+```
+Titel:        [Weideschieting] Schieting Heers
+Locatie:      Dorpsstraat 1, 3870 Heers
+Beschrijving: Organisator: Club X
+              Uren: 9 tot 18 uur
+              Disciplines: Compak
+              Tel: 0470 00 00 00
+              Web: https://...
+```
+
+Het adres in *Locatie* zorgt voor de knop *Navigeer*. Maak voor elke datum een aparte afspraak: van een herhaling komt enkel de eerste datum mee. Zet niets privé in deze agenda. Wil je dat inzendingen via het formulier hier vanzelf in komen, volg dan `formulier/LEESMIJ.md`.
+
+Je kan ook `data/agenda-handmatig.json` aanpassen.
+
+## Een nieuwsartikel plaatsen
+
+Maak in `content/nieuws/` een bestand zoals `2027-01-15-titel.md`. Dat kan gewoon op github.com, ook op je telefoon.
+
+```
+---
+titel: Titel van het artikel
+datum: 2027-01-15
+intro: Eén of twee zinnen voor de voorpagina en Facebook.
+beeld: merk/beeld/foto.jpg
+---
+Tekst. Witregel tussen alinea's. **Vet**, [link](https://...), ## voor een tussentitel, - voor een lijst.
+```
+
+`beeld` mag je weglaten. Met de extra regel `concept: ja` blijft een artikel onzichtbaar op de site. In een openbare repository kan iedereen het bestand wel lezen.
+
+## Een partner toevoegen
+
+Het onderdeel *Partners* is verborgen zolang `data/partners.json` leeg is.
+
+Zet een logo (liefst SVG) in `merk/partners/` en vul `data/partners.json` aan. Logo's staan in grijstinten en krijgen kleur als je erover beweegt. Kies een versie met doorzichtige achtergrond.
+
+```
+[{ "naam": "Naam", "logo": "merk/partners/naam.svg", "url": "https://..." }]
+```
+
+## Huisstijl
+
+De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je het logo als SVG en PNG, een omslag voor Facebook, het deelbeeld en prompts voor sfeerbeelden.
+
+## Wat gaat vanzelf
+
+| Gegeven | Bron |
+|---|---|
+| Kleiclubs | Clubkaart van VSK |
+| Federatiewedstrijden | fbtc-bfk.be |
+| Eigen schietingen | Jouw Google Agenda |
+| Wijzigingsdatum wetgeving | Justel en Vlaamse Codex |
+| Weer per stand | Open-Meteo, drie keer per dag |
+| Abonneerkalender `agenda.ics` | Samengesteld uit het bovenstaande |
+
+Als een bron uitvalt of van opbouw verandert, blijft de vorige versie staan. Je ziet dan een waarschuwing bij *Actions*, net als wanneer een wet wijzigt of de website van een stand niet meer werkt.
+
+## Wat je zelf nakijkt
+
+- `data/standen.json`: openingsuren en sluitingen. Een tijdelijke sluiting zet je bij `tijdelijk`, met een einddatum. Ze verdwijnt daarna vanzelf. Pas ook de datum bij `gezien` aan.

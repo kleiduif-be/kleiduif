@@ -1,0 +1,14 @@
+{
+ "googleAgendaIcal": "",
+ "vskKaart": "https://www.google.com/maps/d/kml?mid=19TIXlyeUbutzSpnhLypOFabJN9bxafw&forcekml=1",
+ "fbtc": {
+  "/nl/wedstrijden/agenda-trap": "Trap",
+  "/nl/wedstrijden/agenda-skeet": "Skeet",
+  "/nl/wedstrijden/agenda-jpc-compak": "Jachtparcours / Compak"
+ },
+ "wetgeving": {
+  "wapenwet": { "soort": "justel", "api": "https://www.ejustice.just.fgov.be/eli/wet/2006/06/08/2006009449/justel" },
+  "decreet": { "soort": "codex", "api": "https://codex.opendata.api.vlaanderen.be/api/v2/WetgevingDocument/1015819/VolledigDocument" },
+  "besluit": { "soort": "codex", "api": "https://codex.opendata.api.vlaanderen.be/api/v2/WetgevingDocument/1015845/VolledigDocument" }
+ }
+}

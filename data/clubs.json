@@ -1,0 +1,132 @@
+[
+ {
+  "nr": "852",
+  "naam": "Belgische Kleischutter te Loon-Plage (F)",
+  "lat": 51.0280938,
+  "lon": 2.2197095,
+  "eigenStand": true
+ },
+ {
+  "nr": "853",
+  "naam": "Clayhunters Meldert te Vezin",
+  "lat": 50.4952764,
+  "lon": 5.0219809,
+  "eigenStand": true
+ },
+ {
+  "nr": "851",
+  "naam": "Clayming te Maroeuil (F)",
+  "lat": 50.3343659,
+  "lon": 2.7383421,
+  "eigenStand": true,
+  "web": "https://www.clayming.com/?lang=nl"
+ },
+ {
+  "nr": "828",
+  "naam": "Club Clayshooting Belgium",
+  "lat": 50.9648097,
+  "lon": 4.7559944,
+  "eigenStand": false
+ },
+ {
+  "nr": "841",
+  "naam": "De Clay Schutters",
+  "lat": 51.119217,
+  "lon": 3.5526785,
+  "eigenStand": false
+ },
+ {
+  "nr": "850",
+  "naam": "De Gottemse Schutters",
+  "lat": 50.9839788,
+  "lon": 3.5320433,
+  "eigenStand": false
+ },
+ {
+  "nr": "849",
+  "naam": "De Prutsers",
+  "lat": 51.1150313,
+  "lon": 4.3770003,
+  "eigenStand": false
+ },
+ {
+  "nr": "825",
+  "naam": "DTL VLAANDEREN",
+  "lat": 51.1472591,
+  "lon": 3.4250194,
+  "eigenStand": false
+ },
+ {
+  "nr": "837",
+  "naam": "Flanders Clayshooting te Weert (NL)",
+  "lat": 51.275658,
+  "lon": 5.6562224,
+  "eigenStand": true,
+  "web": "https://www.schietbaandewildenberg.nl/flanders-clay-shooting/"
+ },
+ {
+  "nr": "834",
+  "naam": "H-S-V Clayshooting vzw Hoepertingen te Chérimont/Andenne",
+  "lat": 50.4927474,
+  "lon": 5.0480795,
+  "eigenStand": true
+ },
+ {
+  "nr": "845",
+  "naam": "Kalmthout Clay Shooting Club te Huybergen (NL)",
+  "lat": 51.4550633,
+  "lon": 4.3831209,
+  "eigenStand": true
+ },
+ {
+  "nr": "846",
+  "naam": "Kleiduifvrienden te Flemalle",
+  "lat": 50.6077319,
+  "lon": 5.4647323,
+  "eigenStand": true
+ },
+ {
+  "nr": "823",
+  "naam": "Klein Brabantse Shooting Club Ruisbroek",
+  "lat": 51.079416,
+  "lon": 4.347642,
+  "eigenStand": true,
+  "web": "https://www.shootingclub.be/"
+ },
+ {
+  "nr": "840",
+  "naam": "Kleischuttersclub te Chérimont",
+  "lat": 50.4927063,
+  "lon": 5.047855,
+  "eigenStand": true
+ },
+ {
+  "nr": "809",
+  "naam": "Tir der Kempen Noorderwijk",
+  "lat": 51.1361743,
+  "lon": 4.8050847,
+  "eigenStand": true,
+  "web": "https://www.tirderkempen.be/"
+ },
+ {
+  "nr": "832",
+  "naam": "Tir Kempenland",
+  "lat": 51.3179338,
+  "lon": 4.9405707,
+  "eigenStand": true
+ },
+ {
+  "nr": "844",
+  "naam": "Zelzaatse Kleischutters",
+  "lat": 51.1900611,
+  "lon": 3.8065,
+  "eigenStand": true
+ },
+ {
+  "nr": "810",
+  "naam": "Zwarte Duif te Reymerswaal (NL)",
+  "lat": 51.3907732,
+  "lon": 4.2376483,
+  "eigenStand": true
+ }
+]
