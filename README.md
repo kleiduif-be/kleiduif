@@ -66,6 +66,10 @@ Zet een logo (liefst SVG) in `merk/partners/` en vul `data/partners.json` aan. L
 [{ "naam": "Naam", "logo": "merk/partners/naam.svg", "url": "https://..." }]
 ```
 
+## Bezoekcijfers
+
+Zet de *Website ID* van Umami in `data/statistiek.json`. Leeg betekent: er wordt niets geteld. Open `https://www.kleiduif.be/#niet-tellen` op je eigen toestellen, dan tel je jezelf niet mee.
+
 ## Huisstijl
 
 De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je het logo als SVG en PNG, een omslag voor Facebook, het deelbeeld en prompts voor sfeerbeelden.

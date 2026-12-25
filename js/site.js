@@ -222,7 +222,7 @@ form.addEventListener('submit', async ev => {
     try {
       const r = await (await fetch(formUrl, { method: 'POST', body: JSON.stringify(g) })).json(); // tekst, dus geen preflight
       if (!r.ok) throw 0;
-      form.reset(); wisAffiche(); form.classList.remove('nagekeken'); knop.disabled = false;
+      dispatchEvent(new Event('schieting-doorgegeven')); form.reset(); wisAffiche(); form.classList.remove('nagekeken'); knop.disabled = false;
       return meld(g.affiche ? 'Bedankt, je schieting en affiche zijn doorgegeven. Na controle verschijnen ze in de kalender.' : 'Bedankt, je schieting is doorgegeven. Na controle verschijnt ze in de kalender.');
     } catch { /* dan via e-mail */ }
   }

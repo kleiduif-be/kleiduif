@@ -1,7 +1,7 @@
 ---
 titel: Kleiduif.be is vernieuwd
 datum: 2026-12-25
-intro: Eén plek voor de schietkalender, de standen, de clubs en de regels. Zonder advertentiebanners en zonder tracking.
+intro: Eén plek voor de schietkalender, de standen, de clubs en de regels. Zonder advertentiebanners en zonder cookies.
 beeld: beeld/stof.jpg
 ---
 Kleiduif.be krijgt een nieuwe start. De site is van nul opgebouwd en werkt vlot op je telefoon, tablet en computer.
