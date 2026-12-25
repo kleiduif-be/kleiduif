@@ -24,29 +24,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 11.2,
+   "max": 10.9,
    "wind": 21.6,
    "neerslag": 14
   },
   {
    "dag": "2026-12-29",
-   "code": 51,
-   "max": 10.5,
-   "wind": 23.8,
+   "code": 3,
+   "max": 10.1,
+   "wind": 21.9,
    "neerslag": 43
   },
   {
    "dag": "2026-12-30",
-   "code": 53,
-   "max": 9.8,
-   "wind": 26.2,
+   "code": 85,
+   "max": 10.1,
+   "wind": 25.3,
    "neerslag": 67
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 5.7,
-   "wind": 18.9,
+   "code": 85,
+   "max": 5.5,
+   "wind": 22,
    "neerslag": 50
   }
  ],
@@ -76,28 +76,28 @@
    "dag": "2026-12-28",
    "code": 51,
    "max": 11.3,
-   "wind": 21.4,
+   "wind": 21.6,
    "neerslag": 4
   },
   {
    "dag": "2026-12-29",
-   "code": 51,
-   "max": 10.7,
-   "wind": 24,
+   "code": 3,
+   "max": 10.3,
+   "wind": 20.9,
    "neerslag": 41
   },
   {
    "dag": "2026-12-30",
-   "code": 53,
-   "max": 9.6,
-   "wind": 25.1,
+   "code": 80,
+   "max": 10,
+   "wind": 25.3,
    "neerslag": 63
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
+   "code": 85,
    "max": 5.7,
-   "wind": 18.2,
+   "wind": 21.6,
    "neerslag": 53
   }
  ],
@@ -126,29 +126,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 11.1,
-   "wind": 22.7,
+   "max": 10.8,
+   "wind": 22.3,
    "neerslag": 6
   },
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 10.6,
-   "wind": 24.1,
+   "max": 10.2,
+   "wind": 23.1,
    "neerslag": 43
   },
   {
    "dag": "2026-12-30",
    "code": 80,
-   "max": 9.2,
-   "wind": 25.5,
+   "max": 9.5,
+   "wind": 28.3,
    "neerslag": 69
   },
   {
    "dag": "2026-12-31",
-   "code": 51,
-   "max": 5,
-   "wind": 21.5,
+   "code": 53,
+   "max": 5.8,
+   "wind": 24,
    "neerslag": 43
   }
  ],
@@ -177,29 +177,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 10.5,
-   "wind": 22.8,
+   "max": 10.2,
+   "wind": 22.9,
    "neerslag": 14
   },
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 9.9,
-   "wind": 25.2,
+   "max": 9.8,
+   "wind": 23.2,
    "neerslag": 38
   },
   {
    "dag": "2026-12-30",
    "code": 80,
-   "max": 8.8,
-   "wind": 26.7,
+   "max": 9,
+   "wind": 28.3,
    "neerslag": 73
   },
   {
    "dag": "2026-12-31",
-   "code": 3,
-   "max": 5.1,
-   "wind": 25.1,
+   "code": 85,
+   "max": 5,
+   "wind": 25.4,
    "neerslag": 47
   }
  ],
@@ -228,29 +228,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 10.3,
-   "wind": 22.8,
+   "max": 10,
+   "wind": 22.9,
    "neerslag": 14
   },
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 9.7,
-   "wind": 25.2,
+   "max": 9.6,
+   "wind": 23.2,
    "neerslag": 38
   },
   {
    "dag": "2026-12-30",
    "code": 80,
-   "max": 8.6,
-   "wind": 26.7,
+   "max": 8.8,
+   "wind": 28.3,
    "neerslag": 73
   },
   {
    "dag": "2026-12-31",
-   "code": 3,
-   "max": 4.9,
-   "wind": 25.1,
+   "code": 85,
+   "max": 4.8,
+   "wind": 25.4,
    "neerslag": 47
   }
  ],
@@ -279,29 +279,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 10.4,
-   "wind": 21.9,
+   "max": 10.1,
+   "wind": 20.6,
    "neerslag": 22
   },
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 9.7,
-   "wind": 23.3,
+   "max": 10,
+   "wind": 22.5,
    "neerslag": 41
   },
   {
    "dag": "2026-12-30",
    "code": 80,
-   "max": 8.7,
-   "wind": 24.3,
+   "max": 8.9,
+   "wind": 26.6,
    "neerslag": 82
   },
   {
    "dag": "2026-12-31",
-   "code": 51,
-   "max": 5.1,
-   "wind": 22.4,
+   "code": 53,
+   "max": 5,
+   "wind": 24.9,
    "neerslag": 54
   }
  ],
@@ -330,29 +330,29 @@
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 11.1,
-   "wind": 24.6,
+   "max": 10.5,
+   "wind": 24.7,
    "neerslag": 25
   },
   {
    "dag": "2026-12-29",
-   "code": 51,
-   "max": 9.8,
-   "wind": 24.3,
+   "code": 3,
+   "max": 9.9,
+   "wind": 23.3,
    "neerslag": 33
   },
   {
    "dag": "2026-12-30",
-   "code": 80,
-   "max": 9.7,
-   "wind": 26.7,
+   "code": 53,
+   "max": 9.9,
+   "wind": 28.6,
    "neerslag": 65
   },
   {
    "dag": "2026-12-31",
    "code": 51,
-   "max": 5.7,
-   "wind": 25,
+   "max": 5.4,
+   "wind": 23.1,
    "neerslag": 47
   }
  ],
@@ -381,28 +381,28 @@
   {
    "dag": "2026-12-28",
    "code": 3,
-   "max": 11.2,
+   "max": 10.9,
    "wind": 35.3,
    "neerslag": 2
   },
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 10.2,
-   "wind": 23.6,
+   "max": 10.5,
+   "wind": 23.2,
    "neerslag": 51
   },
   {
    "dag": "2026-12-30",
-   "code": 55,
-   "max": 9.4,
-   "wind": 27.4,
+   "code": 85,
+   "max": 9.3,
+   "wind": 29.9,
    "neerslag": 75
   },
   {
    "dag": "2026-12-31",
-   "code": 51,
-   "max": 4.4,
+   "code": 85,
+   "max": 5.3,
    "wind": 23.8,
    "neerslag": 39
   }

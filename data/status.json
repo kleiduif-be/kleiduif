@@ -1,36 +1,38 @@
 {
  "clubs": {
   "ok": true,
-  "gelukt": "2026-12-25T19:59:23.107Z",
+  "gelukt": "2026-12-25T20:29:24.107Z",
   "info": "18 clubs"
  },
  "fbtc": {
-  "ok": true,
+  "ok": false,
   "gelukt": "2026-12-25T19:59:23.107Z",
-  "info": "0 wedstrijden"
+  "info": "0 wedstrijden",
+  "fout": "fetch failed"
  },
  "wet wapenwet": {
-  "ok": true,
+  "ok": false,
   "gelukt": "2026-12-25T19:59:23.107Z",
-  "info": "2026-03-26"
+  "info": "2026-03-26",
+  "fout": "fetch failed"
  },
  "wet decreet": {
   "ok": true,
-  "gelukt": "2026-12-25T19:59:23.107Z",
+  "gelukt": "2026-12-25T20:29:24.107Z",
   "info": "2016-07-01"
  },
  "wet besluit": {
   "ok": true,
-  "gelukt": "2026-12-25T19:59:23.107Z",
+  "gelukt": "2026-12-25T20:29:24.107Z",
   "info": "2016-10-01"
  },
  "weer": {
   "ok": true,
-  "gelukt": "2026-12-25T19:59:23.107Z"
+  "gelukt": "2026-12-25T20:29:24.107Z"
  },
  "links": {
   "ok": true,
-  "gelukt": "2026-12-25T19:59:23.107Z",
+  "gelukt": "2026-12-25T20:29:24.107Z",
   "info": "alles bereikbaar"
  }
 }
