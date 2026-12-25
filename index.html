@@ -78,28 +78,33 @@
       <p>Geef ze hier door en we zetten ze gratis in de kalender.</p>
       <p id="affichetip">Heb je een affiche? Mail ze naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a> of stuur ze via <a href="https://m.me/kleiduifpagina">Messenger</a>.</p>
       <ol class="verloop">
-        <li><b>Vul het formulier in</b><span>Dat duurt twee minuten. Je hebt geen account nodig.</span></li>
+        <li><b>Vul het formulier in</b><span>Enkel het eerste blok is nodig. Je hebt geen account nodig.</span></li>
         <li><b>We kijken alles na</b><span>Je krijgt een mail zodra je schieting is goedgekeurd.</span></li>
         <li><b>Je schieting staat in de kalender</b><span>Meestal binnen een dag, met een knop om erheen te rijden.</span></li>
       </ol>
       <p>Verandert er iets, of gaat ze niet door? Mail naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>, dan passen we het aan.</p>
     </div>
     <form id="formulier" novalidate>
+      <fieldset><legend>Dit hebben we nodig</legend>
       <div class="veld vol"><label for="f-naam">Naam van de schieting</label><input id="f-naam" name="naam" required maxlength="100"></div>
       <div class="veld"><label for="f-type">Soort</label><select id="f-type" name="type"><option>Weideschieting</option><option>Wedstrijd</option><option>Clubdag</option><option>Initiatie</option></select></div>
-      <div class="veld"><label for="f-disc">Disciplines (niet verplicht)</label><input id="f-disc" name="disciplines" maxlength="150"></div>
-      <div class="veld"><label for="f-start">Datum</label><input id="f-start" name="start" type="date" required></div>
-      <div class="veld"><label for="f-eind">Laatste dag, als het er meer zijn</label><input id="f-eind" name="eind" type="date"></div>
-      <div class="veld"><label for="f-uren">Openingsuren (niet verplicht)</label><input id="f-uren" name="uren" maxlength="100" placeholder="Bijvoorbeeld 9 tot 18 uur"></div>
-      <div class="veld"><label for="f-org">Club of organisator</label><input id="f-org" name="organisator" required maxlength="100"></div>
+      <div class="veld"><label for="f-start">Datum</label><div class="dagveld nogleeg"><input id="f-start" name="start" type="date" required></div></div>
+      <div class="veld"><label for="f-van">Open van</label><select id="f-van" name="van" required><option value="">Kies een uur</option><option value="6">6.00</option><option value="6.30">6.30</option><option value="7">7.00</option><option value="7.30">7.30</option><option value="8">8.00</option><option value="8.30">8.30</option><option value="9">9.00</option><option value="9.30">9.30</option><option value="10">10.00</option><option value="10.30">10.30</option><option value="11">11.00</option><option value="11.30">11.30</option><option value="12">12.00</option><option value="12.30">12.30</option><option value="13">13.00</option><option value="13.30">13.30</option><option value="14">14.00</option><option value="14.30">14.30</option><option value="15">15.00</option><option value="15.30">15.30</option><option value="16">16.00</option><option value="16.30">16.30</option><option value="17">17.00</option><option value="17.30">17.30</option><option value="18">18.00</option><option value="18.30">18.30</option><option value="19">19.00</option><option value="19.30">19.30</option><option value="20">20.00</option><option value="20.30">20.30</option><option value="21">21.00</option><option value="21.30">21.30</option><option value="22">22.00</option><option value="22.30">22.30</option><option value="23">23.00</option><option value="23.30">23.30</option></select></div>
+      <div class="veld"><label for="f-tot">Open tot</label><select id="f-tot" name="tot" required><option value="">Kies een uur</option><option value="6">6.00</option><option value="6.30">6.30</option><option value="7">7.00</option><option value="7.30">7.30</option><option value="8">8.00</option><option value="8.30">8.30</option><option value="9">9.00</option><option value="9.30">9.30</option><option value="10">10.00</option><option value="10.30">10.30</option><option value="11">11.00</option><option value="11.30">11.30</option><option value="12">12.00</option><option value="12.30">12.30</option><option value="13">13.00</option><option value="13.30">13.30</option><option value="14">14.00</option><option value="14.30">14.30</option><option value="15">15.00</option><option value="15.30">15.30</option><option value="16">16.00</option><option value="16.30">16.30</option><option value="17">17.00</option><option value="17.30">17.30</option><option value="18">18.00</option><option value="18.30">18.30</option><option value="19">19.00</option><option value="19.30">19.30</option><option value="20">20.00</option><option value="20.30">20.30</option><option value="21">21.00</option><option value="21.30">21.30</option><option value="22">22.00</option><option value="22.30">22.30</option><option value="23">23.00</option><option value="23.30">23.30</option></select></div>
       <div class="veld vol"><label for="f-adres">Adres van het terrein</label><input id="f-adres" name="adres" required maxlength="200" placeholder="Straat en nummer, postcode en gemeente"></div>
-      <div class="veld"><label for="f-tel">Telefoon, komt op de site (niet verplicht)</label><input id="f-tel" name="tel" type="tel" maxlength="40"></div>
-      <div class="veld"><label for="f-web">Website of Facebookpagina (niet verplicht)</label><input id="f-web" name="web" type="url" pattern="https?://[^ ]+\.[^ ]+" maxlength="300" placeholder="www.jouwclub.be"></div>
-      <div class="veld vol"><label for="f-mail">Jouw e-mailadres (komt niet op de site)</label><input id="f-mail" name="indiener" type="email" autocomplete="email" required maxlength="150"></div>
-      <div class="pot" aria-hidden="true"><label for="f-fax">Niet invullen</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>
-      <div class="veld vol" id="f-affichevak" hidden><label for="f-affiche">Affiche (niet verplicht)</label>
+      <div class="veld"><label for="f-org">Club of organisator</label><input id="f-org" name="organisator" required maxlength="100"></div>
+      <div class="veld"><label for="f-mail">Jouw e-mailadres</label><input id="f-mail" name="indiener" type="email" autocomplete="email" required maxlength="150" aria-describedby="f-mailuitleg"><p class="uitleg" id="f-mailuitleg">Enkel voor onze vragen. Komt niet op de site.</p></div>
+      </fieldset>
+      <fieldset class="extra"><legend>Extra, als je wil</legend>
+      <div class="veld vol" id="f-affichevak" hidden><label for="f-affiche">Affiche</label>
         <input id="f-affiche" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="knop lijn klein" id="f-kies" for="f-affiche">Affiche toevoegen</label>
         <div id="f-voorbeeld" hidden><canvas width="1" height="1" role="img" aria-label="Voorbeeld van je affiche"></canvas><p id="f-bestand"></p><button class="knop lijn klein" id="f-weg" type="button">Verwijder</button></div></div>
+      <div class="veld"><label for="f-eind">Laatste dag, bij meer dagen</label><div class="dagveld nogleeg"><input id="f-eind" name="eind" type="date"></div></div>
+      <div class="veld"><label for="f-disc">Disciplines</label><input id="f-disc" name="disciplines" maxlength="150" placeholder="Bijvoorbeeld trap en compak"></div>
+      <div class="veld"><label for="f-tel">Telefoon, komt op de site</label><input id="f-tel" name="tel" type="tel" maxlength="40"></div>
+      <div class="veld"><label for="f-web">Website of Facebookpagina</label><input id="f-web" name="web" type="url" pattern="https?://[^ ]+\.[^ ]+" maxlength="300" placeholder="www.jouwclub.be"></div>
+      </fieldset>
+      <div class="pot" aria-hidden="true"><label for="f-fax">Niet invullen</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>
       <div class="veld vol vink"><input id="f-ok" name="akkoord" type="checkbox" required><label for="f-ok">Deze gegevens mogen op Kleiduif.be verschijnen. Lees hoe we ermee omgaan in de <a href="privacy.html">privacyverklaring</a>.</label></div>
       <div class="vol"><button class="knop" type="submit">Schieting doorgeven</button><p id="f-melding" role="status"></p>
         <div id="f-klaar" hidden><p>Opent er geen e-mailprogramma? Mail deze gegevens dan zelf naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>.</p><textarea id="f-tekst" readonly rows="7" aria-label="Jouw gegevens"></textarea><p class="acties"><button class="knop lijn klein" id="f-kopie" type="button">Kopieer de gegevens</button><a class="knop lijn klein" id="f-gmail" href="https://mail.google.com/">Open in Gmail</a></p></div></div>

@@ -138,7 +138,9 @@ const form = $('formulier'), meld = (t, fout) => { $('f-melding').textContent = 
 // Toont de fout ook bij het veld zelf, zodat je ze op een telefoon meteen ziet
 const wijs = (veld, t) => { form.querySelector('.veldfout')?.remove(); const p = document.createElement('p'); p.className = 'veldfout'; p.id = 'veldfout'; p.textContent = t; veld.closest('.veld').append(p); veld.setAttribute('aria-describedby', 'veldfout'); veld.focus(); };
 form.addEventListener('input', e => { if (e.target.closest('.veld')?.querySelector('.veldfout') && e.target.checkValidity()) form.querySelector('.veldfout').remove(); });
-$('f-start').min = nu;
+$('f-start').min = $('f-eind').min = nu;
+const leeg = () => { for (const x of form.querySelectorAll('.dagveld input')) x.parentNode.classList.toggle('nogleeg', !x.value && !x.validity.badInput); };
+form.addEventListener('input', leeg); form.addEventListener('change', leeg); form.addEventListener('reset', () => setTimeout(leeg)); leeg();
 $('f-kopie').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText($('f-tekst').value); b.textContent = 'Gekopieerd'; } catch { $('f-tekst').select(); b.textContent = 'Kopieer de geselecteerde tekst'; }
@@ -173,7 +175,7 @@ $('f-affiche').addEventListener('change', e => {
   bezig = leesAffiche(f).catch(t => { wisAffiche(); wijs($('f-affiche'), typeof t === 'string' ? t : 'Dit bestand kunnen we niet lezen. Kies een foto (jpg of png) of een pdf.'); });
 });
 $('f-weg').addEventListener('click', () => { wisAffiche(); $('f-affiche').focus(); });
-$('f-start').addEventListener('change', () => { $('f-eind').min = $('f-start').value; });
+$('f-start').addEventListener('change', () => { $('f-eind').min = $('f-start').value || nu; });
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
   for (const x of form.querySelectorAll('input:not([type=checkbox]):not([type=date]):not([type=file])')) x.value = x.value.trim();
@@ -183,12 +185,14 @@ form.addEventListener('submit', async ev => {
   form.classList.add('nagekeken');
   form.querySelector('.veldfout')?.remove();
   if (mis) {
-    const t = mis.type === 'checkbox' ? 'Vink nog aan dat de gegevens op de site mogen.' : !mis.value ? 'Vul dit nog in.' : mis.type === 'email' ? 'Dit e-mailadres klopt niet.' : mis.type === 'url' ? 'Dit webadres klopt niet.' : mis.type === 'date' ? mis.id === 'f-eind' ? 'De laatste dag ligt voor de eerste dag.' : 'Kies een datum vanaf vandaag.' : 'Kijk dit nog eens na.';
+    const t = mis.name === 'van' ? 'Kies vanaf wanneer het terrein open is.' : mis.name === 'tot' ? 'Kies tot wanneer het terrein open is.' : mis.type === 'checkbox' ? 'Vink nog aan dat de gegevens op de site mogen.' : !mis.value ? 'Vul dit nog in.' : mis.type === 'email' ? 'Dit e-mailadres klopt niet.' : mis.type === 'url' ? 'Dit webadres klopt niet.' : mis.type === 'date' ? mis.id === 'f-eind' ? 'De laatste dag ligt voor de eerste dag.' : 'Kies een datum vanaf vandaag.' : 'Kijk dit nog eens na.';
     wijs(mis, t); return meld('Nog niet verstuurd. Kijk het rood gemarkeerde veld na.', true);
   }
   const g = Object.fromEntries(new FormData(form));
   if (g.fax) return;
   if (g.eind && g.eind < g.start) { wijs($('f-eind'), 'De laatste dag ligt voor de eerste dag.'); return meld('Nog niet verstuurd. Kijk de laatste dag na.', true); }
+  if (parseFloat(g.tot.replace('.3', '.5')) <= parseFloat(g.van.replace('.3', '.5'))) { wijs($('f-tot'), 'Het einduur moet na het beginuur liggen.'); return meld('Nog niet verstuurd. Kijk de uren na.', true); }
+  g.uren = `${g.van} tot ${g.tot} uur`; delete g.van; delete g.tot;
   const knop = form.querySelector('button[type=submit]'); knop.disabled = true; meld('Bezig met versturen…');
   await formulierAdres; await bezig;
   if (formUrl) {
