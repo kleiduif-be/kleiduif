@@ -234,7 +234,7 @@ if (!rustig) {
   const onthul = () => { wacht = wacht.filter(x => { if (x.getBoundingClientRect().top > innerHeight * .94) return true; x.classList.add('in'); if (x.matches('.fb a')) tel(x.querySelector('b')); return false; }); };
   addEventListener('scroll', () => requestAnimationFrame(onthul), { passive: true });
   addEventListener('resize', onthul); addEventListener('load', onthul); addEventListener('beforeprint', () => wacht.forEach(x => x.classList.add('in')));
-  function tel(b) { const doel = +b.textContent, t0 = performance.now(); const f = t => { const u = Math.min(1, (t - t0) / 1400); b.textContent = Math.round(doel * (1 - (1 - u) ** 4)); if (u < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+    function tel(b) { const tekst = b.textContent, doel = +tekst.replace(/\D/g, ''), t0 = performance.now(); const f = t => { const u = Math.min(1, (t - t0) / 1400); b.textContent = Math.round(doel * (1 - (1 - u) ** 4)); if (u < 1) requestAnimationFrame(f); else b.textContent = tekst; }; requestAnimationFrame(f); }
 
   // Kleiduiven vliegen door de tekeningen van de disciplines: [baan, start, duur]
   const BANEN = [
