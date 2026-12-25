@@ -19,6 +19,7 @@ function googleLink(e) {
 }
 
 const LUCHT = c => c === 0 ? 'Helder' : c <= 2 ? 'Licht bewolkt' : c === 3 ? 'Bewolkt' : c <= 48 ? 'Mist' : c <= 57 ? 'Motregen' : c <= 67 ? 'Regen' : c <= 77 ? 'Sneeuw' : c <= 82 ? 'Buien' : c <= 86 ? 'Sneeuwbuien' : 'Onweer';
+const affiche = e => e.affiche ? e.affiche.split('/').map(encodeURIComponent).join('/') : '', isPdf = e => /\.pdf$/i.test(e.affiche ?? '');
 const weer = json('weer').catch(() => ({}));
 const route = (bestemming, naam) => `<a class="knop klein" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(bestemming)}" aria-label="Navigeer naar ${esc(naam)}">Navigeer</a>`;
 const belMail = x => [x.tel && `<a href="tel:${esc(x.tel.replace(/[^+\d]/g, ''))}">${esc(x.tel)}</a>`, x.mail && `<a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a>`].filter(Boolean).join('<br>');
@@ -48,9 +49,10 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
       const onder = [fmt(e.start, { weekday: 'long' }), e.start.slice(0, 4), e.uur].filter(Boolean).map(esc).join(' ');
       const w = W[e.stand]?.find(x => x.dag === e.start);
       const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
-      return `<details class="ev"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type].filter(Boolean).map(esc).join(', ')}</span></span></summary>
-        <div class="info"><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
-        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a></p></div></details>`;
+      const foto = affiche(e) && !isPdf(e);
+      return `<details class="ev${foto ? ' met' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
+        <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
+        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a></p></div>${foto ? `<a class="affiche" href="${affiche(e)}" target="_blank" rel="noopener"><img src="${affiche(e)}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
     }).join('') + (sel.length > toon.length ? `<button type="button" id="meer" class="knop lijn meer">Toon alle ${sel.length} schietingen</button>` : '') || '<p class="leeg">Geen schietingen gevonden. Kies een andere soort.</p>';
   };
   $('lijst').addEventListener('click', x => { if (x.target.id === 'meer') { alles = true; teken(); } });
@@ -58,7 +60,7 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   $('types').addEventListener('click', x => { const b = x.target.closest('button'); if (b) { soort = b.dataset.s; teken(); [...$('types').children].find(c => c.dataset.s === soort)?.focus(); } });
   teken();
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
-  ld.textContent = JSON.stringify(ev.map(e => ({ '@context': 'https://schema.org', '@type': 'SportsEvent', name: e.titel, startDate: e.start, endDate: e.eind ?? e.start, sport: 'Kleiduifschieten', location: { '@type': 'Place', name: e.plaats ?? 'Zie organisator', address: e.adres ?? e.plaats ?? '' }, url: e.url }))); document.head.append(ld);
+  ld.textContent = JSON.stringify(ev.map(e => ({ '@context': 'https://schema.org', '@type': 'SportsEvent', name: e.titel, startDate: e.start, endDate: e.eind ?? e.start, sport: 'Kleiduifschieten', location: { '@type': 'Place', name: e.plaats ?? 'Zie organisator', address: e.adres ?? e.plaats ?? '' }, url: e.url, image: affiche(e) && !isPdf(e) ? 'https://www.kleiduif.be/' + affiche(e) : undefined }))); document.head.append(ld);
 }).catch(() => { fout('lijst', 'De kalender'); });
 
 $('kopie').addEventListener('click', async e => {
@@ -142,10 +144,39 @@ $('f-kopie').addEventListener('click', async e => {
   try { await navigator.clipboard.writeText($('f-tekst').value); b.textContent = 'Gekopieerd'; } catch { $('f-tekst').select(); b.textContent = 'Kopieer de geselecteerde tekst'; }
   setTimeout(() => { b.textContent = 'Kopieer de gegevens'; }, 2500);
 });
+// Affiche: foto's worden in de browser verkleind tot een jpg, een pdf gaat ongewijzigd mee
+let bijlage = null, formUrl = '', bezig = null;
+const formulierAdres = json('formulier').then(({ url }) => {
+  if (!/^https:\/\/script\.google\.com\//.test(url ?? '')) return;
+  formUrl = url; $('f-affichevak').hidden = false; $('affichetip').textContent = 'Heb je een affiche? Voeg ze toe in het formulier, dan tonen we ze bij je schieting.';
+}).catch(() => {});
+const alsData = b => new Promise((ja, nee) => { const r = new FileReader(); r.onload = () => ja(r.result); r.onerror = nee; r.readAsDataURL(b); });
+const wisAffiche = () => { bijlage = null; $('f-affiche').value = ''; $('f-voorbeeld').hidden = true; $('f-kies').textContent = 'Affiche toevoegen'; };
+async function leesAffiche(f) {
+  const doek = $('f-voorbeeld').querySelector('canvas');
+  if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+    if (f.size > 4e6) throw 'Deze pdf is te groot. Neem er een van hoogstens 4 MB, of een foto van de affiche.';
+    bijlage = { ext: 'pdf', data: (await alsData(f)).split(',')[1] }; doek.hidden = true;
+  } else {
+    const beeld = new Image(); beeld.src = await alsData(f);
+    try { await beeld.decode(); } catch { throw 'Dit bestand kunnen we niet lezen. Kies een foto (jpg of png) of een pdf.'; }
+    const s = Math.min(1, 1600 / Math.max(beeld.naturalWidth, beeld.naturalHeight));
+    doek.width = Math.max(1, Math.round(beeld.naturalWidth * s)); doek.height = Math.max(1, Math.round(beeld.naturalHeight * s));
+    const c = doek.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, doek.width, doek.height); c.drawImage(beeld, 0, 0, doek.width, doek.height);
+    bijlage = { ext: 'jpg', data: doek.toDataURL('image/jpeg', .84).split(',')[1] }; doek.hidden = false;
+  }
+  $('f-bestand').textContent = f.name; $('f-voorbeeld').hidden = false; $('f-kies').textContent = 'Kies een andere affiche';
+}
+$('f-affiche').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('f-affichevak').querySelector('.veldfout')?.remove();
+  bezig = leesAffiche(f).catch(t => { wisAffiche(); wijs($('f-affiche'), typeof t === 'string' ? t : 'Dit bestand kunnen we niet lezen. Kies een foto (jpg of png) of een pdf.'); });
+});
+$('f-weg').addEventListener('click', () => { wisAffiche(); $('f-affiche').focus(); });
 $('f-start').addEventListener('change', () => { $('f-eind').min = $('f-start').value; });
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
-  for (const x of form.querySelectorAll('input:not([type=checkbox]):not([type=date])')) x.value = x.value.trim();
+  for (const x of form.querySelectorAll('input:not([type=checkbox]):not([type=date]):not([type=file])')) x.value = x.value.trim();
   $('f-klaar').hidden = true;
   for (const x of form.elements) if (x.willValidate) x.setAttribute('aria-invalid', !x.checkValidity());
   const mis = [...form.elements].find(x => x.willValidate && !x.checkValidity());
@@ -158,14 +189,15 @@ form.addEventListener('submit', async ev => {
   const g = Object.fromEntries(new FormData(form));
   if (g.fax) return;
   if (g.eind && g.eind < g.start) { wijs($('f-eind'), 'De laatste dag ligt voor de eerste dag.'); return meld('Nog niet verstuurd. Kijk de laatste dag na.', true); }
-  const knop = form.querySelector('button'); knop.disabled = true; meld('Bezig met versturen…');
-  const { url } = await json('formulier').catch(() => ({}));
-  if (/^https:\/\/script\.google\.com\//.test(url ?? '')) {
+  const knop = form.querySelector('button[type=submit]'); knop.disabled = true; meld('Bezig met versturen…');
+  await formulierAdres; await bezig;
+  if (formUrl) {
+    if (bijlage) g.affiche = bijlage;
     try {
-      const r = await (await fetch(url, { method: 'POST', body: JSON.stringify(g) })).json(); // tekst, dus geen preflight
+      const r = await (await fetch(formUrl, { method: 'POST', body: JSON.stringify(g) })).json(); // tekst, dus geen preflight
       if (!r.ok) throw 0;
-      form.reset(); form.classList.remove('nagekeken'); knop.disabled = false;
-      return meld('Bedankt, je schieting is doorgegeven. Na controle verschijnt ze in de kalender.');
+      form.reset(); wisAffiche(); form.classList.remove('nagekeken'); knop.disabled = false;
+      return meld(g.affiche ? 'Bedankt, je schieting en affiche zijn doorgegeven. Na controle verschijnen ze in de kalender.' : 'Bedankt, je schieting is doorgegeven. Na controle verschijnt ze in de kalender.');
     } catch { /* dan via e-mail */ }
   }
   knop.disabled = false;
@@ -175,7 +207,7 @@ form.addEventListener('submit', async ev => {
   $('f-tekst').value = bericht;
   $('f-gmail').href = 'https://mail.google.com/mail/?' + new URLSearchParams({ view: 'cm', to: 'info@kleiduif.be', su: onderwerp, body: bericht });
   $('f-klaar').hidden = false;
-  meld('Bijna klaar: verstuur nog de e-mail die nu opent. Je affiche mag je als bijlage toevoegen.');
+  meld(bijlage ? 'Bijna klaar: verstuur nog de e-mail die nu opent, en voeg je affiche daar zelf toe als bijlage.' : 'Bijna klaar: verstuur nog de e-mail die nu opent. Je affiche mag je als bijlage toevoegen.');
   location.href = `mailto:info@kleiduif.be?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(bericht.replaceAll('\n', '\r\n'))}`;
 });
 
@@ -234,7 +266,7 @@ if (!rustig) {
   const onthul = () => { wacht = wacht.filter(x => { if (x.getBoundingClientRect().top > innerHeight * .94) return true; x.classList.add('in'); if (x.matches('.fb a')) tel(x.querySelector('b')); return false; }); };
   addEventListener('scroll', () => requestAnimationFrame(onthul), { passive: true });
   addEventListener('resize', onthul); addEventListener('load', onthul); addEventListener('beforeprint', () => wacht.forEach(x => x.classList.add('in')));
-    function tel(b) { const tekst = b.textContent, doel = +tekst.replace(/\D/g, ''), t0 = performance.now(); const f = t => { const u = Math.min(1, (t - t0) / 1400); b.textContent = Math.round(doel * (1 - (1 - u) ** 4)); if (u < 1) requestAnimationFrame(f); else b.textContent = tekst; }; requestAnimationFrame(f); }
+  function tel(b) { const tekst = b.textContent, doel = +tekst.replace(/\D/g, ''), t0 = performance.now(); const f = t => { const u = Math.min(1, (t - t0) / 1400); b.textContent = Math.round(doel * (1 - (1 - u) ** 4)); if (u < 1) requestAnimationFrame(f); else b.textContent = tekst; }; requestAnimationFrame(f); }
 
   // Kleiduiven vliegen door de tekeningen van de disciplines: [baan, start, duur]
   const BANEN = [

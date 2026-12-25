@@ -5,6 +5,7 @@
 const AGENDA_ID = 'PLAK-HIER-DE-AGENDA-ID';   // Instellingen van de agenda > Agenda integreren > Agenda-ID
 const MELD_AAN = 'info@kleiduif.be';          // Hier komt elke aanvraag toe
 const VELDEN = { naam: 100, type: 20, disciplines: 150, start: 10, eind: 10, uren: 100, organisator: 100, adres: 200, tel: 40, web: 300, indiener: 150 };
+const MAP = 'Kleiduif affiches';                  // Map in Google Drive, wordt vanzelf gemaakt
 const SOORTEN = ['Weideschieting', 'Wedstrijd', 'Clubdag', 'Initiatie'];
 const DATUM = /^\d{4}-\d\d-\d\d$/;
 
@@ -19,13 +20,32 @@ function doPost(e) {
     if (aantal >= 20) return antwoord({ ok: false }); // rem op misbruik: 20 per uur
     cache.put('teller', String(aantal + 1), 3600);
     opruimen();
-    const id = Utilities.getUuid();
-    PropertiesService.getScriptProperties().setProperty('s_' + id, JSON.stringify({ g: g, op: Date.now() }));
-    MailApp.sendEmail({ to: MELD_AAN, replyTo: g.indiener, subject: 'Nieuwe schieting: ' + g.naam,
-      body: overzicht(g) + '\n\nGoedkeuren of weigeren:\n' + ScriptApp.getService().getUrl() + '?id=' + id + '\n\nDeel deze link met niemand.' });
+    const p = PropertiesService.getScriptProperties(), id = Utilities.getUuid();
+    const vandaag = Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy-MM-dd'), dag = (p.getProperty('dagteller') || '').split('|');
+    const vandaagAl = dag[0] === vandaag ? Number(dag[1]) : 0;
+    if (vandaagAl >= 60) return antwoord({ ok: false });
+    p.setProperty('dagteller', vandaag + '|' + (vandaagAl + 1));
+    const affiche = ruw.affiche ? leesAffiche(ruw.affiche, id) : null;
+    if (ruw.affiche && !affiche) return antwoord({ ok: false });
+    const bestand = affiche ? map().createFile(affiche) : null;
+    p.setProperty('s_' + id, JSON.stringify({ g: g, op: Date.now(), f: bestand ? bestand.getId() : '', n: bestand ? affiche.getName() : '' }));
+    try { MailApp.sendEmail({ to: MELD_AAN, replyTo: g.indiener, name: 'Kleiduif.be', subject: 'Nieuwe schieting: ' + g.naam, attachments: affiche ? [affiche] : [],
+      body: overzicht(g) + (affiche ? '\n\nDe affiche zit in de bijlage.' : '\n\nGeen affiche meegestuurd.') + '\n\nGoedkeuren of weigeren:\n' + ScriptApp.getService().getUrl() + '?id=' + id + '\n\nDeel deze link met niemand.' });
+    } catch (fout) { p.deleteProperty('s_' + id); if (bestand) weg(bestand.getId()); throw fout; } // dan valt de site terug op e-mail
     return antwoord({ ok: true });
   } catch (fout) { console.error(fout); return antwoord({ ok: false }); }
 }
+
+// Enkel een echte jpg of pdf, hoogstens 4 MB
+function leesAffiche(a, id) {
+  const data = String(a.data || ''), ext = a.ext === 'pdf' ? 'pdf' : 'jpg';
+  if (!data || data.length > 5.6e6 || !/^[A-Za-z0-9+\/]+=*$/.test(data)) return null;
+  const b = Utilities.base64Decode(data), begin = ext === 'pdf' ? [0x25, 0x50, 0x44, 0x46] : [0xff, 0xd8, 0xff];
+  if (!begin.every((x, i) => (b[i] & 0xff) === x)) return null;
+  return Utilities.newBlob(b, ext === 'pdf' ? 'application/pdf' : 'image/jpeg', id + '.' + ext);
+}
+function map() { const m = DriveApp.getFoldersByName(MAP); return m.hasNext() ? m.next() : DriveApp.createFolder(MAP); }
+function weg(bestandId) { try { if (bestandId) DriveApp.getFileById(bestandId).setTrashed(true); } catch (fout) { console.error(fout); } }
 
 function nakijken(r) {
   const g = {};
@@ -43,11 +63,21 @@ function overzicht(g) {
 
 // De link in de mail toont enkel de gegevens. Pas de knop beslist, zodat een mailscanner niets kan goedkeuren.
 function doGet(e) {
+  // De site haalt hier goedgekeurde affiches op. Al de rest blijft verborgen.
+  if (e.parameter && e.parameter.affiche) {
+    const n = String(e.parameter.affiche), v = /^[\w-]{36}\.(jpg|pdf)$/.test(n) && PropertiesService.getScriptProperties().getProperty('a_' + n);
+    let uit = { ok: false };
+    if (v) try { uit = { ok: true, data: Utilities.base64Encode(DriveApp.getFileById(JSON.parse(v).f).getBlob().getBytes()) }; } catch (fout) { console.error(fout); }
+    return ContentService.createTextOutput(JSON.stringify(uit)).setMimeType(ContentService.MimeType.JSON);
+  }
   const id = String((e.parameter && e.parameter.id) || ''), ruw = /^[\w-]{36}$/.test(id) && PropertiesService.getScriptProperties().getProperty('s_' + id);
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const kop = '<meta name="viewport" content="width=device-width"><style>body{font:17px/1.5 system-ui;max-width:560px;margin:40px auto;padding:0 20px}pre{white-space:pre-wrap;font:inherit;background:#f4f4f5;padding:20px;border-radius:8px}button{font:inherit;padding:14px 22px;border:1px solid #15171a;border-radius:6px;background:#fff;margin-right:10px}.ja{background:#ff6a13;border-color:#ff6a13}</style>';
+  const s = ruw ? JSON.parse(ruw) : null;
+  let beeld = '';
+  if (s && s.n) try { beeld = /pdf$/.test(s.n) ? '<p>De affiche is een pdf. Je vindt ze als bijlage in de mail.</p>' : '<p><img alt="Affiche" style="max-width:100%;border-radius:8px" src="data:image/jpeg;base64,' + Utilities.base64Encode(DriveApp.getFileById(s.f).getBlob().getBytes()) + '"></p>'; } catch (fout) { beeld = '<p>De affiche kon niet geladen worden.</p>'; }
   const html = ruw
-    ? kop + '<h1>Schieting nakijken</h1><pre>' + esc(overzicht(JSON.parse(ruw).g)) + '</pre><p id="m"><button class="ja" onclick="b(true)">Goedkeuren</button><button onclick="b(false)">Weigeren</button></p>'
+    ? kop + '<h1>Schieting nakijken</h1><pre>' + esc(overzicht(s.g)) + '</pre>' + beeld + '<p id="m"><button class="ja" onclick="b(true)">Goedkeuren</button><button onclick="b(false)">Weigeren</button></p>'
       + '<script>function b(j){var m=document.getElementById("m");m.textContent="Even geduld...";google.script.run.withSuccessHandler(function(t){m.textContent=t}).withFailureHandler(function(f){m.textContent="Mislukt: "+f.message}).beslis("' + id + '",j)}</script>'
     : kop + '<h1>Niets te doen</h1><p>Deze schieting is al behandeld of de link is verlopen.</p>';
   return HtmlService.createHtmlOutput(html).setTitle('Schieting nakijken');
@@ -58,23 +88,30 @@ function beslis(id, ja) {
   try {
     const p = PropertiesService.getScriptProperties(), ruw = /^[\w-]{36}$/.test(id) && p.getProperty('s_' + id);
     if (!ruw) return 'Deze schieting is al behandeld.';
-    const g = JSON.parse(ruw).g;
+    const s = JSON.parse(ruw), g = s.g;
     if (ja) {
       const agenda = CalendarApp.getCalendarById(AGENDA_ID);
       if (!agenda) throw new Error('Agenda niet gevonden, kijk AGENDA_ID na.');
       const dag = s => { const d = s.split('-').map(Number); return new Date(d[0], d[1] - 1, d[2]); };
-      const info = [['Organisator', g.organisator], ['Uren', g.uren], ['Disciplines', g.disciplines], ['Tel', g.tel], ['Web', g.web]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+      const info = [['Organisator', g.organisator], ['Uren', g.uren], ['Disciplines', g.disciplines], ['Tel', g.tel], ['Web', g.web], ['Affiche', s.n]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
       const opties = { location: g.adres, description: info }, titel = '[' + g.type + '] ' + g.naam;
       if (g.eind && g.eind > g.start) { const na = dag(g.eind); na.setDate(na.getDate() + 1); agenda.createAllDayEvent(titel, dag(g.start), na, opties); }
       else agenda.createAllDayEvent(titel, dag(g.start), opties);
-    }
+      if (s.f) p.setProperty('a_' + s.n, JSON.stringify({ f: s.f, tot: g.eind || g.start }));
+      try { MailApp.sendEmail({ to: g.indiener, replyTo: MELD_AAN, name: 'Kleiduif.be', subject: 'Je schieting komt op Kleiduif.be: ' + g.naam,
+        body: 'Dag,\n\nBedankt om je schieting door te geven. Ze is goedgekeurd en verschijnt binnen een dag in de kalender op https://www.kleiduif.be\n\n' + overzicht(g) + '\n\nVerandert er iets, of gaat de schieting niet door? Laat het weten door deze mail te beantwoorden.\n\nKleiduif.be' }); } catch (fout) { console.error(fout); }
+    } else weg(s.f);
     p.deleteProperty('s_' + id);
     return ja ? 'Goedgekeurd. De schieting staat in de agenda en verschijnt bij de volgende update op de site.' : 'Geweigerd. De gegevens zijn gewist.';
   } finally { slot.releaseLock(); }
 }
 
-// Onbehandelde aanvragen na 60 dagen wissen
+// Onbehandelde aanvragen na 60 dagen wissen, affiches een maand na de schieting
 function opruimen() {
   const p = PropertiesService.getScriptProperties(), alles = p.getProperties();
-  for (const k in alles) if (k.indexOf('s_') === 0 && Date.now() - JSON.parse(alles[k]).op > 60 * 864e5) p.deleteProperty(k);
+  for (const k in alles) {
+    if (k.indexOf('s_') !== 0 && k.indexOf('a_') !== 0) continue;
+    const v = JSON.parse(alles[k]), oud = k[0] === 's' ? Date.now() - v.op > 60 * 864e5 : Date.now() - Date.parse(v.tot) > 31 * 864e5;
+    if (oud) { weg(v.f); p.deleteProperty(k); }
+  }
 }

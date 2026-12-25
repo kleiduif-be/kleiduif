@@ -76,7 +76,7 @@
     <div class="kop">
       <h2>Organiseer je een schieting?</h2>
       <p>Geef ze hier door. We kijken je gegevens na en zetten ze gratis in de kalender.</p>
-      <p>Heb je een affiche? Mail ze naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a> of stuur ze via <a href="https://m.me/kleiduifpagina">Messenger</a>.</p>
+      <p id="affichetip">Heb je een affiche? Mail ze naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a> of stuur ze via <a href="https://m.me/kleiduifpagina">Messenger</a>.</p>
       <img class="foto" src="beeld/schutter-800.webp" srcset="beeld/schutter-800.webp 800w, beeld/schutter-1500.webp 1500w" sizes="(max-width:940px) 92vw, 460px" width="1500" height="1000" loading="lazy" alt="Kleiduifschutter legt aan op een schietstand, van achteren gezien">
     </div>
     <form id="formulier" novalidate>
@@ -92,6 +92,9 @@
       <div class="veld"><label for="f-web">Website of Facebookpagina (niet verplicht)</label><input id="f-web" name="web" type="url" pattern="https?://[^ ]+\.[^ ]+" maxlength="300" placeholder="www.jouwclub.be"></div>
       <div class="veld vol"><label for="f-mail">Jouw e-mailadres (komt niet op de site)</label><input id="f-mail" name="indiener" type="email" autocomplete="email" required maxlength="150"></div>
       <div class="pot" aria-hidden="true"><label for="f-fax">Niet invullen</label><input id="f-fax" name="fax" tabindex="-1" autocomplete="off"></div>
+      <div class="veld vol" id="f-affichevak" hidden><label for="f-affiche">Affiche (niet verplicht)</label>
+        <input id="f-affiche" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><label class="knop lijn klein" id="f-kies" for="f-affiche">Affiche toevoegen</label>
+        <div id="f-voorbeeld" hidden><canvas width="1" height="1" role="img" aria-label="Voorbeeld van je affiche"></canvas><p id="f-bestand"></p><button class="knop lijn klein" id="f-weg" type="button">Verwijder</button></div></div>
       <div class="veld vol vink"><input id="f-ok" name="akkoord" type="checkbox" required><label for="f-ok">Deze gegevens mogen op Kleiduif.be verschijnen. Lees hoe we ermee omgaan in de <a href="privacy.html">privacyverklaring</a>.</label></div>
       <div class="vol"><button class="knop" type="submit">Schieting doorgeven</button><p id="f-melding" role="status"></p>
         <div id="f-klaar" hidden><p>Opent er geen e-mailprogramma? Mail deze gegevens dan zelf naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>.</p><textarea id="f-tekst" readonly rows="7" aria-label="Jouw gegevens"></textarea><p class="acties"><button class="knop lijn klein" id="f-kopie" type="button">Kopieer de gegevens</button><a class="knop lijn klein" id="f-gmail" href="https://mail.google.com/">Open in Gmail</a></p></div></div>

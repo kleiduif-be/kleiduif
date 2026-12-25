@@ -1,6 +1,6 @@
 // Haalt drie keer per dag de gegevens op. Valt een bron uit, dan blijft de vorige versie staan.
 // Gebruik: node scripts/update.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
 import * as L from './lib.mjs';
 
 const map = new URL('../data/', import.meta.url);
@@ -52,7 +52,25 @@ if (cfg.googleAgendaIcal) await bron('eigen agenda', async () => {
 await schrijf('agenda-auto.json', auto);
 
 const standen = await lees('standen.json');
-const agenda = L.metStand(L.samenvoegen([auto.eigen, auto.fbtc, await lees('agenda-handmatig.json', [])], dag), standen);
+const ruw = L.metStand(L.samenvoegen([auto.eigen, auto.fbtc, await lees('agenda-handmatig.json', [])], dag), standen);
+const inMap = async p => (await readdir(new URL('../' + p, import.meta.url)).catch(() => [])).map(b => p + b);
+// Goedgekeurde affiches uit het formulier ophalen, en die van voorbije schietingen opruimen
+const nodig = new Set(ruw.map(e => e.affiche).filter(L.isFormulierAffiche)), { url: formUrl } = await lees('formulier.json', {});
+const heb = (await inMap('data/affiches/')).map(p => p.split('/').pop());
+if (nodig.size && formUrl) await bron('affiches', async () => {
+  const mis = [];
+  for (const n of [...nodig].filter(n => !heb.includes(n))) try {
+    const r = await (await haal(`${formUrl}?affiche=${n}`)).json(), b = Buffer.from(r.data ?? '', 'base64');
+    if (!r.ok || b.subarray(0, 3).toString('hex') !== (n.endsWith('.pdf') ? '255044' : 'ffd8ff')) throw new Error('geen geldig bestand');
+    await mkdir(new URL('affiches/', map), { recursive: true });
+    await writeFile(new URL('affiches/' + n, map), b);
+  } catch (e) { mis.push(`${n}: ${e.message}`); }
+  if (mis.length) throw new Error(mis.join(', '));
+  return `${nodig.size} affiches`;
+});
+for (const n of heb) if (L.isFormulierAffiche(n) && !nodig.has(n)) await rm(new URL('affiches/' + n, map));
+const { events: agenda, waarschuwing: zonderAffiche } = L.metAffiche(ruw, [...await inMap('beeld/affiches/'), ...await inMap('data/affiches/')]);
+zonderAffiche.forEach(w => console.log('::warning::' + w));
 await schrijf('agenda.json', agenda);
 await writeFile(new URL('../agenda.ics', import.meta.url), L.maakIcs(agenda, nu));
 

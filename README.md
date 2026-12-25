@@ -33,6 +33,8 @@ Beschrijving: Organisator: Club X
               Web: https://...
 ```
 
+Heb je een affiche, zet het bestand (jpg, png, webp of pdf) dan in `beeld/affiches/` en voeg de regel `Affiche: heers.jpg` toe aan de beschrijving. Affiches uit het formulier komen vanzelf mee.
+
 Het adres in *Locatie* zorgt voor de knop *Navigeer*. Maak voor elke datum een aparte afspraak: van een herhaling komt enkel de eerste datum mee. Zet niets privé in deze agenda. Wil je dat inzendingen via het formulier hier vanzelf in komen, volg dan `formulier/LEESMIJ.md`.
 
 Je kan ook `data/agenda-handmatig.json` aanpassen.

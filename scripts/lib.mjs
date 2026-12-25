@@ -81,11 +81,11 @@ export function parseIcs(ics) {
     let e = tijd(v('DTEND'));
     if (e && !e.uur) e.dag = plusDag(e.dag, -1); // einddag is in iCal exclusief
     // Regels als "Tel: ..." of "Organisator: ..." in de beschrijving
-    const info = Object.fromEntries((v('DESCRIPTION')?.w ?? '').split(/\\n|<br\s*\/?>/i).map(r => tekst(schoon(r)).match(/^(organisator|tel|mail|web|uren|disciplines?)\s*:\s*(.+)$/i)).filter(Boolean).map(r => [r[1].toLowerCase(), r[2]]));
+    const info = Object.fromEntries((v('DESCRIPTION')?.w ?? '').split(/\\n|<br\s*\/?>/i).map(r => tekst(schoon(r)).match(/^(organisator|tel|mail|web|uren|disciplines?|affiche)\s*:\s*(.+)$/i)).filter(Boolean).map(r => [r[1].toLowerCase(), r[2]]));
     const m = naam.match(/^\[([^\]]+)\]\s*(.*)$/);
     uit.push({ id: 'eigen-' + v('UID')?.w.replace(/[^\w-]/g, '').slice(0, 40) + '-' + s.dag, titel: m?.[2] || naam, start: s.dag, uur: s.uur,
-            eind: e && e.dag > s.dag ? e.dag : undefined, ...(l => l ? { plaats: l.match(/\b\d{4,5}(?: ?[A-Z]{2}\b)? +([^,\d]+)/)?.[1].trim() ?? l, adres: /\d/.test(l) ? l : undefined } : {})(schoon(v('LOCATION')?.w)),
-      type: m?.[1] ?? 'Schieting', organisator: info.organisator, tel: info.tel, mail: info.mail, uren: info.uren, discipline: info.disciplines ?? info.discipline, url: info.web ?? v('URL')?.w });
+      eind: e && e.dag > s.dag ? e.dag : undefined, ...(l => l ? { plaats: l.match(/\b\d{4,5}(?: ?[A-Z]{2}\b)? +([^,\d]+)/)?.[1].trim() ?? l, adres: /\d/.test(l) ? l : undefined } : {})(schoon(v('LOCATION')?.w)),
+      type: m?.[1] ?? 'Schieting', organisator: info.organisator, tel: info.tel, mail: info.mail, uren: info.uren, discipline: info.disciplines ?? info.discipline, url: info.web ?? v('URL')?.w, affiche: info.affiche });
   }
   return { events: uit, waarschuwing };
 }
@@ -124,7 +124,7 @@ export function maakIcs(events, stempel) {
     if (e.uur && !e.eind) r.push(`DTSTART:${utc(e.start, e.uur)}`);
     else r.push(`DTSTART;VALUE=DATE:${kaal(e.start)}`, `DTEND;VALUE=DATE:${kaal(plusDag(e.eind ?? e.start, 1))}`);
     if (e.adres ?? e.plaats) r.push(`LOCATION:${esc(e.adres ?? e.plaats)}`);
-    r.push(`DESCRIPTION:${esc([e.type, e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.tel && `Tel: ${e.tel}`, e.mail && `Mail: ${e.mail}`, e.url && `Info: ${e.url}`, 'Controleer de datum bij de organisator.'].filter(Boolean).join('\n'))}`);
+    r.push(`DESCRIPTION:${esc([e.type, e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.tel && `Tel: ${e.tel}`, e.mail && `Mail: ${e.mail}`, e.url && `Info: ${e.url}`, e.affiche && `Affiche: https://www.kleiduif.be/${e.affiche.split('/').map(encodeURIComponent).join('/')}`, 'Controleer de datum bij de organisator.'].filter(Boolean).join('\n'))}`);
     if (e.url) r.push(`URL:${e.url}`);
     r.push('END:VEVENT');
   }
@@ -137,6 +137,22 @@ export const metStand = (events, standen) => events.map(e => {
   const s = standen.find(s => `${e.plaats ?? ''} ${e.adres ?? ''}`.toLowerCase().includes(s.naam.toLowerCase()));
   return s ? { ...e, stand: s.naam, adres: e.adres ?? (s.adres && `${s.naam}, ${s.adres}`) } : e;
 });
+
+// Affiches uit het formulier heten <code>.jpg of <code>.pdf
+export const isFormulierAffiche = n => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.(jpg|pdf)$/.test(n ?? '');
+// Koppelt "Affiche: heers.jpg" aan een bestand. Hoofdletters en extensie mogen verschillen.
+export function metAffiche(events, paden) {
+  const sleutel = s => s.normalize('NFC').toLowerCase().trim(), zonder = s => sleutel(s).replace(/\.[a-z0-9]+$/, '');
+  const kort = p => p.split('/').pop(), goed = paden.filter(b => /\.(jpe?g|png|webp|pdf)$/i.test(b)), waarschuwing = [];
+  const uit = events.map(({ affiche, ...e }) => {
+    if (!affiche) return e;
+    const b = goed.find(b => sleutel(kort(b)) === sleutel(affiche)) ?? goed.find(b => zonder(kort(b)) === zonder(affiche));
+    if (b) return { ...e, affiche: b };
+    waarschuwing.push(`affiche "${affiche}" van "${e.titel}" staat niet in beeld/affiches (jpg, png, webp of pdf).`);
+    return e;
+  });
+  return { events: uit, waarschuwing };
+}
 
 export const weerPerStand = (json, standen) => Object.fromEntries([].concat(json).map((j, i) => [standen[i].naam,
   j.daily.time.map((dag, n) => ({ dag, code: j.daily.weather_code[n], max: j.daily.temperature_2m_max[n], wind: j.daily.wind_speed_10m_max[n], neerslag: j.daily.precipitation_probability_max[n] }))]));
