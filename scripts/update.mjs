@@ -6,10 +6,16 @@ import * as L from './lib.mjs';
 const map = new URL('../data/', import.meta.url);
 const lees = async (n, leeg) => { try { return JSON.parse(await readFile(new URL(n, map), 'utf8')); } catch (e) { if (leeg !== undefined && e.code === 'ENOENT') return leeg; throw e; } };
 const schrijf = (n, d) => writeFile(new URL(n, map), JSON.stringify(d, null, 1) + '\n');
-const haal = async url => {
-  const r = await fetch(url, { headers: { 'User-Agent': 'kleiduif.be (dagelijkse update)' }, signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r;
+const haal = async (url, nog = 2) => {
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'kleiduif.be (dagelijkse update)' }, signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r;
+  } catch (e) { // sites haperen soms even: na 5 en 15 seconden opnieuw proberen
+    if (!nog || process.env.KLEIDUIF_TEST) throw e;
+    await new Promise(k => setTimeout(k, nog === 2 ? 5000 : 15000));
+    return haal(url, nog - 1);
+  }
 };
 
 const cfg = await lees('config.json');
