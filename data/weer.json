@@ -1,13 +1,6 @@
 {
  "Tir der Kempen": [
   {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 12.7,
-   "wind": 19.1,
-   "neerslag": 21
-  },
-  {
    "dag": "2026-12-26",
    "code": 53,
    "max": 11.5,
@@ -48,16 +41,16 @@
    "max": 5.5,
    "wind": 22,
    "neerslag": 50
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 85,
+   "max": 6,
+   "wind": 19.9,
+   "neerslag": 50
   }
  ],
  "Klein Brabantse Shooting Club": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 13.2,
-   "wind": 18.7,
-   "neerslag": 3
-  },
   {
    "dag": "2026-12-26",
    "code": 53,
@@ -99,16 +92,16 @@
    "max": 5.7,
    "wind": 21.6,
    "neerslag": 53
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 85,
+   "max": 6.3,
+   "wind": 21.4,
+   "neerslag": 44
   }
  ],
  "International Shooting Center Bauffe": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 12.5,
-   "wind": 19.1,
-   "neerslag": 12
-  },
   {
    "dag": "2026-12-26",
    "code": 61,
@@ -150,16 +143,16 @@
    "max": 5.8,
    "wind": 24,
    "neerslag": 43
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 51,
+   "max": 6.3,
+   "wind": 22.5,
+   "neerslag": 41
   }
  ],
  "Chérimont": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 11.4,
-   "wind": 17.3,
-   "neerslag": 27
-  },
   {
    "dag": "2026-12-26",
    "code": 61,
@@ -201,16 +194,16 @@
    "max": 5,
    "wind": 25.4,
    "neerslag": 47
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 85,
+   "max": 5.2,
+   "wind": 23.8,
+   "neerslag": 42
   }
  ],
  "Ranger's Club": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 11.2,
-   "wind": 17.3,
-   "neerslag": 27
-  },
   {
    "dag": "2026-12-26",
    "code": 61,
@@ -252,16 +245,16 @@
    "max": 4.8,
    "wind": 25.4,
    "neerslag": 47
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 85,
+   "max": 5,
+   "wind": 23.8,
+   "neerslag": 42
   }
  ],
  "Clays Club Bouvignois": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 11,
-   "wind": 13.7,
-   "neerslag": 29
-  },
   {
    "dag": "2026-12-26",
    "code": 53,
@@ -303,16 +296,16 @@
    "max": 5,
    "wind": 24.9,
    "neerslag": 54
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 53,
+   "max": 5.3,
+   "wind": 23.2,
+   "neerslag": 42
   }
  ],
  "De Wildenberg": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 12.2,
-   "wind": 18.7,
-   "neerslag": 50
-  },
   {
    "dag": "2026-12-26",
    "code": 51,
@@ -354,16 +347,16 @@
    "max": 5.4,
    "wind": 23.1,
    "neerslag": 47
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 85,
+   "max": 5.8,
+   "wind": 25,
+   "neerslag": 43
   }
  ],
  "Clayming": [
-  {
-   "dag": "2026-12-25",
-   "code": 51,
-   "max": 12.2,
-   "wind": 26.6,
-   "neerslag": 16
-  },
   {
    "dag": "2026-12-26",
    "code": 53,
@@ -405,6 +398,13 @@
    "max": 5.3,
    "wind": 23.8,
    "neerslag": 39
+  },
+  {
+   "dag": "2027-01-01",
+   "code": 51,
+   "max": 6,
+   "wind": 22.8,
+   "neerslag": 33
   }
  ]
 }
