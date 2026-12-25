@@ -31,6 +31,7 @@ Beschrijving: Organisator: Club X
               Disciplines: Compak
               Tel: 0470 00 00 00
               Web: https://...
+              Opmerkingen: Inschrijven tot 16 uur
 ```
 
 Heb je een affiche, zet het bestand (jpg, png, webp of pdf) dan in `beeld/affiches/` en voeg de regel `Affiche: heers.jpg` toe aan de beschrijving. Affiches uit het formulier komen vanzelf mee.

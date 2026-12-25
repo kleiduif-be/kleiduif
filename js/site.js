@@ -15,7 +15,7 @@ function googleLink(e) {
   const uur = e.uur && !e.eind;
   const na = uur && String(Math.min(23, +e.uur.slice(0, 2) + 3)).padStart(2, '0') + e.uur.slice(3);
   const datums = uur ? `${kaal(e.start)}T${e.uur.replace(':', '')}00/${kaal(e.start)}T${na}00` : `${kaal(e.start)}/${kaal(plus(e.eind ?? e.start, 1))}`;
-  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: e.titel, dates: datums, ctz: 'Europe/Brussels', location: e.adres ?? e.plaats ?? '', details: [e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.tel && `Tel: ${e.tel}`, e.url].filter(Boolean).join('\n') });
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: e.titel, dates: datums, ctz: 'Europe/Brussels', location: e.adres ?? e.plaats ?? '', details: [e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.tel && `Tel: ${e.tel}`, e.opmerking, e.url].filter(Boolean).join('\n') });
 }
 
 const LUCHT = c => c === 0 ? 'Helder' : c <= 2 ? 'Licht bewolkt' : c === 3 ? 'Bewolkt' : c <= 48 ? 'Mist' : c <= 57 ? 'Motregen' : c <= 67 ? 'Regen' : c <= 77 ? 'Sneeuw' : c <= 82 ? 'Buien' : c <= 86 ? 'Sneeuwbuien' : 'Onweer';
@@ -51,7 +51,7 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
       const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
       const foto = affiche(e) && !isPdf(e);
       return `<details class="ev${foto ? ' met' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
-        <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
+        <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
         <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a></p></div>${foto ? `<a class="affiche" href="${affiche(e)}" target="_blank" rel="noopener"><img src="${affiche(e)}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
     }).join('') + (sel.length > toon.length ? `<button type="button" id="meer" class="knop lijn meer">Toon alle ${sel.length} schietingen</button>` : '') || '<p class="leeg">Geen schietingen gevonden. Kies een andere soort.</p>';
   };
@@ -138,7 +138,7 @@ const form = $('formulier'), meld = (t, fout) => { $('f-melding').textContent = 
 // Toont de fout ook bij het veld zelf, zodat je ze op een telefoon meteen ziet
 const wijs = (veld, t) => { form.querySelector('.veldfout')?.remove(); const p = document.createElement('p'); p.className = 'veldfout'; p.id = 'veldfout'; p.textContent = t; veld.closest('.veld').append(p); veld.setAttribute('aria-describedby', 'veldfout'); veld.focus(); };
 form.addEventListener('input', e => { if (e.target.closest('.veld')?.querySelector('.veldfout') && e.target.checkValidity()) form.querySelector('.veldfout').remove(); });
-$('f-start').min = $('f-eind').min = nu;
+$('f-start').min = nu;
 const leeg = () => { for (const x of form.querySelectorAll('.dagveld input')) x.parentNode.classList.toggle('nogleeg', !x.value && !x.validity.badInput); };
 form.addEventListener('input', leeg); form.addEventListener('change', leeg); form.addEventListener('reset', () => setTimeout(leeg)); leeg();
 $('f-kopie').addEventListener('click', async e => {
@@ -175,24 +175,46 @@ $('f-affiche').addEventListener('change', e => {
   bezig = leesAffiche(f).catch(t => { wisAffiche(); wijs($('f-affiche'), typeof t === 'string' ? t : 'Dit bestand kunnen we niet lezen. Kies een foto (jpg of png) of een pdf.'); });
 });
 $('f-weg').addEventListener('click', () => { wisAffiche(); $('f-affiche').focus(); });
-$('f-start').addEventListener('change', () => { $('f-eind').min = $('f-start').value || nu; });
+// Een schieting van meer dagen: elke dag krijgt eigen uren, de datums volgen op elkaar
+const rijen = () => [...form.querySelectorAll('.dagrij')];
+const dagTitels = () => {
+  const r = rijen(), s = $('f-start').value;
+  r.forEach((x, i) => {
+    const t = s ? fmt(plus(s, i), { weekday: 'long', day: 'numeric', month: 'long' }) : `Dag ${i + 1}`, n = x.querySelector('.dagnaam');
+    n.textContent = t[0].toUpperCase() + t.slice(1); n.hidden = r.length < 2; x.setAttribute('aria-label', 'Openingsuren ' + t);
+  });
+  $('f-meer').hidden = r.length >= 5; $('f-minder').hidden = r.length < 2;
+};
+$('f-meer').addEventListener('click', () => {
+  const n = rijen().length + 1, x = rijen()[0].cloneNode(true);
+  x.querySelector('.veldfout')?.remove();
+  for (const k of ['van', 'tot']) { const u = x.querySelector('.uur' + k); u.id = `f-${k}${n}`; u.value = ''; u.removeAttribute('aria-describedby'); u.removeAttribute('aria-invalid'); u.closest('.veld').querySelector('label').htmlFor = u.id; }
+  rijen().at(-1).after(x); form.classList.remove('nagekeken'); dagTitels(); x.querySelector('.uurvan').focus();
+});
+$('f-minder').addEventListener('click', () => { rijen().at(-1).remove(); dagTitels(); $('f-meer').focus(); });
+$('f-start').addEventListener('change', dagTitels); $('f-start').addEventListener('input', dagTitels);
+form.addEventListener('reset', () => { rijen().slice(1).forEach(x => x.remove()); setTimeout(dagTitels); });
+const urenTekst = start => {
+  const u = rijen().map(x => `${x.querySelector('.uurvan').value} tot ${x.querySelector('.uurtot').value} uur`);
+  return new Set(u).size === 1 ? u[0] : u.map((t, i) => `${fmt(plus(start, i), { weekday: 'long' })} ${t}`).join(', ');
+};
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
-  for (const x of form.querySelectorAll('input:not([type=checkbox]):not([type=date]):not([type=file])')) x.value = x.value.trim();
+  for (const x of form.querySelectorAll('input:not([type=checkbox]):not([type=date]):not([type=file]), textarea')) x.value = x.value.trim();
   $('f-klaar').hidden = true;
   for (const x of form.elements) if (x.willValidate) x.setAttribute('aria-invalid', !x.checkValidity());
   const mis = [...form.elements].find(x => x.willValidate && !x.checkValidity());
   form.classList.add('nagekeken');
   form.querySelector('.veldfout')?.remove();
   if (mis) {
-    const t = mis.name === 'van' ? 'Kies vanaf wanneer het terrein open is.' : mis.name === 'tot' ? 'Kies tot wanneer het terrein open is.' : mis.type === 'checkbox' ? 'Vink nog aan dat de gegevens op de site mogen.' : !mis.value ? 'Vul dit nog in.' : mis.type === 'email' ? 'Dit e-mailadres klopt niet.' : mis.type === 'url' ? 'Dit webadres klopt niet.' : mis.type === 'date' ? mis.id === 'f-eind' ? 'De laatste dag ligt voor de eerste dag.' : 'Kies een datum vanaf vandaag.' : 'Kijk dit nog eens na.';
+    const t = mis.className === 'uurvan' ? 'Kies vanaf wanneer het terrein open is.' : mis.className === 'uurtot' ? 'Kies tot wanneer het terrein open is.' : mis.type === 'checkbox' ? 'Vink nog aan dat de gegevens op de site mogen.' : !mis.value ? 'Vul dit nog in.' : mis.type === 'email' ? 'Dit e-mailadres klopt niet.' : mis.type === 'url' ? 'Dit webadres klopt niet.' : mis.type === 'date' ? 'Kies een datum vanaf vandaag.' : 'Kijk dit nog eens na.';
     wijs(mis, t); return meld('Nog niet verstuurd. Kijk het rood gemarkeerde veld na.', true);
   }
   const g = Object.fromEntries(new FormData(form));
   if (g.fax) return;
-  if (g.eind && g.eind < g.start) { wijs($('f-eind'), 'De laatste dag ligt voor de eerste dag.'); return meld('Nog niet verstuurd. Kijk de laatste dag na.', true); }
-  if (parseFloat(g.tot.replace('.3', '.5')) <= parseFloat(g.van.replace('.3', '.5'))) { wijs($('f-tot'), 'Het einduur moet na het beginuur liggen.'); return meld('Nog niet verstuurd. Kijk de uren na.', true); }
-  g.uren = `${g.van} tot ${g.tot} uur`; delete g.van; delete g.tot;
+  const uur = x => parseFloat(x.value.replace('.3', '.5')), scheef = rijen().find(x => uur(x.querySelector('.uurtot')) <= uur(x.querySelector('.uurvan')));
+  if (scheef) { wijs(scheef.querySelector('.uurtot'), 'Het einduur moet na het beginuur liggen.'); return meld('Nog niet verstuurd. Kijk de uren na.', true); }
+  g.uren = urenTekst(g.start); g.eind = rijen().length > 1 ? plus(g.start, rijen().length - 1) : '';
   const knop = form.querySelector('button[type=submit]'); knop.disabled = true; meld('Bezig met versturen…');
   await formulierAdres; await bezig;
   if (formUrl) {
@@ -205,7 +227,7 @@ form.addEventListener('submit', async ev => {
     } catch { /* dan via e-mail */ }
   }
   knop.disabled = false;
-  const N = { naam: 'Naam', type: 'Soort', disciplines: 'Disciplines', start: 'Datum', eind: 'Laatste dag', uren: 'Uren', organisator: 'Organisator', adres: 'Adres', tel: 'Tel', web: 'Web', indiener: 'Ingediend door' };
+  const N = { naam: 'Naam', type: 'Soort', disciplines: 'Disciplines', start: 'Datum', eind: 'Laatste dag', uren: 'Uren', organisator: 'Organisator', adres: 'Adres', tel: 'Tel', web: 'Web', opmerking: 'Opmerkingen', indiener: 'Ingediend door' };
   const tekst = Object.entries(N).filter(([k]) => g[k]).map(([k, n]) => `${n}: ${g[k]}`).join('\n');
   const onderwerp = 'Nieuwe schieting: ' + g.naam, bericht = tekst + '\n\nDeze gegevens mogen op Kleiduif.be verschijnen.';
   $('f-tekst').value = bericht;

@@ -4,7 +4,7 @@
  */
 const AGENDA_ID = '44865c3fd05795b6b62e5acbafde179bcf5d9a774a07cb2fc78a61fa944a1afb@group.calendar.google.com';   // Instellingen van de agenda > Agenda integreren > Agenda-ID
 const MELD_AAN = 'info@kleiduif.be';          // Hier komt elke aanvraag toe
-const VELDEN = { naam: 100, type: 20, disciplines: 150, start: 10, eind: 10, uren: 100, organisator: 100, adres: 200, tel: 40, web: 300, indiener: 150 };
+const VELDEN = { naam: 100, type: 20, disciplines: 150, start: 10, eind: 10, uren: 200, organisator: 100, adres: 200, tel: 40, web: 300, opmerking: 300, indiener: 150 };
 const SITE = 'https://www.kleiduif.be/';
 const MAP = 'Kleiduif affiches';                  // Map in Google Drive, wordt vanzelf gemaakt
 const SOORTEN = ['Weideschieting', 'Wedstrijd', 'Clubdag', 'Initiatie'];
@@ -60,7 +60,7 @@ function nakijken(r) {
 
 function overzicht(g) {
   return [['Naam', g.naam], ['Soort', g.type], ['Datum', g.start + (g.eind ? ' tot en met ' + g.eind : '')], ['Uren', g.uren], ['Adres', g.adres], ['Disciplines', g.disciplines],
-    ['Organisator', g.organisator], ['Tel', g.tel], ['Web', g.web], ['Ingediend door', g.indiener]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+    ['Organisator', g.organisator], ['Tel', g.tel], ['Web', g.web], ['Opmerkingen', g.opmerking], ['Ingediend door', g.indiener]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
 }
 
 // Vraagt een aanvraag op of beslist erover. Enkel wie de link uit de mail heeft, kent de code.
@@ -105,7 +105,7 @@ function beslis(id, ja) {
       const agenda = CalendarApp.getCalendarById(AGENDA_ID);
       if (!agenda) throw new Error('Agenda niet gevonden, kijk AGENDA_ID na.');
       const dag = s => { const d = s.split('-').map(Number); return new Date(d[0], d[1] - 1, d[2]); };
-      const info = [['Organisator', g.organisator], ['Uren', g.uren], ['Disciplines', g.disciplines], ['Tel', g.tel], ['Web', g.web], ['Affiche', s.n]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+      const info = [['Organisator', g.organisator], ['Uren', g.uren], ['Disciplines', g.disciplines], ['Tel', g.tel], ['Web', g.web], ['Opmerkingen', g.opmerking], ['Affiche', s.n]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
       const opties = { location: g.adres, description: info }, titel = '[' + g.type + '] ' + g.naam;
       if (g.eind && g.eind > g.start) { const na = dag(g.eind); na.setDate(na.getDate() + 1); agenda.createAllDayEvent(titel, dag(g.start), na, opties); }
       else agenda.createAllDayEvent(titel, dag(g.start), opties);
