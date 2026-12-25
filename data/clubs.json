@@ -18,8 +18,8 @@
   "naam": "Clayming te Maroeuil (F)",
   "lat": 50.3343659,
   "lon": 2.7383421,
-  "eigenStand": true,
-  "web": "https://www.clayming.com/?lang=nl"
+  "web": "https://www.clayming.com/?lang=nl",
+  "eigenStand": true
  },
  {
   "nr": "828",
@@ -61,8 +61,8 @@
   "naam": "Flanders Clayshooting te Weert (NL)",
   "lat": 51.275658,
   "lon": 5.6562224,
-  "eigenStand": true,
-  "web": "https://www.schietbaandewildenberg.nl/flanders-clay-shooting/"
+  "web": "https://www.schietbaandewildenberg.nl/flanders-clay-shooting/",
+  "eigenStand": true
  },
  {
   "nr": "834",
@@ -90,8 +90,8 @@
   "naam": "Klein Brabantse Shooting Club Ruisbroek",
   "lat": 51.079416,
   "lon": 4.347642,
-  "eigenStand": true,
-  "web": "https://www.shootingclub.be/"
+  "web": "https://www.shootingclub.be/",
+  "eigenStand": true
  },
  {
   "nr": "840",
@@ -105,8 +105,8 @@
   "naam": "Tir der Kempen Noorderwijk",
   "lat": 51.1361743,
   "lon": 4.8050847,
-  "eigenStand": true,
-  "web": "https://www.tirderkempen.be/"
+  "web": "https://www.tirderkempen.be/",
+  "eigenStand": true
  },
  {
   "nr": "832",
