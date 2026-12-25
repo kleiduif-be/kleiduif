@@ -1,16 +1,4 @@
 {
  "fbtc": [],
- "eigen": [
-  {
-   "id": "eigen-llv7rfk8br2duskoeac84o7pv0googlecom-2027-05-08",
-   "titel": "TEST Geraardsbergen",
-   "start": "2027-05-08",
-   "eind": "2027-05-09",
-   "plaats": "Astridlaan",
-   "type": "Weideschieting",
-   "organisator": "Kleiduif.be",
-   "uren": "9 tot 18u",
-   "affiche": "23aa9cbd-f7ea-422c-92bd-30c5604ebb0e.jpg"
-  }
- ]
+ "eigen": []
 }

@@ -22,15 +22,4 @@ TZOFFSETTO:+0100
 TZNAME:CET
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:eigen-llv7rfk8br2duskoeac84o7pv0googlecom-2027-05-08@kleiduif.be
-DTSTAMP:20261225T211537Z
-SUMMARY:TEST Geraardsbergen
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270510
-LOCATION:Astridlaan
-DESCRIPTION:Weideschieting\nOrganisator: Kleiduif.be\nUren: 9 tot 18u\nAf
- fiche: https://www.kleiduif.be/data/affiches/23aa9cbd-f7ea-422c-92bd-30c
- 5604ebb0e.jpg\nControleer de datum bij de organisator.
-END:VEVENT
 END:VCALENDAR
