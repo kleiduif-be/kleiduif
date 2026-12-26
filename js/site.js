@@ -104,6 +104,7 @@ $('kopie').addEventListener('click', async e => {
 });
 
 // Standen, kaart en weer
+const standSlug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70); // zelfde als in scripts/paginas.mjs
 const STEDEN = { Aalst: [50.94, 4.04], Antwerpen: [51.22, 4.4], Brugge: [51.21, 3.22], Brussel: [50.85, 4.35], Gent: [51.05, 3.72], Hasselt: [50.93, 5.34], Kortrijk: [50.83, 3.26], Leuven: [50.88, 4.7], Mechelen: [51.03, 4.48], Turnhout: [51.32, 4.94] };
 const K = Math.cos(50.7 * Math.PI / 180) * 200, px = (lat, lon) => [(lon - 1.9) * K, (51.75 - lat) * 200];
 
@@ -128,7 +129,7 @@ Promise.all([json('standen'), json('kaart'), weer]).then(([standen, land, W]) =>
     $('kaart').querySelector('.puls')?.remove();
     if (s.status !== 'dicht') t.insertAdjacentHTML('beforebegin', `<ellipse class="puls" cx="${x}" cy="${y}" rx="9" ry="5.5"/>`);
     const dagen = (W[s.naam] ?? []).filter(x => x.dag >= nu).slice(0, 4);
-    $('detail').innerHTML = `<div><h3>${esc(s.naam)}</h3>${s.status === 'dicht' ? '<span class="merkje">Gesloten</span>' : ''}<p>${esc(s.adres ?? `${s.plaats}, ${({ BE: 'België', NL: 'Nederland', FR: 'Frankrijk' })[s.land] ?? s.land}`)}</p>${belMail(s) ? `<p>${belMail(s)}</p>` : ''}${s.tijdelijk && s.tijdelijk.tot >= nu ? `<p><strong>${esc(s.tijdelijk.tekst)}</strong></p>` : ''}<p class="zacht">${s.nota ? `${esc(s.nota)} Nagekeken op ${lang(s.gezien)}.` : 'Bekijk openingsuren en tarieven op de site van de stand.'}</p>
+    $('detail').innerHTML = `<div><h3><a href="/standen/${standSlug(s.naam)}.html">${esc(s.naam)}</a></h3>${s.status === 'dicht' ? '<span class="merkje">Gesloten</span>' : ''}<p>${esc(s.adres ?? `${s.plaats}, ${({ BE: 'België', NL: 'Nederland', FR: 'Frankrijk' })[s.land] ?? s.land}`)}</p>${belMail(s) ? `<p>${belMail(s)}</p>` : ''}${s.tijdelijk && s.tijdelijk.tot >= nu ? `<p><strong>${esc(s.tijdelijk.tekst)}</strong></p>` : ''}<p class="zacht">${s.nota ? `${esc(s.nota)} Nagekeken op ${lang(s.gezien)}.` : 'Bekijk openingsuren en tarieven op de site van de stand.'}</p>
       <nav aria-label="${esc(s.naam)}">${route(s.adres ? `${s.naam}, ${s.adres}` : s.plaatsZeker === false ? s.naam : `${s.lat},${s.lon}`, s.naam)}<a class="knop licht klein" href="${link(s.web)}">Website</a></nav></div>
       <div><div class="weer">${dagen.map(w => `<div>${w.dag === nu ? 'vandaag' : fmt(w.dag, { weekday: 'long' })}<b>${Math.round(w.max)}°</b>${LUCHT(w.code)}<br>Wind ${Math.round(w.wind)} km/u<br>Neerslagkans ${Math.round(w.neerslag ?? 0)}%</div>`).join('')}</div></div>`;
   };
