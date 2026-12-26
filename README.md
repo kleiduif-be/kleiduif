@@ -90,3 +90,7 @@ Als een bron uitvalt of van opbouw verandert, blijft de vorige versie staan. Je 
 ## Wat je zelf nakijkt
 
 - `data/standen.json`: openingsuren en sluitingen. Een tijdelijke sluiting zet je bij `tijdelijk`, met een einddatum. Ze verdwijnt daarna vanzelf. Pas ook de datum bij `gezien` aan.
+
+## Bron van de postcodes
+
+`data/postcodes.json` is afgeleid van https://github.com/jief/zipcode-belgium, met coördinaten van OpenStreetMap. © OpenStreetMap-bijdragers, beschikbaar onder de [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
