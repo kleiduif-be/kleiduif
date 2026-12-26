@@ -1,1 +1,11 @@
-<!DOCTYPE html><html lang="nl-BE"><meta charset="utf-8"><title>Pagina niet gevonden</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css"><body class="donker" style="min-height:100vh"><main class="band"><h1>Mis geschoten</h1><p style="margin:16px 0">Deze pagina bestaat niet of niet meer.</p><a href="/">Naar Kleiduif.be</a></main></body></html>
+<!DOCTYPE html><html lang="nl-BE"><meta charset="utf-8"><title>Pagina niet gevonden | Kleiduif.be</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/css/site.css">
+<script>
+// Oude links naar het juiste deel van de nieuwe site
+(function () {
+  var p = location.pathname.toLowerCase(), naar =
+    /wetgeving|11-info|wapen|laders|licentie/.test(p) ? '/#wetgeving' : /toevoegen/.test(p) ? '/#indienen' : /evenementen|icagenda|^\/schietingen\/./.test(p) ? '/schietingen/' :
+    /accommodaties|^\/standen\/./.test(p) ? '/standen/' : /clubs\/.|verenigingen/.test(p) ? '/clubs/' : /artikels/.test(p) ? '/#nieuws' : /^\/index\.php/.test(p) ? '/' : '';
+  if (naar) location.replace(naar);
+})();
+</script>
+<body class="donker" style="min-height:100vh"><main class="band"><h1>Mis geschoten</h1><p style="margin:16px 0">Deze pagina bestaat niet of niet meer.</p><p style="display:flex;flex-wrap:wrap;gap:20px"><a href="/">Naar Kleiduif.be</a><a href="/schietingen/">Schietingen</a><a href="/standen/">Standen</a></p></main></body></html>

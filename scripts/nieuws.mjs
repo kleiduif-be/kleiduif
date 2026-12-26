@@ -1,5 +1,6 @@
 // Zet content/nieuws/*.md om naar webpagina's, RSS en sitemap. Gebruik: node scripts/nieuws.mjs
 import { readdir, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
+import { paginas } from './paginas.mjs';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be/';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const veilig = u => /^(https?:\/\/|\/|mailto:|\.\.\/)/i.test(u) ? u : '#';
@@ -44,5 +45,6 @@ ${a.html}
 `);
 await writeFile(new URL('data/nieuws.json', wortel), JSON.stringify(uit.map(({ html, ...r }) => r), null, 1) + '\n');
 await writeFile(new URL('nieuws.xml', wortel), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Kleiduif.be nieuws</title><link>${SITE}</link><description>Nieuws over kleiduifschieten</description>${uit.map(a => `<item><title>${esc(a.titel)}</title><link>${SITE}nieuws/${a.slug}.html</link><guid>${SITE}nieuws/${a.slug}.html</guid><pubDate>${new Date(a.datum + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(a.intro)}</description></item>`).join('')}</channel></rss>\n`);
-await writeFile(new URL('sitemap.xml', wortel), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url>${uit.map(a => `<url><loc>${SITE}nieuws/${a.slug}.html</loc><lastmod>${a.datum}</lastmod></url>`).join('')}</urlset>\n`);
+const extra = await paginas();
+await writeFile(new URL('sitemap.xml', wortel), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url>${extra.map(p => `<url><loc>${SITE.slice(0, -1)}${p}</loc></url>`).join('')}${uit.map(a => `<url><loc>${SITE}nieuws/${a.slug}.html</loc><lastmod>${a.datum}</lastmod></url>`).join('')}</urlset>\n`);
 console.log(`${uit.length} nieuwsartikel(s)`);
