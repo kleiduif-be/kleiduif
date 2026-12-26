@@ -22,15 +22,4 @@ TZOFFSETTO:+0100
 TZNAME:CET
 END:STANDARD
 END:VTIMEZONE
-BEGIN:VEVENT
-UID:eigen-lh5hiu3mp9kno5t4aredu3737sgooglecom-2027-05-01@kleiduif.be
-DTSTAMP:20261226T212554Z
-SUMMARY:Test
-DTSTART;VALUE=DATE:20270501
-DTEND;VALUE=DATE:20270502
-LOCATION:Markt 1\, 8700 Tielt
-DESCRIPTION:Weideschieting\nOrganisator: Kleiduif.be\nUren: 9 tot 18 uur\
- nAffiche: https://www.kleiduif.be/data/affiches/1412145f-3014-4db5-aa83-
- b89ae1f939ec.jpg\nControleer de datum bij de organisator.
-END:VEVENT
 END:VCALENDAR

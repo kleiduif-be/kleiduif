@@ -1,18 +1,1 @@
-[
- {
-  "id": "eigen-lh5hiu3mp9kno5t4aredu3737sgooglecom-2027-05-01",
-  "titel": "Test",
-  "start": "2027-05-01",
-  "plaats": "Tielt",
-  "adres": "Markt 1, 8700 Tielt",
-  "type": "Weideschieting",
-  "organisator": "Kleiduif.be",
-  "uren": "9 tot 18 uur",
-  "pos": [
-   51,
-   3.341
-  ],
-  "affiche": "data/affiches/1412145f-3014-4db5-aa83-b89ae1f939ec.jpg",
-  "pagina": "/schietingen/2027-05-01-test.html"
- }
-]
+[]
