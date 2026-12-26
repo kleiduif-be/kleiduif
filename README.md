@@ -94,3 +94,5 @@ Als een bron uitvalt of van opbouw verandert, blijft de vorige versie staan. Je 
 ## Bron van de postcodes
 
 `data/postcodes.json` is afgeleid van https://github.com/jief/zipcode-belgium, met coördinaten van OpenStreetMap. © OpenStreetMap-bijdragers, beschikbaar onder de [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+
+Na een wijziging in `css/` of `js/`: voer `node scripts/versie.mjs` uit en upload ook `index.html`, `404.html` en `privacy.html`. Zo zien bezoekers meteen de nieuwe opmaak.

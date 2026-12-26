@@ -1,6 +1,7 @@
 // Zet content/nieuws/*.md om naar webpagina's, RSS en sitemap. Gebruik: node scripts/nieuws.mjs
 import { readdir, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { paginas } from './paginas.mjs';
+import { metVersie } from './versie.mjs';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be/';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const veilig = u => /^(https?:\/\/|\/|mailto:|\.\.\/)/i.test(u) ? u : '#';
@@ -30,7 +31,7 @@ for (const f of (await readdir(map)).filter(f => f.endsWith('.md'))) {
 }
 uit.sort((a, b) => b.datum.localeCompare(a.datum));
 await rm(new URL('nieuws/', wortel), { recursive: true, force: true }); await mkdir(new URL('nieuws/', wortel));
-for (const a of uit) await writeFile(new URL(`nieuws/${a.slug}.html`, wortel), `<!DOCTYPE html>
+for (const a of uit) await writeFile(new URL(`nieuws/${a.slug}.html`, wortel), metVersie(`<!DOCTYPE html>
 <html lang="nl-BE"><head><meta charset="utf-8"><title>${esc(a.titel)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gateway.umami.is; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -42,7 +43,7 @@ for (const a of uit) await writeFile(new URL(`nieuws/${a.slug}.html`, wortel), `
 <main class="band"><article class="artikel"><time datetime="${a.datum}">${datum(a.datum)}</time><h1>${esc(a.titel)}</h1><p class="intro-art">${esc(a.intro)}</p>${a.beeld ? `<img src="${esc('../' + a.beeld)}" alt="">` : ''}
 ${a.html}
 <p class="deel"><a class="knop" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}nieuws/${a.slug}.html`)}">Deel op Facebook</a></p></article></main><script type="module" src="../js/meting.js"></script></body></html>
-`);
+`));
 await writeFile(new URL('data/nieuws.json', wortel), JSON.stringify(uit.map(({ html, ...r }) => r), null, 1) + '\n');
 await writeFile(new URL('nieuws.xml', wortel), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Kleiduif.be nieuws</title><link>${SITE}</link><description>Nieuws over kleiduifschieten</description>${uit.map(a => `<item><title>${esc(a.titel)}</title><link>${SITE}nieuws/${a.slug}.html</link><guid>${SITE}nieuws/${a.slug}.html</guid><pubDate>${new Date(a.datum + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(a.intro)}</description></item>`).join('')}</channel></rss>\n`);
 const extra = await paginas();

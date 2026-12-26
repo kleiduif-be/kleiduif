@@ -1,6 +1,7 @@
 // Maakt een eigen pagina per stand en per schieting, overzichten, en doorverwijzingen vanaf de oude site. Wordt gestart door nieuws.mjs.
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { BEGINNEN } from './beginnen.mjs';
+import { metVersie } from './versie.mjs';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const lees = async (n, leeg) => { try { return JSON.parse(await readFile(new URL(`data/${n}.json`, wortel), 'utf8')); } catch (e) { if (leeg && e.code === 'ENOENT') return leeg; throw e; } };
@@ -14,7 +15,7 @@ const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
 const contact = x => [x.tel && `<a href="tel:${esc(x.tel.replace(/[^+\d]/g, ''))}">${esc(x.tel)}</a>`, x.mail && `<a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a>`].filter(Boolean).join('<br>');
 const navigeer = q => `<a class="knop" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(q)}">Navigeer</a>`;
 
-const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => `<!DOCTYPE html>
+const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => metVersie(`<!DOCTYPE html>
 <html lang="nl-BE"><head><meta charset="utf-8"><title>${esc(titel)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gateway.umami.is; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -27,7 +28,7 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => `<!DOCTYPE
 <main class="band"><article class="artikel"><h1>${esc(h1)}</h1>
 ${inhoud}
 </article></main><script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script></body></html>
-`;
+`);
 const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/#.*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
 
 // Oude adressen die in Google staan. Al de rest vangt 404.html op.
