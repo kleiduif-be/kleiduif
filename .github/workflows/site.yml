@@ -23,7 +23,7 @@ jobs:
           git add data agenda.ics nieuws nieuws.xml sitemap.xml
           git diff --cached --quiet || (git commit -m "Dagelijkse update" && git pull --rebase -X theirs && git push)
       - name: Verzamel de site
-        run: mkdir _site && cp -r index.html 404.html favicon.svg robots.txt sitemap.xml agenda.ics css js fonts data merk beeld nieuws nieuws.xml privacy.html _site/ && cd _site/data && rm -f status.json config.json agenda-auto.json agenda-handmatig.json
+        run: mkdir _site && cp -r index.html 404.html favicon.svg robots.txt sitemap.xml agenda.ics css js fonts data merk beeld nieuws nieuws.xml privacy.html $(ls -d standen schietingen clubs index.php 2>/dev/null) _site/ && cd _site/data && rm -f status.json config.json agenda-auto.json agenda-handmatig.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
