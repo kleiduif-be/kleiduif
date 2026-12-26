@@ -24,6 +24,9 @@ const weer = json('weer').catch(() => ({}));
 const route = (bestemming, naam) => `<a class="knop klein" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(bestemming)}" aria-label="Navigeer naar ${esc(naam)}">Navigeer</a>`;
 const belMail = x => [x.tel && `<a href="tel:${esc(x.tel.replace(/[^+\d]/g, ''))}">${esc(x.tel)}</a>`, x.mail && `<a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a>`].filter(Boolean).join('<br>');
 
+const km = ([a, b], [c, e]) => Math.round(Math.hypot((a - c) * 111.2, (b - e) * 111.2 * Math.cos((a + c) * Math.PI / 360)));
+const deel = e => e.pagina ? `<button class="knop lijn klein" type="button" data-deel="https://www.kleiduif.be${esc(e.pagina)}" data-titel="${esc(e.titel)}" data-tekst="${esc([e.titel, lang(e.start), e.plaats].filter(Boolean).join(', '))}">Deel</button>` : '';
+
 // Kalender
 Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   const ev = alle.filter(e => (e.eind ?? e.start) >= nu);
@@ -37,12 +40,15 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   }
   let alles = false;
   const soorten = ['Alles', ...new Set(ev.map(e => e.type))];
-  let soort = 'Alles';
+  let soort = 'Alles', plek = null;
   const teken = () => {
     const q = $('zoek').value.trim().toLowerCase();
     $('types').innerHTML = soorten.map(s => `<button type="button" aria-pressed="${s === soort}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
-    const sel = ev.filter(e => (soort === 'Alles' || e.type === soort) && [e.titel, e.plaats, e.adres, e.discipline, e.organisator].join(' ').toLowerCase().includes(q));
-    const toon = alles || q ? sel : sel.slice(0, 7);
+    const ver = e => plek && e.pos ? km(plek, e.pos) : null, straal = +$('straal').value;
+    const sel = ev.filter(e => !plek || (ver(e) ?? 1e9) <= straal).filter(e => (soort === 'Alles' || e.type === soort) && [e.titel, e.plaats, e.adres, e.discipline, e.organisator].join(' ').toLowerCase().includes(q));
+    const zonder = plek ? ev.filter(e => !e.pos).length : 0;
+    $('waarmelding').textContent = plek ? `${sel.length === 1 ? '1 schieting' : sel.length + ' schietingen'} binnen ${straal} km, in vogelvlucht.${zonder ? ` Van ${zonder} ${zonder === 1 ? 'schieting' : 'schietingen'} kennen we de juiste plaats niet, die staan er niet bij.` : ''}` : $('waarmelding').dataset.fout ?? '';
+    const toon = alles || q || plek ? sel : sel.slice(0, 7);
     $('lijst').innerHTML = toon.map(e => {
       const kort = x => fmt(x, { day: 'numeric', month: 'short' });
       const dag = e.eind ? (e.eind.slice(0, 7) === e.start.slice(0, 7) ? `${+e.start.slice(8)}–${kort(e.eind)}` : `${kort(e.start)} – ${kort(e.eind)}`) : kort(e.start);
@@ -50,13 +56,41 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
       const w = W[e.stand]?.find(x => x.dag === e.start);
       const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
       const foto = affiche(e) && !isPdf(e);
-      return `<details class="ev${foto ? ' met' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
+      return `<details class="ev${foto ? ' met' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type, ver(e) != null && ver(e) + ' km'].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
         <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
-        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a></p></div>${foto ? `<a class="affiche" href="${affiche(e)}" target="_blank" rel="noopener"><img src="${affiche(e)}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
-    }).join('') + (sel.length > toon.length ? `<button type="button" id="meer" class="knop lijn meer">Toon alle ${sel.length} schietingen</button>` : '') || '<p class="leeg">Geen schietingen gevonden. Kies een andere soort.</p>';
+        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a>${deel(e)}</p></div>${foto ? `<a class="affiche" href="${affiche(e)}" target="_blank" rel="noopener"><img src="${affiche(e)}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
+    }).join('') + (sel.length > toon.length ? `<button type="button" id="meer" class="knop lijn meer">Toon alle ${sel.length} schietingen</button>` : '') || '<p class="leeg">Geen schietingen gevonden. Zoek ruimer of kies een andere soort.</p>';
   };
   $('lijst').addEventListener('click', x => { if (x.target.id === 'meer') { alles = true; teken(); } });
   $('zoek').addEventListener('input', teken);
+  // Zoeken op afstand. De plaats van de bezoeker blijft in de browser.
+  let codes, kiest = 0;
+  const vlak = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const laad = () => codes ??= json('postcodes').then(l => l.map(([z, n, a, b]) => ({ z, n, pos: [a, b], v: vlak(n) }))).catch(x => { codes = null; throw x; });
+  const zet = (p, f) => { plek = p; if (f) $('waarmelding').dataset.fout = f; else delete $('waarmelding').dataset.fout; if (p) dispatchEvent(new Event('op-afstand-gezocht')); teken(); };
+  const zoekPlek = async klaar => {
+    const beurt = ++kiest, t = $('waar').value.trim(); if (!t) { $('waarlijst').innerHTML = ''; return zet(null); }
+    let l; try { l = await laad(); } catch { return zet(null, 'De lijst met gemeenten kon niet geladen worden. Probeer het opnieuw.'); }
+    if (beurt !== kiest) return;
+    const z = t.match(/^\d+/)?.[0], n = vlak(t.replace(/^\d+/, ''));
+    const lijkt = l.filter(x => (!z || x.z.startsWith(z)) && x.v.startsWith(n)).sort((a, b) => (b.v === n) - (a.v === n));
+    $('waarlijst').innerHTML = lijkt.slice(0, 12).map(x => `<option value="${x.z} ${esc(x.n)}"></option>`).join('');
+    const goed = z?.length === 4 ? (n ? lijkt.filter(x => x.v === n) : lijkt) : n && !z ? lijkt.filter(x => x.v === n) : [];
+    if (goed.length && (klaar || z || lijkt.length === goed.length)) {
+      const m = [0, 1].map(i => goed.reduce((s, x) => s + x.pos[i], 0) / goed.length);
+      if (goed.some(x => km(x.pos, m) > 15)) return zet(null, 'Er zijn meerdere gemeenten met die naam. Kies er een uit de lijst of vul de postcode in.');
+      return zet(m);
+    }
+    zet(null, klaar ? 'We vinden die plaats niet. Vul een Belgische postcode of gemeente in.' : undefined);
+  };
+  $('waar').addEventListener('focus', () => laad().catch(() => {}), { once: true });
+  $('waar').addEventListener('input', () => zoekPlek(false)); $('waar').addEventListener('change', () => zoekPlek(true));
+  $('straal').addEventListener('change', teken);
+  $('hier').hidden = !navigator.geolocation;
+  $('hier').addEventListener('click', () => {
+    $('waarmelding').textContent = 'Even zoeken waar je bent…'; const beurt = ++kiest;
+    navigator.geolocation.getCurrentPosition(p => { if (beurt === kiest) { $('waar').value = ''; zet([p.coords.latitude, p.coords.longitude]); } }, () => { if (beurt === kiest) zet(null, 'We mogen of kunnen je locatie niet zien. Vul je postcode in.'); }, { timeout: 10000, maximumAge: 6e5 });
+  });
   $('types').addEventListener('click', x => { const b = x.target.closest('button'); if (b) { soort = b.dataset.s; teken(); [...$('types').children].find(c => c.dataset.s === soort)?.focus(); } });
   teken();
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
@@ -72,7 +106,6 @@ $('kopie').addEventListener('click', async e => {
 // Standen, kaart en weer
 const STEDEN = { Aalst: [50.94, 4.04], Antwerpen: [51.22, 4.4], Brugge: [51.21, 3.22], Brussel: [50.85, 4.35], Gent: [51.05, 3.72], Hasselt: [50.93, 5.34], Kortrijk: [50.83, 3.26], Leuven: [50.88, 4.7], Mechelen: [51.03, 4.48], Turnhout: [51.32, 4.94] };
 const K = Math.cos(50.7 * Math.PI / 180) * 200, px = (lat, lon) => [(lon - 1.9) * K, (51.75 - lat) * 200];
-const km = ([a, b], [c, e]) => Math.round(Math.hypot((a - c) * 111.2, (b - e) * 111.2 * Math.cos((a + c) * Math.PI / 360)));
 
 Promise.all([json('standen'), json('kaart'), weer]).then(([standen, land, W]) => {
   let gekozen = 0;

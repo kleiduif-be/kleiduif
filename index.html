@@ -25,7 +25,7 @@
 <header class="top" id="top">
   <a class="merk" href="#top"><img src="merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a>
   <nav class="breed" aria-label="Hoofdmenu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#community">Community</a></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#disciplines">Disciplines</a><a href="#community">Community</a></nav></details>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#disciplines">Disciplines</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="#community">Community</a></nav></details>
 <div class="voortgang" aria-hidden="true"><i></i></div>
 </header>
 <main>
@@ -54,6 +54,12 @@
     <div>
       <div class="balk">
         <label for="zoek">Zoek op naam of plaats</label><input id="zoek" type="search" autocomplete="off">
+        <div class="straal" role="group" aria-label="Zoek op afstand">
+          <div><label for="waar">Vanaf postcode of gemeente</label><input id="waar" list="waarlijst" autocomplete="postal-code" enterkeyhint="search"><datalist id="waarlijst"></datalist></div>
+          <div><label for="straal">Binnen</label><select id="straal"><option value="15">15 km</option><option value="30">30 km</option><option value="50" selected>50 km</option><option value="75">75 km</option><option value="100">100 km</option></select></div>
+          <button class="knop lijn" id="hier" type="button">Mijn locatie</button>
+        </div>
+        <p id="waarmelding" role="status"></p>
         <div id="types" class="types" role="group" aria-label="Soort schieting"></div>
       </div>
       <div id="lijst" aria-live="polite"></div>
@@ -139,6 +145,7 @@
 <section class="band duo" id="clubs">
   <div class="kop"><h2>Kleiclubs bij VSK</h2><p id="clubstand"></p></div>
   <div class="inhoud">
+  <p class="starten"><b>Nog nooit geschoten?</b> Lees hoe je het een keer probeert en hoe je daarna je licentie haalt. <a href="/clubs/beginnen-met-kleiduifschieten.html">Zo begin je met kleiduifschieten</a></p>
   <div id="clublijst" class="clublijst"></div>
   <p class="noot">De contactgegevens van elke club vind je op de <a href="https://www.google.com/maps/d/viewer?mid=19TIXlyeUbutzSpnhLypOFabJN9bxafw">clubkaart van VSK</a>. Er bestaan ook clubs bij <a href="https://www.fros.be">FROS</a> en, in Wallonië, bij <a href="https://clays.urstbf.org">URSTBF</a>.</p>
   </div>
@@ -196,11 +203,12 @@
     <a class="voetlogo" href="#top"><img src="merk/logo-vol.svg" width="120" height="120" loading="lazy" alt="Kleiduif.be"></a>
     <div><h3>Contact</h3><a href="mailto:info@kleiduif.be">info@kleiduif.be</a><a href="https://m.me/kleiduifpagina">Messenger</a><a href="#indienen">Schieting doorgeven</a></div>
     <div><h3>Volg ons</h3><a href="https://www.facebook.com/kleiduifpagina">Facebookpagina</a><a href="https://www.facebook.com/groups/476388579482802">Facebookgroep</a><a href="nieuws.xml">Nieuws via RSS</a></div>
-    <div><h3>Praktisch</h3><a href="/schietingen/">Schietingen</a><a href="/standen/">Standen</a><a href="/clubs/">Clubs</a><a href="privacy.html">Privacy en gebruik</a><p id="agendastand2"></p></div>
+    <div><h3>Praktisch</h3><a href="/schietingen/">Schietingen</a><a href="/standen/">Standen</a><a href="/clubs/">Clubs</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="privacy.html">Privacy en gebruik</a><p id="agendastand2"></p></div>
   </div>
   <p class="noot">Data en openingsuren kunnen wijzigen. Vraag het na bij de organisator voor je vertrekt. Weer: <a href="https://open-meteo.com/">Open-Meteo.com</a>. Sfeerbeelden gemaakt met AI.</p>
 </footer>
 <script type="module" src="js/meting.js"></script>
+<script type="module" src="js/deel.js"></script>
 <script type="module" src="js/site.js"></script>
 </body>
 </html>

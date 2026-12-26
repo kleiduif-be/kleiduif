@@ -12,3 +12,16 @@ Gebruik een apart Google-account voor Kleiduif.be, niet je eigen account.
 6. Test het formulier op de site met een schieting die je daarna weigert.
 
 Zet het adres van de goedkeuringslink nergens openbaar: wie de link heeft, kan beslissen.
+
+## Meteen online na goedkeuring
+
+1. Maak op GitHub een *fine-grained token* met enkel toegang tot de repository `kleiduif` en het recht *Actions: Read and write*.
+2. Zet hem in Apps Script bij *Projectinstellingen > Scripteigenschappen* onder de naam `GITHUB_SLEUTEL`. Zet hem nooit in de code of op GitHub.
+3. Voer de functie `instellen` een keer uit en geef de gevraagde toestemming. Doe dit voor je de nieuwe versie implementeert.
+4. *Implementeren > Implementaties beheren > potlood > Nieuwe versie*.
+
+Verloopt de sleutel, dan blijft alles werken, maar wacht een schieting weer op de volgende gewone update.
+
+## Iets uit het archief halen
+
+Voorbije schietingen staan in `data/archief.json`. Verwijder daar het blok van de schieting.

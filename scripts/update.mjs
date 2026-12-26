@@ -58,8 +58,11 @@ if (cfg.googleAgendaIcal) await bron('eigen agenda', async () => {
 await schrijf('agenda-auto.json', auto);
 
 const standen = await lees('standen.json');
-const ruw = L.metStand(L.samenvoegen([auto.eigen, auto.fbtc, await lees('agenda-handmatig.json', [])], dag), standen);
+const ruw = L.metPlek(L.metStand(L.samenvoegen([auto.eigen, auto.fbtc, await lees('agenda-handmatig.json', [])], dag), standen), await lees('postcodes.json', []), standen);
+// Archief: voorbije schietingen uit de eigen agenda, en de rest uit de vorige kalender
+const archief = await lees('archief.json', []), voorbij = auto.eigen.filter(e => (e.eind ?? e.start) < dag), vorige = (await lees('agenda.json', [])).filter(e => !e.id?.startsWith('eigen-'));
 const inMap = async p => (await readdir(new URL('../' + p, import.meta.url)).catch(() => [])).map(b => p + b);
+const affiches = async () => [...await inMap('beeld/affiches/'), ...await inMap('data/affiches/')];
 // Goedgekeurde affiches uit het formulier ophalen, en die van voorbije schietingen opruimen
 const nodig = new Set(ruw.map(e => e.affiche).filter(L.isFormulierAffiche)), { url: formUrl } = await lees('formulier.json', {});
 const heb = (await inMap('data/affiches/')).map(p => p.split('/').pop());
@@ -74,10 +77,12 @@ if (nodig.size && formUrl) await bron('affiches', async () => {
   if (mis.length) throw new Error(mis.join(', '));
   return `${nodig.size} affiches`;
 });
-for (const n of heb) if (L.isFormulierAffiche(n) && !nodig.has(n)) await rm(new URL('affiches/' + n, map));
-const { events: agenda, waarschuwing: zonderAffiche } = L.metAffiche(ruw, [...await inMap('beeld/affiches/'), ...await inMap('data/affiches/')]);
+const houden = new Set([...nodig, ...voorbij.filter(e => !/^AFGELAST/i.test(e.titel)).map(e => e.affiche), ...archief.map(e => e.affiche?.split('/').pop())]);
+for (const n of heb) if (L.isFormulierAffiche(n) && !houden.has(n)) await rm(new URL('affiches/' + n, map));
+const { events: agenda, waarschuwing: zonderAffiche } = L.metAffiche(ruw, await affiches());
 zonderAffiche.forEach(w => console.log('::warning::' + w));
 await schrijf('agenda.json', agenda);
+await schrijf('archief.json', L.maakArchief(archief, [...L.metAffiche(voorbij, await affiches()).events, ...vorige], dag));
 await writeFile(new URL('../agenda.ics', import.meta.url), L.maakIcs(agenda, nu));
 
 const wet = await lees('wetgeving.json', {});

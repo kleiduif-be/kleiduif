@@ -134,3 +134,15 @@ input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:l
 .stapel li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:14px 0;border-top:1px solid rgb(0 0 0/.14)}
 .stapel span{color:var(--stil)}
 .artikel h1{overflow-wrap:break-word}
+.straal{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.straal>div{flex:1 1 210px}.straal>div+div{flex:0 1 120px}
+.straal input{width:100%;height:50px;font:16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid #9a9da4;border-radius:6px;padding:0 14px}
+.straal label{white-space:nowrap}
+#waarmelding{margin:10px 0 0;font-size:15.5px;color:var(--stil)}#waarmelding:empty{display:none}
+.starten{padding:18px 20px;margin:0 0 24px;background:var(--vak);border-radius:8px}
+#deelvenster{border:0;border-radius:10px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);background:var(--bg)}
+#deelvenster::backdrop{background:rgb(0 0 0/.55)}
+#deelvenster h2{font-size:26px;margin:0 0 6px}#deelvenster p{margin:0 0 20px;color:var(--stil)}
+#deelvenster div{display:grid;gap:10px;margin-bottom:16px}#deelvenster .knop{width:100%;margin:0}#deelvenster .klein{width:auto}
+#deelvenster code{overflow-wrap:anywhere;font-size:15px}
+.artikel h3{font-size:21px;margin-top:6px}

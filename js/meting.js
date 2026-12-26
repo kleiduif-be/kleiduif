@@ -23,9 +23,11 @@ if (!stil) fetch(new URL('../data/statistiek.json', import.meta.url)).then(r => 
   if (kal) { let t; new IntersectionObserver(([x]) => { clearTimeout(t); if (x.isIntersecting) t = setTimeout(() => { if (!document.hidden) eens('Kalender bekeken'); }, 3000); }, { rootMargin: '-35% 0px -35% 0px' }).observe(kal); }
   document.addEventListener('toggle', e => { if (e.target.matches?.('details.ev') && e.target.open) eens('Schieting geopend', { schieting: e.target.querySelector('strong').textContent.slice(0, 100) }); }, true);
   document.addEventListener('focusin', e => { if (e.target.closest('#formulier')) eens('Formulier begonnen'); });
+  addEventListener('op-afstand-gezocht', () => eens('Op afstand gezocht'));
   addEventListener('schieting-doorgegeven', () => meld('Schieting doorgegeven'));
   document.addEventListener('click', e => {
     const s = e.target.closest('.standlijst button, .speld'); if (s) eens('Stand bekeken', { stand: s.querySelector('b')?.textContent ?? s.getAttribute('aria-label') });
+    const w = e.target.closest('[data-deel]'); if (w) eens('Schieting gedeeld', { schieting: w.dataset.titel.slice(0, 100) });
     const a = e.target.closest('a, #kopie'); if (!a) return;
     if (/google\.[^/]+\/maps\/dir/.test(a.href ?? '')) eens('Navigeer');
     else if (a.closest('#abonneer')) eens('Kalender abonneren');

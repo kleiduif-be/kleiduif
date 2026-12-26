@@ -138,6 +138,25 @@ export const metStand = (events, standen) => events.map(e => {
   return s ? { ...e, stand: s.naam, adres: e.adres ?? (s.adres && `${s.naam}, ${s.adres}`) } : e.id?.startsWith('eigen-') && e.plaats ? { ...e, adres: e.adres ?? e.plaats } : e;
 });
 
+// Zet de ligging bij elke schieting, voor het zoeken op afstand. Zonder Belgische postcode of bekende stand blijft ze weg.
+export const metPlek = (events, codes, standen) => events.map(e => {
+  const s = standen.find(s => s.naam === e.stand && s.plaatsZeker !== false);
+  if (s) return { ...e, pos: [s.lat, s.lon] };
+  const adres = e.adres ?? e.plaats ?? '';
+  if (/nederland|frankrijk|france|duitsland|luxemburg \(land|groothertogdom/i.test(adres)) return e;
+  const m = [...adres.matchAll(/\b(\d{4})\b(?! ?[A-Z]{2}\b) +(\p{L}[^,\d(]*)/gu)].at(-1), l = m ? codes.filter(c => c[0] === m[1]) : [];
+  if (!l.length) return e;
+  const vlak = t => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase(), juist = l.filter(c => vlak(c[1]) === vlak(m[2])), n = juist.length ? juist : l;
+  return { ...e, pos: [2, 3].map(i => +(n.reduce((t, c) => t + c[i], 0) / n.length).toFixed(3)) };
+});
+// Voorbije schietingen blijven in het archief, zonder adres, telefoon, mail of opmerkingen
+export function maakArchief(archief, kandidaten, nu) {
+  const heb = new Set(archief.map(e => e.id));
+  const nieuw = kandidaten.filter(e => e.id && (e.eind ?? e.start) < nu && !/^AFGELAST/i.test(e.titel) && !heb.has(e.id) && heb.add(e.id))
+    .map(({ id, titel, start, eind, plaats, type, discipline, organisator, affiche }) => ({ id, titel, start, eind, plaats, type, discipline, organisator, affiche }));
+  return [...archief, ...nieuw].sort((a, b) => b.start.localeCompare(a.start));
+}
+
 // Affiches uit het formulier heten <code>.jpg of <code>.pdf
 export const isFormulierAffiche = n => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.(jpg|pdf)$/.test(n ?? '');
 // Koppelt "Affiche: heers.jpg" aan een bestand. Hoofdletters en extensie mogen verschillen.

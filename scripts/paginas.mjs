@@ -1,8 +1,9 @@
 // Maakt een eigen pagina per stand en per schieting, overzichten, en doorverwijzingen vanaf de oude site. Wordt gestart door nieuws.mjs.
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
+import { BEGINNEN } from './beginnen.mjs';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const lees = async n => JSON.parse(await readFile(new URL(`data/${n}.json`, wortel), 'utf8'));
+const lees = async (n, leeg) => { try { return JSON.parse(await readFile(new URL(`data/${n}.json`, wortel), 'utf8')); } catch (e) { if (leeg && e.code === 'ENOENT') return leeg; throw e; } };
 const web = u => /^https?:\/\//i.test(u ?? '') ? u : '';
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 const datum = (d, o = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Intl.DateTimeFormat('nl-BE', o).format(new Date(d + 'T12:00:00'));
@@ -25,7 +26,7 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => `<!DOCTYPE
 <body><header class="top"><a class="merk" href="/"><img src="/merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="${terug[0]}">${terug[1]}</a></header>
 <main class="band"><article class="artikel"><h1>${esc(h1)}</h1>
 ${inhoud}
-</article></main><script type="module" src="/js/meting.js"></script></body></html>
+</article></main><script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script></body></html>
 `;
 const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/#.*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
 
@@ -33,13 +34,13 @@ const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="ut
 const OUD = {
   '': '/', home: '/', artikels: '/#nieuws', evenementen: '/schietingen/', 'evenementen/overzicht': '/schietingen/', 'evenementen/toevoegen': '/#indienen',
   accommodaties: '/standen/', 'accommodaties/belgie': '/standen/', 'accommodaties/buitenland': '/standen/', clubs: '/clubs/', verenigingen: '/clubs/',
-  wetgeving: '/#wetgeving', contact: '/', links: '/', privacybeleid: '/privacy.html', sitemap: '/',
+  wetgeving: '/#wetgeving', contact: '/', '21-kleiduifschieten-hoe-begin-ik-er-aan': '/clubs/beginnen-met-kleiduifschieten.html', links: '/', privacybeleid: '/privacy.html', sitemap: '/',
 };
 for (const o of ['282-kleiduiftreffen-tielen-3', '289-weideschieting-tielt', '291-weideschieting-passendale-2', '292-kleiduifschieting-clions-club-tielt', '295-kleiduifschieting-zomerbar-de-voart-in-lo-lo-reninge-5', '299-h-s-v-kleiduifweekend-3', '308-kleiduifschieting-kleiveld']) OUD['evenementen/overzicht/' + o] = '/schietingen/';
 
 export async function paginas() {
   const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' }).format(new Date());
-  const [standen, agenda, clubs] = [await lees('standen'), await lees('agenda'), await lees('clubs')];
+  const [standen, agenda, clubs, archief] = [await lees('standen'), await lees('agenda'), await lees('clubs'), await lees('archief', [])];
   const uit = new Map(), kaart = [];
   const zet = (pad, html) => { uit.set(pad, html); kaart.push(pad); };
   const waar = s => `${s.plaats}${s.land === 'BE' ? '' : ' (' + LAND[s.land] + ')'}`;
@@ -70,11 +71,33 @@ export async function paginas() {
 <p class="acties"><a class="knop" href="/#standen">Bekijk de kaart</a><a class="knop lijn" href="/schietingen/">Schietingen</a></p>`,
   }));
 
-  const gebruikt = new Set(), komend = agenda.filter(e => (e.eind ?? e.start) >= vandaag).map(e => {
+  const gebruikt = new Set(), verrijk = e => {
     const af = /^AFGELAST:?\s*/i.test(e.titel), naam = e.titel.replace(/^AFGELAST:?\s*/i, '');
     let s = `${e.start}-${slug(naam)}`, n = 2; while (gebruikt.has(s)) s = `${e.start}-${slug(naam)}-${n++}`; gebruikt.add(s);
     return { ...e, af, naam, pad: `/schietingen/${s}.html`, wanneer: e.eind && e.eind !== e.start ? `${datum(e.start)} tot en met ${datum(e.eind)}` : datum(e.start) };
-  });
+  };
+  // Oudste eerst, zodat een schieting haar adres houdt als ze naar het archief gaat
+  const geweest = [...archief].reverse().map(verrijk), komend = agenda.filter(e => (e.eind ?? e.start) >= vandaag).map(verrijk);
+  for (const e of geweest) {
+    const pdf = /\.pdf$/i.test(e.affiche ?? ''), aff = e.affiche ? '/' + e.affiche.split('/').map(encodeURIComponent).join('/') : '', plek = e.plaats ? ` in ${e.plaats}` : '';
+    zet(e.pad, blad({
+      pad: e.pad, titel: `${e.naam}, ${datum(e.start, { day: 'numeric', month: 'long', year: 'numeric' })} | Kleiduif.be`, h1: e.naam, terug: ['/schietingen/archief.html', 'Archief'],
+      tekst: `${e.type ?? 'Kleiduifschieting'}${plek} op ${e.wanneer}. Deze schieting is voorbij.`, beeld: aff && !pdf ? SITE + aff : undefined,
+      inhoud: `<p class="intro-art">${esc(e.type ?? 'Kleiduifschieting')}${esc(plek)}, ${esc(e.wanneer)}.</p>
+<p><strong>Deze schieting is voorbij.</strong> Was je erbij? Deel je foto's in <a href="https://www.facebook.com/groups/476388579482802">onze Facebookgroep</a>.</p>
+<dl class="feiten">${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}</dl>
+<p class="acties"><a class="knop" href="/schietingen/">Bekijk de komende schietingen</a>${pdf ? `<a class="knop lijn" href="${aff}">Bekijk de affiche</a>` : ''}</p>
+${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naam)}"></a>` : ''}`,
+    }));
+  }
+  if (geweest.length) {
+    const jaren = [...new Set(geweest.map(e => e.start.slice(0, 4)))].sort().reverse();
+    zet('/schietingen/archief.html', blad({
+      pad: '/schietingen/archief.html', titel: 'Voorbije kleiduifschietingen | Kleiduif.be', h1: 'Voorbije schietingen', terug: ['/schietingen/', 'Schietingen'],
+      tekst: 'Overzicht van voorbije weideschietingen en kleiduifwedstrijden in en rond Vlaanderen.',
+      inhoud: `<p class="intro-art">Schietingen die in onze kalender stonden.</p>${jaren.map(j => `<h2>${j}</h2><ul class="stapel">${geweest.filter(e => e.start.startsWith(j)).reverse().map(e => `<li><a href="${e.pad}">${esc(e.naam)}</a><span>${esc(e.wanneer)}${e.plaats ? ', ' + esc(e.plaats) : ''}</span></li>`).join('')}</ul>`).join('')}`,
+    }));
+  }
   for (const e of komend) {
     const pdf = /\.pdf$/i.test(e.affiche ?? ''), aff = e.affiche ? '/' + e.affiche.split('/').map(encodeURIComponent).join('/') : '';
     const plek = e.plaats ? ` in ${e.plaats}` : '';
@@ -84,7 +107,7 @@ export async function paginas() {
       ld: { '@type': 'SportsEvent', name: e.naam, sport: 'Kleiduifschieten', startDate: e.start, endDate: e.eind ?? e.start, eventStatus: `https://schema.org/Event${e.af ? 'Cancelled' : 'Scheduled'}`, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', url: SITE + e.pad, image: aff && !pdf ? SITE + aff : undefined, location: { '@type': 'Place', name: e.plaats ?? e.adres ?? e.naam, address: e.adres ?? e.plaats ?? 'België' }, organizer: e.organisator ? { '@type': 'Organization', name: e.organisator } : undefined },
       inhoud: `<p class="intro-art">${e.af ? '<strong>Afgelast.</strong> ' : ''}${esc(e.type ?? 'Kleiduifschieting')}${esc(plek)}, ${esc(e.wanneer)}.</p>
 <dl class="feiten">${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Contact', [contact(e), web(e.url) && `<a href="${esc(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}</dl>
-<p class="acties">${e.adres && !e.af ? navigeer(e.adres) : ''}${pdf ? `<a class="knop lijn" href="${aff}">Bekijk de affiche</a>` : ''}<a class="knop lijn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE + e.pad)}">Deel op Facebook</a></p>
+<p class="acties">${e.adres && !e.af ? navigeer(e.adres) : ''}${pdf ? `<a class="knop lijn" href="${aff}">Bekijk de affiche</a>` : ''}<button class="knop lijn" type="button" data-deel="${SITE}${e.pad}" data-titel="${esc(e.titel)}" data-tekst="${esc([e.titel, e.wanneer, e.plaats].filter(Boolean).join(', '))}">Deel</button></p>
 ${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naam)}"></a>` : ''}<p>Vraag de uren na bij de organisator voor je vertrekt.</p>`,
     }));
   }
@@ -94,15 +117,22 @@ ${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naa
     tekst: `Kalender met weideschietingen, wedstrijden en andere kleiduifschietingen in en rond Vlaanderen in ${jaar}. Gratis je schieting doorgeven.`,
     inhoud: `<p class="intro-art">Weideschietingen, wedstrijden en andere kleiduifschietingen in en rond Vlaanderen.</p>
 ${komend.length ? `<ul class="stapel">${komend.map(e => `<li><a href="${e.pad}">${esc(e.af ? 'Afgelast: ' + e.naam : e.naam)}</a><span>${esc(e.wanneer)}${e.plaats ? ', ' + esc(e.plaats) : ''}</span></li>`).join('')}</ul>` : `<p>Nog geen schietingen voor ${jaar}. Nieuwe data verschijnen hier vanzelf.</p>`}
-<p class="acties"><a class="knop" href="/#indienen">Geef je schieting door</a><a class="knop lijn" href="/#abonneer">Abonneer je agenda</a></p>`,
+<p class="acties"><a class="knop" href="/#indienen">Geef je schieting door</a><a class="knop lijn" href="/#abonneer">Abonneer je agenda</a></p>${geweest.length ? '<p><a href="/schietingen/archief.html">Bekijk de voorbije schietingen</a></p>' : ''}`,
   }));
   zet('/clubs/', blad({
     pad: '/clubs/', titel: 'Kleiduifclubs in en rond Vlaanderen | Kleiduif.be', h1: 'Kleiduifclubs', terug: ['/#clubs', 'Kaart en clubs'],
     tekst: `Lijst van ${clubs.length} kleiclubs bij de Vlaamse Schietsportkoepel (VSK), met hun website als wij die kennen.`,
     inhoud: `<p class="intro-art">Deze ${clubs.length} kleiclubs zijn aangesloten bij de Vlaamse Schietsportkoepel (VSK).</p>
 <ul class="stapel">${clubs.map(c => `<li>${web(c.web) ? `<a href="${esc(c.web)}">${esc(c.naam)}</a>` : `<b>${esc(c.naam)}</b>`}</li>`).join('')}</ul>
-<p class="acties"><a class="knop" href="/standen/">Bekijk de standen</a></p>`,
+<p class="acties"><a class="knop" href="/clubs/beginnen-met-kleiduifschieten.html">Hoe begin je?</a><a class="knop lijn" href="/standen/">Bekijk de standen</a></p>`,
   }));
+  zet('/clubs/beginnen-met-kleiduifschieten.html', blad({
+    pad: '/clubs/beginnen-met-kleiduifschieten.html', titel: 'Beginnen met kleiduifschieten: proberen, club en licentie | Kleiduif.be', h1: 'Beginnen met kleiduifschieten', terug: ['/clubs/', 'Clubs'],
+    tekst: 'Zo begin je met kleiduifschieten in Vlaanderen: één keer proberen met een dagkaart, een club kiezen en je sportschutterslicentie halen.', inhoud: BEGINNEN,
+  }));
+  // De kalender op de startpagina kent zo het adres van elke schieting, voor de deelknop
+  const adressen = new Map(komend.map(e => [e.id + e.start + e.titel, e.pad]));
+  await writeFile(new URL('data/agenda.json', wortel), JSON.stringify(agenda.map(e => ({ ...e, pagina: adressen.get(e.id + e.start + e.titel) })), null, 1) + '\n');
 
   for (const m of ['standen', 'schietingen', 'clubs', 'index.php']) await rm(new URL(m + '/', wortel), { recursive: true, force: true });
   const schrijf = async (pad, t) => { const u = new URL('.' + pad + (pad.endsWith('/') ? 'index.html' : ''), wortel); await mkdir(new URL('.', u), { recursive: true }); await writeFile(u, t); };

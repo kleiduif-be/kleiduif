@@ -8,6 +8,7 @@ const VELDEN = { naam: 100, type: 20, disciplines: 150, start: 10, eind: 10, ure
 const SITE = 'https://www.kleiduif.be/';
 const MAP = 'Kleiduif affiches';                  // Map in Google Drive, wordt vanzelf gemaakt
 const SOORTEN = ['Weideschieting', 'Wedstrijd', 'Clubdag', 'Initiatie'];
+const GITHUB = 'https://api.github.com/repos/kleiduif-be/kleiduif/actions/workflows/site.yml/dispatches'; // start een update van de site
 const DATUM = /^\d{4}-\d\d-\d\d$/;
 
 function doPost(e) {
@@ -97,6 +98,7 @@ function doGet(e) {
 
 function beslis(id, ja) {
   const slot = LockService.getScriptLock(); slot.waitLock(10000);
+  let snel = false;
   try {
     const p = PropertiesService.getScriptProperties(), ruw = /^[\w-]{36}$/.test(id) && p.getProperty('s_' + id);
     if (!ruw) return 'Deze schieting is al behandeld.';
@@ -110,12 +112,37 @@ function beslis(id, ja) {
       if (g.eind && g.eind > g.start) { const na = dag(g.eind); na.setDate(na.getDate() + 1); agenda.createAllDayEvent(titel, dag(g.start), na, opties); }
       else agenda.createAllDayEvent(titel, dag(g.start), opties);
       if (s.f) p.setProperty('a_' + s.n, JSON.stringify({ f: s.f, tot: g.eind || g.start }));
+      snel = startUpdate();
       try { MailApp.sendEmail({ to: g.indiener, replyTo: MELD_AAN, name: 'Kleiduif.be', subject: 'Je schieting komt op Kleiduif.be: ' + g.naam,
-        body: 'Dag,\n\nBedankt om je schieting door te geven. Ze is goedgekeurd en verschijnt binnen een dag in de kalender op https://www.kleiduif.be\n\n' + overzicht(g) + '\n\nVerandert er iets, of gaat de schieting niet door? Laat het weten door deze mail te beantwoorden.\n\nKleiduif.be' }); } catch (fout) { console.error(fout); }
+        body: 'Dag,\n\nBedankt om je schieting door te geven. Ze is goedgekeurd en verschijnt ' + (snel ? 'binnen enkele minuten' : 'binnen een dag') + ' in de kalender op https://www.kleiduif.be\n\nMet de knop Deel bij je schieting zet je ze meteen op Facebook of WhatsApp.\n\n' + overzicht(g) + '\n\nVerandert er iets, of gaat de schieting niet door? Laat het weten door deze mail te beantwoorden.\n\nKleiduif.be' }); } catch (fout) { console.error(fout); }
     } else weg(s.f);
     p.deleteProperty('s_' + id);
-    return ja ? 'Goedgekeurd. De schieting staat in de agenda en verschijnt bij de volgende update op de site.' : 'Geweigerd. De gegevens zijn gewist.';
+    return ja ? 'Goedgekeurd. De schieting staat in de agenda en verschijnt ' + (snel ? 'binnen enkele minuten' : 'bij de volgende update') + ' op de site.' : 'Geweigerd. De gegevens zijn gewist.';
   } finally { slot.releaseLock(); }
+}
+
+// Laat GitHub de site meteen bijwerken. Zonder sleutel, of als het mislukt, volgt de schieting bij de volgende gewone update.
+function startUpdate() {
+  try {
+    const sleutel = PropertiesService.getScriptProperties().getProperty('GITHUB_SLEUTEL');
+    if (!sleutel) return false;
+    const r = UrlFetchApp.fetch(GITHUB, { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }), muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + sleutel.trim(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+    const goed = r.getResponseCode() >= 200 && r.getResponseCode() < 300;
+    if (!goed) console.error('GitHub antwoordt ' + r.getResponseCode() + ': ' + r.getContentText().slice(0, 200));
+    return goed;
+  } catch (fout) { console.error(fout); return false; }
+}
+
+// Ook als je zelf iets toevoegt, wijzigt of wist in de Schietkalender
+function agendaGewijzigd() { startUpdate(); }
+
+// Eén keer zelf uitvoeren nadat je GITHUB_SLEUTEL hebt ingevuld bij de scripteigenschappen
+function instellen() {
+  if (!PropertiesService.getScriptProperties().getProperty('GITHUB_SLEUTEL')) throw new Error('Vul eerst GITHUB_SLEUTEL in bij Projectinstellingen > Scripteigenschappen.');
+  if (!startUpdate()) throw new Error('De sleutel werkt niet. Kijk na of hij juist is en het recht Actions: Read and write heeft.');
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'agendaGewijzigd')) ScriptApp.newTrigger('agendaGewijzigd').forUserCalendar(AGENDA_ID).onEventUpdated().create();
+  console.log('Alles werkt. De site wordt nu bijgewerkt, en vanaf nu telkens als de agenda verandert.');
 }
 
 // Onbehandelde aanvragen na 60 dagen wissen, affiches een maand na de schieting

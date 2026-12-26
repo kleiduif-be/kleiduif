@@ -3,7 +3,7 @@
 // Oude links naar het juiste deel van de nieuwe site
 (function () {
   var p = location.pathname.toLowerCase(), naar =
-    /wetgeving|11-info|wapen|laders|licentie/.test(p) ? '/#wetgeving' : /toevoegen/.test(p) ? '/#indienen' : /evenementen|icagenda|^\/schietingen\/./.test(p) ? '/schietingen/' :
+    /hoe-begin/.test(p) ? '/clubs/beginnen-met-kleiduifschieten.html' : /wetgeving|11-info|wapen|laders|licentie/.test(p) ? '/#wetgeving' : /toevoegen/.test(p) ? '/#indienen' : /evenementen|icagenda|^\/schietingen\/./.test(p) ? '/schietingen/' :
     /accommodaties|^\/standen\/./.test(p) ? '/standen/' : /clubs\/.|verenigingen/.test(p) ? '/clubs/' : /artikels/.test(p) ? '/#nieuws' : /^\/index\.php/.test(p) ? '/' : '';
   if (naar) location.replace(naar);
 })();
