@@ -2,23 +2,23 @@
  "Tir der Kempen": [
   {
    "dag": "2026-12-26",
-   "code": 55,
+   "code": 51,
    "max": 11.5,
-   "wind": 32,
+   "wind": 31.3,
    "neerslag": 38
   },
   {
    "dag": "2026-12-27",
    "code": 3,
-   "max": 8.3,
-   "wind": 23.4,
+   "max": 8.4,
+   "wind": 20.2,
    "neerslag": 65
   },
   {
    "dag": "2026-12-28",
-   "code": 55,
-   "max": 10.7,
-   "wind": 23.8,
+   "code": 61,
+   "max": 10.9,
+   "wind": 22.3,
    "neerslag": 33
   },
   {
@@ -53,23 +53,23 @@
  "Klein Brabantse Shooting Club": [
   {
    "dag": "2026-12-26",
-   "code": 53,
+   "code": 51,
    "max": 11.6,
    "wind": 32,
    "neerslag": 35
   },
   {
    "dag": "2026-12-27",
-   "code": 51,
+   "code": 3,
    "max": 9.2,
-   "wind": 19.8,
+   "wind": 20.2,
    "neerslag": 29
   },
   {
    "dag": "2026-12-28",
    "code": 55,
    "max": 11.3,
-   "wind": 24.5,
+   "wind": 23.8,
    "neerslag": 11
   },
   {
@@ -111,16 +111,16 @@
   },
   {
    "dag": "2026-12-27",
-   "code": 3,
-   "max": 9.1,
-   "wind": 21.2,
+   "code": 53,
+   "max": 8.9,
+   "wind": 25.2,
    "neerslag": 43
   },
   {
    "dag": "2026-12-28",
-   "code": 51,
+   "code": 53,
    "max": 10.7,
-   "wind": 26.3,
+   "wind": 24.5,
    "neerslag": 2
   },
   {
@@ -155,23 +155,23 @@
  "Chérimont": [
   {
    "dag": "2026-12-26",
-   "code": 53,
+   "code": 55,
    "max": 10.5,
-   "wind": 27,
+   "wind": 25.2,
    "neerslag": 34
   },
   {
    "dag": "2026-12-27",
    "code": 51,
-   "max": 8.3,
-   "wind": 24.1,
+   "max": 8.5,
+   "wind": 22.3,
    "neerslag": 80
   },
   {
    "dag": "2026-12-28",
    "code": 53,
    "max": 10.2,
-   "wind": 23,
+   "wind": 22.7,
    "neerslag": 39
   },
   {
@@ -206,23 +206,23 @@
  "Ranger's Club": [
   {
    "dag": "2026-12-26",
-   "code": 53,
+   "code": 55,
    "max": 10.3,
-   "wind": 27.7,
+   "wind": 26.6,
    "neerslag": 34
   },
   {
    "dag": "2026-12-27",
    "code": 51,
-   "max": 8.1,
-   "wind": 24.5,
+   "max": 8.3,
+   "wind": 22,
    "neerslag": 80
   },
   {
    "dag": "2026-12-28",
    "code": 53,
    "max": 10,
-   "wind": 23.4,
+   "wind": 22.7,
    "neerslag": 39
   },
   {
@@ -259,21 +259,21 @@
    "dag": "2026-12-26",
    "code": 51,
    "max": 10.1,
-   "wind": 23.8,
+   "wind": 22.3,
    "neerslag": 30
   },
   {
    "dag": "2026-12-27",
-   "code": 53,
-   "max": 8.1,
-   "wind": 16.2,
+   "code": 61,
+   "max": 8.5,
+   "wind": 17.3,
    "neerslag": 90
   },
   {
    "dag": "2026-12-28",
-   "code": 53,
-   "max": 10.4,
-   "wind": 20.9,
+   "code": 55,
+   "max": 10.2,
+   "wind": 19.4,
    "neerslag": 29
   },
   {
@@ -310,26 +310,26 @@
    "dag": "2026-12-26",
    "code": 51,
    "max": 11.4,
-   "wind": 26.6,
+   "wind": 24.5,
    "neerslag": 27
   },
   {
    "dag": "2026-12-27",
-   "code": 61,
+   "code": 53,
    "max": 8.6,
-   "wind": 22,
+   "wind": 22.3,
    "neerslag": 82
   },
   {
    "dag": "2026-12-28",
-   "code": 53,
-   "max": 10.2,
+   "code": 61,
+   "max": 10.3,
    "wind": 22.3,
    "neerslag": 67
   },
   {
    "dag": "2026-12-29",
-   "code": 3,
+   "code": 51,
    "max": 9.5,
    "wind": 24.1,
    "neerslag": 24
@@ -361,21 +361,21 @@
    "dag": "2026-12-26",
    "code": 53,
    "max": 10.6,
-   "wind": 33.5,
+   "wind": 32.4,
    "neerslag": 98
   },
   {
    "dag": "2026-12-27",
    "code": 51,
-   "max": 10.5,
-   "wind": 23.8,
+   "max": 9.7,
+   "wind": 25.6,
    "neerslag": 80
   },
   {
    "dag": "2026-12-28",
    "code": 51,
-   "max": 11,
-   "wind": 31,
+   "max": 10.8,
+   "wind": 27.7,
    "neerslag": 0
   },
   {
