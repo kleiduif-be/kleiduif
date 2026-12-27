@@ -1,42 +1,41 @@
 {
  "clubs": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "18 clubs"
  },
  "fbtc": {
-  "ok": false,
-  "gelukt": "2026-12-27T07:13:33.996Z",
-  "info": "0 wedstrijden",
-  "fout": "fetch failed"
+  "ok": true,
+  "gelukt": "2026-12-27T19:44:26.548Z",
+  "info": "0 wedstrijden"
  },
  "wet wapenwet": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "2026-03-26"
  },
  "wet decreet": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "2016-07-01"
  },
  "wet besluit": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "2016-10-01"
  },
  "weer": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z"
+  "gelukt": "2026-12-27T19:44:26.548Z"
  },
  "links": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "alles bereikbaar"
  },
  "eigen agenda": {
   "ok": true,
-  "gelukt": "2026-12-27T10:14:15.889Z",
+  "gelukt": "2026-12-27T19:44:26.548Z",
   "info": "0 activiteiten"
  },
  "affiches": {
