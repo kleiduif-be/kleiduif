@@ -64,7 +64,7 @@ async function meldingen() {
     const uit = !!knop.dataset.aan;
     // De vraag om toestemming moet meteen na de tik komen, anders weigert de iPhone ze.
     const mag = uit ? 'granted' : await Notification.requestPermission();
-    if (mag !== 'granted') { zeg(ios ? 'Je toestel blokkeert meldingen. Zet ze aan bij Instellingen > Meldingen > Kleiduif en probeer opnieuw.' : 'Je toestel blokkeert meldingen. Hou het icoon van Kleiduif ingedrukt, kies App-info en zet daar meldingen aan.', true); return; }
+    if (mag !== 'granted') { zeg(ios ? 'Je toestel blokkeert meldingen. Zet ze aan bij Instellingen > Meldingen > Kleiduif.be en probeer opnieuw.' : 'Je toestel blokkeert meldingen. Hou het icoon van Kleiduif.be ingedrukt, kies App-info en zet daar meldingen aan.', true); return; }
     knop.disabled = true; zeg('Even geduld…');
     try {
       if (uit) {

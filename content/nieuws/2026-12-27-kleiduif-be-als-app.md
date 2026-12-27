@@ -24,7 +24,7 @@ De namen kunnen per toestel een beetje verschillen.
 
 ## Zet daarna je meldingen aan
 
-1. Open **Kleiduif** vanop je beginscherm.
+1. Open **Kleiduif.be** vanop je beginscherm.
 2. Tik op **Zet meldingen aan**.
 3. Kies **Sta toe**. Je krijgt meteen een eerste melding.
 

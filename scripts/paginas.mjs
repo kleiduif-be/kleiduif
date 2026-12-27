@@ -22,7 +22,7 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => metVersie(
 <meta name="description" content="${esc(tekst)}"><link rel="canonical" href="${SITE}${pad}">
 <meta property="og:type" content="website"><meta property="og:url" content="${SITE}${pad}"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(tekst)}">
 <meta property="og:image" content="${beeld ?? SITE + '/merk/deelbeeld.png'}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><link rel="stylesheet" href="/css/site.css">${ld ? `
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kleiduif.be"><link rel="stylesheet" href="/css/site.css">${ld ? `
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...ld }).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body><header class="top"><a class="merk" href="/"><img src="/merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="${terug[0]}">${terug[1]}</a></header>
 <main class="band"><article class="artikel"><h1>${esc(h1)}</h1>
