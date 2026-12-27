@@ -14,18 +14,20 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="merk/icoon-180.png">
+<link rel="manifest" href="/merk/app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Kleiduif">
 <link rel="alternate" type="application/rss+xml" title="Kleiduif.be nieuws" href="nieuws.xml">
 <link rel="canonical" href="https://www.kleiduif.be/">
 <meta property="og:url" content="https://www.kleiduif.be/">
 <meta property="og:image" content="https://www.kleiduif.be/merk/deelbeeld.png">
-<link rel="stylesheet" href="css/site.css?v=f6d5b87c">
+<link rel="stylesheet" href="css/site.css?v=6212a196">
 </head>
 <body>
 <a class="skip" href="#agenda">Naar de kalender</a>
 <header class="top" id="top">
   <a class="merk" href="#top"><img src="merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a>
-  <nav class="breed" aria-label="Hoofdmenu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#community">Community</a></nav>
-  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#agenda">Kalender</a><a href="#indienen">Schieting doorgeven</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="#nieuws">Nieuws</a><a href="#standen">Standen</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#disciplines">Disciplines</a><a href="#community">Community</a></nav></details>
+  <nav class="breed" aria-label="Hoofdmenu"><a href="#agenda">Kalender</a><a href="#standen">Standen</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="#nieuws">Nieuws</a><a href="#indienen">Schieting doorgeven</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#community">Community</a></nav>
+  <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#agenda">Kalender</a><a href="#standen">Standen</a><a href="/clubs/beginnen-met-kleiduifschieten.html">Beginnen</a><a href="#nieuws">Nieuws</a><a href="#indienen">Schieting doorgeven</a><a href="#clubs">Clubs</a><a href="#wetgeving">Wetgeving</a><a href="#disciplines">Disciplines</a><a href="#community">Community</a></nav></details>
 <div class="voortgang" aria-hidden="true"><i></i></div>
 </header>
 <main>
@@ -74,7 +76,30 @@
       <p class="tip">Google Agenda op je telefoon? Abonneer je eenmalig op een computer, daarna staat de kalender ook in de app.</p>
     </aside>
   </div>
+  <div class="starten" id="app" hidden><div><h3>Kleiduif.be als app</h3><p>Zet Kleiduif.be op je beginscherm en krijg een melding bij elke nieuwe schieting. Gratis en zonder appwinkel.</p><p id="appuitleg" role="status" hidden></p></div><button class="knop lijn" id="appknop" type="button">Zet op mijn beginscherm</button></div>
   <div class="starten"><div><h3>Nog nooit geschoten?</h3><p>Lees hoe je het een keer probeert, hoe je een club kiest en hoe je je licentie haalt.</p></div><a class="knop" href="/clubs/beginnen-met-kleiduifschieten.html">Zo begin je</a></div>
+</section>
+
+
+
+<figure class="breedbeeld"><img src="beeld/weide-900.webp" srcset="beeld/weide-900.webp 900w, beeld/weide-2048.webp 2048w" sizes="(max-width:700px) 170vw, 100vw" width="2048" height="1000" loading="lazy" alt="Opbouw van een weideschieting: werpmachines vol oranje kleiduiven op een rij, tenten en een groot opvangnet"></figure>
+<section class="band donker" id="standen">
+  <div class="kop"><h2>Vaste kleiduifstanden</h2><p>Kies een stand voor het adres, de route en het weer van de komende dagen. Bel of kijk altijd na of de stand open is voor je vertrekt.</p><p><a href="/standen/">Alle standen op een rij</a></p></div>
+  <div class="kaartvak">
+    <svg id="kaart" viewBox="8 24 566 312" role="group" aria-label="Kaart van België met kleiduifstanden"></svg>
+    <div>
+      <label for="vanaf">Toon eerst wat het dichtst ligt bij</label>
+      <select id="vanaf"></select>
+      <div id="standlijst" class="standlijst"></div>
+    </div>
+  </div>
+  <div id="detail" class="detail" aria-live="polite"></div>
+</section>
+<section class="band duo" id="nieuws">
+  <div class="kop"><h2>Nieuws</h2></div>
+  <div class="inhoud">
+  <div id="nieuwslijst" class="nieuwslijst"></div>
+  </div>
 </section>
 
 <section class="band grijs" id="indienen">
@@ -122,31 +147,11 @@
   </div>
 </section>
 
-<section class="band duo" id="nieuws">
-  <div class="kop"><h2>Nieuws</h2></div>
-  <div class="inhoud">
-  <div id="nieuwslijst" class="nieuwslijst"></div>
-  </div>
-</section>
-
-<figure class="breedbeeld"><img src="beeld/weide-900.webp" srcset="beeld/weide-900.webp 900w, beeld/weide-2048.webp 2048w" sizes="(max-width:700px) 170vw, 100vw" width="2048" height="1000" loading="lazy" alt="Opbouw van een weideschieting: werpmachines vol oranje kleiduiven op een rij, tenten en een groot opvangnet"></figure>
-<section class="band donker" id="standen">
-  <div class="kop"><h2>Vaste kleiduifstanden</h2><p>Kies een stand voor het adres, de route en het weer van de komende dagen. Bel of kijk altijd na of de stand open is voor je vertrekt.</p><p><a href="/standen/">Alle standen op een rij</a></p></div>
-  <div class="kaartvak">
-    <svg id="kaart" viewBox="8 24 566 312" role="group" aria-label="Kaart van België met kleiduifstanden"></svg>
-    <div>
-      <label for="vanaf">Toon eerst wat het dichtst ligt bij</label>
-      <select id="vanaf"></select>
-      <div id="standlijst" class="standlijst"></div>
-    </div>
-  </div>
-  <div id="detail" class="detail" aria-live="polite"></div>
-</section>
-
 <section class="band duo" id="clubs">
   <div class="kop"><h2>Kleiclubs bij VSK</h2><p id="clubstand"></p></div>
   <div class="inhoud">
   <div id="clublijst" class="clublijst"></div>
+  <button class="knop lijn" id="alleclubs" type="button" hidden>Toon alle clubs</button>
   <p class="noot">De contactgegevens van elke club vind je op de <a href="https://www.google.com/maps/d/viewer?mid=19TIXlyeUbutzSpnhLypOFabJN9bxafw">clubkaart van VSK</a>. Er bestaan ook clubs bij <a href="https://www.fros.be">FROS</a> en, in Wallonië, bij <a href="https://clays.urstbf.org">URSTBF</a>.</p>
   </div>
 </section>
@@ -207,8 +212,9 @@
   </div>
   <p class="noot">Data en openingsuren kunnen wijzigen. Vraag het na bij de organisator voor je vertrekt. Weer: <a href="https://open-meteo.com/">Open-Meteo.com</a>. Ligging van postcodes: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a> (ODbL). Sfeerbeelden gemaakt met AI.</p>
 </footer>
-<script type="module" src="js/meting.js?v=bbe47d44"></script>
+<script type="module" src="js/meting.js?v=673014c0"></script>
+<script type="module" src="js/app.js?v=4c00385b"></script>
 <script type="module" src="js/deel.js?v=85261bbc"></script>
-<script type="module" src="js/site.js?v=269db550"></script>
+<script type="module" src="js/site.js?v=0a36ab34"></script>
 </body>
 </html>

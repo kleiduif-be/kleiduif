@@ -20,7 +20,7 @@ if (!stil) fetch(new URL('../data/statistiek.json', import.meta.url)).then(r => 
   const meld = (name, data) => fetch(ADRES, { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ type: 'event', payload: { website: umami, hostname: location.hostname, url: location.pathname, title: document.title, referrer: van, ...(name && { name }), ...(data && { data }) } }) }).catch(() => {});
   const gehad = new Set(), eens = (n, d) => { const k = n + JSON.stringify(d ?? ''); if (!gehad.has(k)) { gehad.add(k); meld(n, d); } };
-  meld(); if (via) meld('Bezoek via gedeelde link', { via, pagina: document.title.replace(/ \| Kleiduif\.be$/, '').slice(0, 100) });
+  meld(); if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) eens('Geopend als app'); if (via) meld('Bezoek via gedeelde link', { via, pagina: document.title.replace(/ \| Kleiduif\.be$/, '').slice(0, 100) });
   // Kalender bekeken: minstens 3 seconden in beeld
   const kal = document.getElementById('agenda');
   if (kal) { let t; new IntersectionObserver(([x]) => { clearTimeout(t); if (x.isIntersecting) t = setTimeout(() => { if (!document.hidden) eens('Kalender bekeken'); }, 3000); }, { rootMargin: '-35% 0px -35% 0px' }).observe(kal); }
@@ -28,6 +28,7 @@ if (!stil) fetch(new URL('../data/statistiek.json', import.meta.url)).then(r => 
   document.addEventListener('focusin', e => { if (e.target.closest('#formulier')) eens('Formulier begonnen'); });
   addEventListener('schieting-gedeeld', e => eens('Schieting gedeeld', e.detail));
   addEventListener('op-afstand-gezocht', () => eens('Op afstand gezocht'));
+  addEventListener('app-gebruikt', e => eens(e.detail));
   addEventListener('schieting-doorgegeven', () => meld('Schieting doorgegeven'));
   document.addEventListener('click', e => {
     const s = e.target.closest('.standlijst button, .speld'); if (s) eens('Stand bekeken', { stand: s.querySelector('b')?.textContent ?? s.getAttribute('aria-label') });

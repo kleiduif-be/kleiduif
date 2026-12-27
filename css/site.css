@@ -147,3 +147,8 @@ input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:l
 #deelvenster div{display:grid;gap:10px;margin-bottom:16px}#deelvenster .knop{width:100%;margin:0}#deelvenster .klein{width:auto}
 #deelvenster code{overflow-wrap:anywhere;font-size:15px}
 .artikel h3{font-size:21px;margin-top:6px}
+.starten[hidden]{display:none}.starten+.starten{margin-top:16px}#appuitleg{margin-top:12px;color:var(--ink)}
+.kop+.starten{margin:0 0 28px}#appuitleg.fout{color:#a3280f}#alleclubs{display:none}
+@media(max-width:700px){.clublijst:not(.alle) div:nth-child(n+7){display:none}#alleclubs:not([hidden]){display:inline-flex;margin-top:20px}}.clublijst div:focus{outline:0}
+@media(max-width:520px){.disc{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}.disc svg{margin-bottom:12px}.disc p{font-size:14.5px;line-height:1.45}}
+@media(display-mode:standalone) and (max-width:860px){.hero,#volgende{display:none}#agenda{padding-top:36px}}

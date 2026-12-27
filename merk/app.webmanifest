@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Kleiduif.be",
+  "short_name": "Kleiduif",
+  "description": "Schietkalender, standen en clubs voor kleiduifschutters in Vlaanderen.",
+  "lang": "nl-BE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d2a22",
+  "theme_color": "#0d2a22",
+  "icons": [
+    { "src": "/merk/icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/merk/icoon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/merk/icoon-rond-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Schietkalender", "url": "/#agenda" },
+    { "name": "Standen", "url": "/#standen" },
+    { "name": "Schieting doorgeven", "url": "/#indienen" }
+  ]
+}

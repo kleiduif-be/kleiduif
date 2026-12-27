@@ -33,7 +33,7 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   $('volgende').innerHTML = ev.slice(0, 3).map(e => `<a href="#agenda"><time datetime="${esc(e.start)}">${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })}</time><b>${esc(e.titel)}</b><span>${esc(e.plaats ?? e.type)}</span></a>`).join('');
   const jaar = +nu.slice(0, 4) + (+nu.slice(5, 7) > 9 ? 1 : 0);
   if (!ev.length) { // nog niets bekend
-    $('volgende').innerHTML = `<a href="#agenda"><time>Schietkalender ${jaar}</time><b>Wordt samengesteld</b><span>Nieuwe data verschijnen hier vanzelf</span></a><a href="#indienen"><time>Voor organisatoren</time><b>Geef je schieting door</b><span>Gratis in de kalender</span></a><a href="#abonneer"><time>Voor schutters</time><b>Abonneer je agenda</b><span>Mis geen enkele schieting</span></a>`;
+    $('volgende').innerHTML = `<a href="#agenda"><time>Schietkalender ${jaar}</time><b>Wordt samengesteld</b><span>Nieuwe data verschijnen hier vanzelf</span></a><a href="#indienen"><time>Voor organisatoren</time><b>Geef je schieting door</b><span>Gratis in de kalender</span></a><a href="/nieuws/2026-12-27-kleiduif-be-als-app.html"><time>Nieuw</time><b>Kleiduif.be als app</b><span>Met een melding bij elke nieuwe schieting</span></a>`;
     document.querySelector('.balk').hidden = true;
     $('lijst').innerHTML = `<div class="leegvak"><svg viewBox="0 0 800 220" aria-hidden="true"><path d="M0 178h800v42H0z" fill="#dfe1e4"/><path d="M60 118h34v62H60z" fill="var(--ink)"/><path id="leegbaan" d="M94 130Q330 -20 700 96" fill="none" stroke="#9a9da4" stroke-width="1.6" stroke-dasharray="2 8" stroke-linecap="round"/><g transform="${rustig ? 'translate(430 47)' : ''}"><ellipse rx="22" ry="9" fill="var(--klei)"/><ellipse cy="-2" rx="11" ry="4" fill="none" stroke="#b8400a" stroke-width="2"/>${rustig ? '' : '<animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".2 .5 .6 .9" path="M94 130Q330 -20 700 96"/><animate attributeName="opacity" dur="3.4s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.86;1"/>'}</g></svg><div><h3>Nog geen schietingen voor ${jaar}</h3><p>Zodra organisatoren hun data bekendmaken, vind je ze hier. Abonneer je op de kalender, dan hoef je niet zelf te komen kijken.</p><a class="knop" href="#indienen">Geef als eerste je schieting door</a></div></div>`;
     return;
@@ -154,6 +154,8 @@ json('partners').catch(() => []).then(p => {
 json('clubs').then(c => {
   $('clubstand').textContent = `${c.length} kleiclubs, waarvan ${c.filter(x => !x.eigenStand).length} zonder eigen stand.`;
   $('clublijst').innerHTML = c.map(x => `<div><b>${link(x.web) ? `<a href="${link(x.web)}">${esc(x.naam)}</a>` : esc(x.naam)}</b><span>Clubnummer ${esc(x.nr ?? 'onbekend')}${x.eigenStand ? '' : ', geen eigen stand'}</span></div>`).join('');
+  const alle = $('alleclubs'); alle.hidden = c.length < 9; alle.textContent = `Toon alle ${c.length} clubs`; // enkel op een smal scherm
+  alle.addEventListener('click', () => { $('clublijst').classList.add('alle'); alle.hidden = true; const n = $('clublijst').children[6]; n.tabIndex = -1; n.focus({ preventScroll: true }); });
 }).catch(() => fout('clublijst', 'De clublijst'));
 
 const WET = [

@@ -22,6 +22,10 @@ Zet het adres van de goedkeuringslink nergens openbaar: wie de link heeft, kan b
 
 Verloopt de sleutel, dan blijft alles werken, maar wacht een schieting weer op de volgende gewone update.
 
+## Meldingen in de app
+
+`instellen` maakt ook alles klaar voor de meldingen: een eigen sleutelpaar (blijft in de scripteigenschappen) en een taak die om de 5 minuten kijkt of er een schieting bijkwam. Meldingen vertrekken enkel tussen 8 en 22 uur. Voer `meldStand` uit om te zien hoeveel toestellen meedoen. Wis `MELD_PRIVE` en `MELD_PUBLIEK` nooit: dan moet iedereen zijn meldingen opnieuw aanzetten.
+
 ## Iets uit het archief halen
 
 Voorbije schietingen staan in `data/archief.json`. Verwijder daar het blok van de schieting.
