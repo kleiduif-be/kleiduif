@@ -1,4 +1,19 @@
 {
  "fbtc": [],
- "eigen": []
+ "eigen": [
+  {
+   "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
+   "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
+   "start": "2027-07-02",
+   "eind": "2027-07-04",
+   "plaats": "Oosteeklo",
+   "adres": "Oosthoek - 9968 Oosteeklo",
+   "type": "Weideschieting",
+   "organisator": "Rotary Sint-Jan-in-Eremo Krekenland",
+   "tel": "0473/77.26.17",
+   "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
+   "discipline": "trap-, jacht- en oefenstanden",
+   "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
+  }
+ ]
 }
