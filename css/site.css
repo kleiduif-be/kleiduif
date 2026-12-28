@@ -152,3 +152,7 @@ input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:l
 @media(max-width:700px){.clublijst:not(.alle) div:nth-child(n+7){display:none}#alleclubs:not([hidden]){display:inline-flex;margin-top:20px}}.clublijst div:focus{outline:0}
 @media(max-width:520px){.disc{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}.disc svg{margin-bottom:12px}.disc p{font-size:14.5px;line-height:1.45}}
 @media(display-mode:standalone) and (max-width:860px){.hero,#volgende{display:none}#agenda{padding-top:36px}}
+/* Formulier dicht op gsm en tablet */
+#f-open{display:none}#formulier:focus{outline:0}
+@media(max-width:940px){.indien{gap:28px}#f-open:not([hidden]){display:inline-flex;justify-self:start}#formulier:not(.open){display:none}}
+@media(max-width:940px) and (scripting:none){#f-open:not([hidden]){display:none}#formulier:not(.open){display:grid}}

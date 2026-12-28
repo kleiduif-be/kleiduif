@@ -30,7 +30,7 @@ const deel = e => e.pagina ? `<button class="knop lijn klein" type="button" data
 // Kalender
 Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   const ev = alle.filter(e => (e.eind ?? e.start) >= nu);
-  $('volgende').innerHTML = ev.slice(0, 3).map(e => `<a href="#agenda"><time datetime="${esc(e.start)}">${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long' })}</time><b>${esc(e.titel)}</b><span>${esc(e.plaats ?? e.type)}</span></a>`).join('');
+  $('volgende').innerHTML = ev.slice(0, 3).map(e => `<a href="#agenda"><time datetime="${esc(e.start)}">${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time><b>${esc(e.titel)}</b><span>${esc(e.plaats ?? e.type)}</span></a>`).join('');
   const jaar = +nu.slice(0, 4) + (+nu.slice(5, 7) > 9 ? 1 : 0);
   if (!ev.length) { // nog niets bekend
     $('volgende').innerHTML = `<a href="#agenda"><time>Schietkalender ${jaar}</time><b>Wordt samengesteld</b><span>Nieuwe data verschijnen hier vanzelf</span></a><a href="#indienen"><time>Voor organisatoren</time><b>Geef je schieting door</b><span>Gratis in de kalender</span></a><a href="/nieuws/2026-12-27-kleiduif-be-als-app.html"><time>Nieuw</time><b>Kleiduif.be als app</b><span>Met een melding bij elke nieuwe schieting</span></a>`;
@@ -170,6 +170,21 @@ json('bijgewerkt').then(b => { $('agendastand').textContent = `Laatst bijgewerkt
 
 // Schieting doorgeven: rechtstreeks via het formulieradres, anders via e-mail
 $('f-web').addEventListener('change', e => { const v = e.target.value.trim(); if (v && !/^https?:/i.test(v)) e.target.value = 'https://' + v; });
+// Op gsm en tablet staat het formulier dicht tot iemand het nodig heeft
+const openFormulier = () => { $('formulier').classList.add('open'); $('f-open').setAttribute('aria-expanded', 'true'); $('f-open').hidden = true; };
+$('f-open').addEventListener('click', () => { openFormulier(); $('formulier').focus({ preventScroll: true }); });
+document.addEventListener('click', e => { if (e.target.closest('a[href$="#indienen"]')) openFormulier(); });
+const bijIndienen = () => { if (location.hash === '#indienen') openFormulier(); };
+bijIndienen(); addEventListener('hashchange', bijIndienen);
+
+// Kom je via een link bij een onderdeel terecht, blijf daar dan staan terwijl de kalender en de standen erboven nog laden
+const landing = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+if (landing && 'ResizeObserver' in window) {
+  const volg = new ResizeObserver(() => landing.scrollIntoView({ behavior: 'instant' }));
+  const stop = () => { volg.disconnect(); ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => removeEventListener(n, stop)); };
+  volg.observe(document.body); ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, stop, { passive: true })); setTimeout(stop, 4000);
+}
+
 const form = $('formulier'), meld = (t, fout) => { $('f-melding').textContent = t; $('f-melding').className = fout ? 'fout' : ''; };
 // Toont de fout ook bij het veld zelf, zodat je ze op een telefoon meteen ziet
 const wijs = (veld, t) => { form.querySelector('.veldfout')?.remove(); const p = document.createElement('p'); p.className = 'veldfout'; p.id = 'veldfout'; p.textContent = t; veld.closest('.veld').append(p); veld.setAttribute('aria-describedby', 'veldfout'); veld.focus(); };

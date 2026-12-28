@@ -20,7 +20,7 @@
 <link rel="canonical" href="https://www.kleiduif.be/">
 <meta property="og:url" content="https://www.kleiduif.be/">
 <meta property="og:image" content="https://www.kleiduif.be/merk/deelbeeld.png">
-<link rel="stylesheet" href="css/site.css?v=6212a196">
+<link rel="stylesheet" href="css/site.css?v=94f402a1">
 </head>
 <body>
 <a class="skip" href="#agenda">Naar de kalender</a>
@@ -115,7 +115,8 @@
       </ol>
       <p>Verandert er iets, of gaat ze niet door? Mail naar <a href="mailto:info@kleiduif.be">info@kleiduif.be</a>, dan passen we het aan.</p>
     </div>
-    <form id="formulier" novalidate>
+    <button class="knop" id="f-open" type="button" aria-expanded="false" aria-controls="formulier">Open het formulier</button>
+    <form id="formulier" tabindex="-1" aria-label="Schieting doorgeven" novalidate>
       <fieldset><legend>Dit hebben we nodig</legend>
       <div class="veld vol"><label for="f-naam">Naam van de schieting</label><input id="f-naam" name="naam" required maxlength="100"></div>
       <div class="veld"><label for="f-type">Soort</label><select id="f-type" name="type"><option>Weideschieting</option><option>Wedstrijd</option><option>Clubdag</option><option>Initiatie</option></select></div>
@@ -215,6 +216,6 @@
 <script type="module" src="js/meting.js?v=673014c0"></script>
 <script type="module" src="js/app.js?v=c5f6c07e"></script>
 <script type="module" src="js/deel.js?v=85261bbc"></script>
-<script type="module" src="js/site.js?v=0a36ab34"></script>
+<script type="module" src="js/site.js?v=97608070"></script>
 </body>
 </html>
