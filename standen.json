@@ -1,0 +1,118 @@
+[
+ {
+  "naam": "Tir der Kempen",
+  "plaats": "Noorderwijk",
+  "land": "BE",
+  "lat": 51.1361743,
+  "lon": 4.8050847,
+  "web": "https://www.tirderkempen.be/",
+  "status": "",
+  "nota": "Ledenstop: nieuwe aanvragen enkel via mail.",
+  "gezien": "2026-12-25",
+  "adres": "Duipt 9, 2200 Herentals (Noorderwijk)",
+  "tijdelijk": {
+   "tekst": "Gesloten van 25 tot en met 27 december en van 1 tot en met 3 januari.",
+   "tot": "2027-01-03"
+  }
+ },
+ {
+  "naam": "Klein Brabantse Shooting Club",
+  "plaats": "Ruisbroek (Puurs)",
+  "land": "BE",
+  "lat": 51.079416,
+  "lon": 4.347642,
+  "web": "https://www.shootingclub.be/",
+  "status": "dicht",
+  "nota": "Gesloten tot nader order wegens herlokalisatie.",
+  "gezien": "2026-12-25",
+  "adres": "Gansbroekstraat 66, 2870 Ruisbroek (Puurs)",
+  "mail": "info@shootingclub.be"
+ },
+ {
+  "naam": "International Shooting Center Bauffe",
+  "plaats": "Bauffe (Lens)",
+  "land": "BE",
+  "lat": 50.572,
+  "lon": 3.846,
+  "web": "https://www.iscb.be/nl/",
+  "status": "",
+  "nota": "Woensdag en zaterdag 9.30 tot 17.30 uur, en sommige maandagen.",
+  "gezien": "2026-12-25",
+  "adres": "Rue Delmotte 140, 7870 Bauffe",
+  "tel": "+32 492 46 94 69",
+  "mail": "info@iscb.be"
+ },
+ {
+  "naam": "Chérimont",
+  "plaats": "Andenne",
+  "land": "BE",
+  "lat": 50.4927474,
+  "lon": 5.0480795,
+  "web": "https://cherimont.com/activites/clay-shooting/presentation/",
+  "status": "",
+  "nota": "",
+  "adres": "Rue Chérimont 372, 5300 Andenne",
+  "tel": "+32 85 84 92 92",
+  "mail": "info@cherimont.be"
+ },
+ {
+  "naam": "Ranger's Club",
+  "plaats": "Vezin",
+  "land": "BE",
+  "lat": 50.495221,
+  "lon": 5.022318,
+  "web": "http://www.rangersvezin.be/",
+  "status": "",
+  "nota": ""
+ },
+ {
+  "naam": "Clays Club Bouvignois",
+  "plaats": "Bouvignes (Dinant)",
+  "land": "BE",
+  "lat": 50.272,
+  "lon": 4.898,
+  "web": "https://claysclubbouvignois.be/",
+  "status": "",
+  "nota": "",
+  "plaatsZeker": false
+ },
+ {
+  "naam": "SV De Schutterij",
+  "plaats": "Clinge",
+  "land": "NL",
+  "lat": 51.291,
+  "lon": 4.112,
+  "web": "https://svdeschutterij.nl/",
+  "status": "",
+  "nota": "Enkel skeet, op zaterdag van 9.30 tot ongeveer 17 uur, in de winter tot zonsondergang. Bij wedstrijden ook op zondag. Niet-leden betalen een dagpas van 10 euro en 8 euro per ronde. Elke laatste zaterdag van de maand is de baan van 14 tot 17.30 uur bezet door een training.",
+  "gezien": "2026-12-28",
+  "adres": "Statenboomweg 6, 4567 PD Clinge, Nederland",
+  "tel": "+31 6 47 89 35 66"
+ },
+ {
+  "naam": "De Wildenberg",
+  "plaats": "Weert",
+  "land": "NL",
+  "lat": 51.275658,
+  "lon": 5.6562224,
+  "web": "https://www.schietbaandewildenberg.nl/",
+  "status": "",
+  "nota": "Vrijdag 12 tot 18 uur, zaterdag en zondag 10 tot 18 uur, elke tweede woensdag 17 tot 21 uur.",
+  "adres": "Kernies 3, 6002 NC Weert, Nederland",
+  "gezien": "2026-12-25",
+  "tijdelijk": {
+   "tekst": "Gesloten van 21 december tot en met 7 januari.",
+   "tot": "2027-01-07"
+  }
+ },
+ {
+  "naam": "Clayming",
+  "plaats": "Maroeuil",
+  "land": "FR",
+  "lat": 50.3343659,
+  "lon": 2.7383421,
+  "web": "https://www.clayming.com/?lang=nl",
+  "status": "",
+  "nota": ""
+ }
+]
