@@ -44,7 +44,7 @@ for (const o of ['282-kleiduiftreffen-tielen-3', '289-weideschieting-tielt', '29
 
 export async function paginas() {
   const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' }).format(new Date());
-  const [standen, agenda, clubs, archief] = [await lees('standen'), await lees('agenda'), await lees('clubs'), await lees('archief', [])];
+  const [standen, agenda, clubs, archief] = [await lees('standen'), await lees('agenda'), (await lees('clubs')).clubs, await lees('archief', [])];
   const uit = new Map(), kaart = [];
   const zet = (pad, html) => { uit.set(pad, html); kaart.push(pad); };
   const waar = s => `${s.plaats}${s.land === 'BE' ? '' : ' (' + LAND[s.land] + ')'}`;
@@ -133,9 +133,10 @@ ${komend.length ? `<ul class="stapel">${komend.map(e => `<li><a href="${e.pad}">
   }));
   zet('/clubs/', blad({
     pad: '/clubs/', titel: 'Kleiduifclubs in en rond Vlaanderen | Kleiduif.be', h1: 'Kleiduifclubs', terug: ['/#clubs', 'Kaart en clubs'],
-    tekst: `Lijst van ${clubs.length} kleiclubs bij de Vlaamse Schietsportkoepel (VSK), met hun website als wij die kennen.`,
-    inhoud: `<p class="intro-art">Deze ${clubs.length} kleiclubs zijn aangesloten bij de Vlaamse Schietsportkoepel (VSK).</p> <p>Er zijn ook clubs bij andere federaties, zoals <a href="https://fros.be/sporten/sportschieten/">Fros</a>.</p>
-<ul class="stapel">${clubs.map(c => `<li>${web(c.web) ? `<a href="${esc(c.web)}">${esc(c.naam)}</a>` : `<b>${esc(c.naam)}</b>`}</li>`).join('')}</ul>
+    tekst: `${clubs.length} kleiduifclubs per provincie, met hun gemeente, federatie en website als wij die kennen.`,
+    inhoud: `<p class="intro-art">${clubs.length} clubs die volgens Sport Vlaanderen enkel kleischieten aanbieden, los van hun federatie.</p>
+${[...new Set(clubs.map(c => c.provincie))].map(p => `<h2>${esc(p)}</h2><ul class="stapel">${clubs.filter(c => c.provincie === p).map(c => `<li>${web(c.web) ? `<a href="${esc(c.web)}">${esc(c.naam)}</a>` : `<b>${esc(c.naam)}</b>`}<span>${esc(c.gemeente)}, ${c.federaties.map(esc).join(' en ')}</span></li>`).join('')}</ul>`).join('')}
+<p>De gemeente is die van de zetel, de club kan ergens anders schieten. Bron: <a href="https://www3.sport.vlaanderen/sportdatabank.external/organisatie/List">de databank van Sport Vlaanderen</a>. Klopt er iets niet of ontbreekt je club? <a href="mailto:info@kleiduif.be?subject=Clublijst">Laat het ons weten</a>.</p>
 <p class="acties"><a class="knop" href="/clubs/beginnen-met-kleiduifschieten.html">Hoe begin je?</a><a class="knop lijn" href="/standen/">Bekijk de standen</a></p>`,
   }));
   zet('/clubs/beginnen-met-kleiduifschieten.html', blad({

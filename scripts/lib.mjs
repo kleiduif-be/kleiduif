@@ -21,23 +21,6 @@ export function nlDatum(s) { // "18 oktober 2026 - 12:00"
   return { dag: `${m[3]}-${p2(i + 1)}-${p2(m[1])}`, uur };
 }
 
-// VSK-clubkaart (KML). Kleiclubs hebben daar een oranje speld (E65100).
-// Contactpersonen, mailadressen en telefoonnummers nemen we bewust niet over.
-export function parseClubs(kml) {
-  const clubs = [];
-  for (const [, blok] of kml.matchAll(/<Placemark>([\s\S]*?)<\/Placemark>/g)) {
-    if (!/<styleUrl>[^<]*E65100/i.test(blok)) continue;
-    const naam = tekst(blok.match(/<name>([\s\S]*?)<\/name>/)?.[1]);
-    const oms = blok.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '';
-    const [lon, lat] = (blok.match(/<coordinates>\s*([-\d.,]+)/)?.[1] ?? '').split(',').map(Number);
-    if (!naam || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-    let web = oms.match(/(?:https?:\/\/|www\.)[^\s<"\]]+/)?.[0];
-    if (web && !/^http/.test(web)) web = 'https://' + web;
-    clubs.push({ nr: naam.match(/^\d+/)?.[0], naam: naam.replace(/^\d+\s*/, ''), lat, lon, web, eigenStand: !/geen eigen/i.test(oms) });
-  }
-  return clubs.sort((a, b) => a.naam.localeCompare(b.naam, 'nl'));
-}
-
 export const fbtcGeldig = html => /eb-category-page/.test(html);
 export const fbtcLinks = (html, pad) =>
   [...new Set([...html.matchAll(new RegExp(`href="(?:https://fbtc-bfk\\.be)?(${pad}/[a-z0-9-]+)"`, 'g'))].map(m => m[1]))];

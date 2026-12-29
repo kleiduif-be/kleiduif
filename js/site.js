@@ -151,11 +151,11 @@ json('partners').catch(() => []).then(p => {
   $('partnerlijst').innerHTML = p.map(x => `<a href="${link(x.url)}" rel="sponsored noopener">${x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.naam)}">` : esc(x.naam)}</a>`).join('');
 });
 
-json('clubs').then(c => {
-  $('clubstand').textContent = `${c.length} clubs bij VSK, waarvan ${c.filter(x => !x.eigenStand).length} zonder eigen stand.`;
-  $('clublijst').innerHTML = c.map(x => `<div><b>${link(x.web) ? `<a href="${link(x.web)}">${esc(x.naam)}</a>` : esc(x.naam)}</b><span>Clubnummer ${esc(x.nr ?? 'onbekend')}${x.eigenStand ? '' : ', geen eigen stand'}</span></div>`).join('');
-  const alle = $('alleclubs'); alle.hidden = c.length < 9; alle.textContent = `Toon alle ${c.length} clubs`; // enkel op een smal scherm
-  alle.addEventListener('click', () => { $('clublijst').classList.add('alle'); alle.hidden = true; const n = $('clublijst').children[6]; n.tabIndex = -1; n.focus({ preventScroll: true }); });
+json('clubs').then(({ clubs: c, nagekeken }) => {
+  $('clubstand').textContent = `${c.length} clubs. Kies een provincie, bij elke club zie je de federatie.`;
+  $('clubdatum').textContent = `nagekeken op ${lang(nagekeken)}`;
+  $('clublijst').innerHTML = [...new Set(c.map(x => x.provincie))].map(p => { const l = c.filter(x => x.provincie === p);
+    return `<details><summary><h3>${esc(p)}</h3><span>${l.length} ${l.length === 1 ? 'club' : 'clubs'}</span></summary><ul>${l.map(x => `<li><b>${link(x.web) ? `<a href="${link(x.web)}">${esc(x.naam)}</a>` : esc(x.naam)}</b><span>${esc(x.gemeente)}</span><em>${x.federaties.map(esc).join(' en ')}</em></li>`).join('')}</ul></details>`; }).join('');
 }).catch(() => fout('clublijst', 'De clublijst'));
 
 const WET = [

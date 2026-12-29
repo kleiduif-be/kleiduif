@@ -78,7 +78,6 @@ De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je h
 
 | Gegeven | Bron |
 |---|---|
-| Kleiclubs | Clubkaart van VSK |
 | Federatiewedstrijden | fbtc-bfk.be, staat uit tot de FBTC toestemming geeft (`fbtcToestemming` in `data/config.json`) |
 | Eigen schietingen | Jouw Google Agenda |
 | Wijzigingsdatum wetgeving | Justel en Vlaamse Codex |
@@ -91,6 +90,7 @@ Als een bron uitvalt of van opbouw verandert, blijft de vorige versie staan. Je 
 
 - `data/standen.json`: openingsuren en sluitingen. Een tijdelijke sluiting zet je bij `tijdelijk`, met een einddatum. Ze verdwijnt daarna vanzelf. Pas ook de datum bij `gezien` aan.
 - `data/standen-offline.json`: standen die voorlopig niet op de site staan. Verplaats een blok terug naar `standen.json` om de stand weer te tonen.
+- `data/clubs.json`: de clublijst. Kijk ze twee keer per jaar na in de databank van Sport Vlaanderen (sporttak *Schieten - Kleischieten*). Enkel clubs die geen ander schieten aanbieden, los van hun federatie. Pas ook de datum bij `nagekeken` aan.
 
 ## Bron van de postcodes
 

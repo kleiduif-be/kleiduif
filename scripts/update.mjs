@@ -26,13 +26,7 @@ const bron = async (naam, werk) => {
   catch (e) { status[naam] = { ...status[naam], ok: false, fout: String(e.message ?? e) }; console.log(`::warning::${naam}: ${e.message ?? e}`); }
 };
 
-await bron('clubs', async () => {
-  const clubs = L.parseClubs(await (await haal(cfg.vskKaart)).text());
-  if (clubs.length < 5) throw new Error(`maar ${clubs.length} kleiclubs gevonden, vorige lijst behouden`);
-  await schrijf('clubs.json', clubs);
-  return `${clubs.length} clubs`;
-});
-
+delete status.clubs; // de clublijst komt van Sport Vlaanderen en wordt met de hand nagekeken
 const auto = await lees('agenda-auto.json', { fbtc: [], eigen: [] });
 // Enkel met toestemming van de federatie: zet fbtcToestemming in data/config.json op true.
 if (!cfg.fbtcToestemming) { auto.fbtc = []; delete status.fbtc; }
