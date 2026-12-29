@@ -81,11 +81,11 @@ export function parseIcs(ics) {
     let e = tijd(v('DTEND'));
     if (e && !e.uur) e.dag = plusDag(e.dag, -1); // einddag is in iCal exclusief
     // Regels als "Tel: ..." of "Organisator: ..." in de beschrijving
-    const info = Object.fromEntries((v('DESCRIPTION')?.w ?? '').split(/\\n|<br\s*\/?>/i).map(r => tekst(schoon(r)).match(/^(organisator|tel|mail|web|uren|disciplines?|affiche|opmerking(?:en)?)\s*:\s*(.+)$/i)).filter(Boolean).map(r => [r[1].toLowerCase(), r[2]]));
+    const info = Object.fromEntries((v('DESCRIPTION')?.w ?? '').split(/\\n|<br\s*\/?>/i).map(r => tekst(schoon(r)).match(/^(organisator|tel|mail|web|uren|disciplines?|affiche|bevestigd|opmerking(?:en)?)\s*:\s*(.+)$/i)).filter(Boolean).map(r => [r[1].toLowerCase(), r[2]]));
     const m = naam.match(/^\[([^\]]+)\]\s*(.*)$/);
     uit.push({ id: 'eigen-' + v('UID')?.w.replace(/[^\w-]/g, '').slice(0, 40) + '-' + s.dag, titel: m?.[2] || naam, start: s.dag, uur: s.uur,
       eind: e && e.dag > s.dag ? e.dag : undefined, ...(l => l ? { plaats: l.match(/\b\d{4,5}(?: ?[A-Z]{2}\b)? +([^,\d]+)/)?.[1].trim() ?? l, adres: /\d/.test(l) ? l : undefined } : {})(schoon(v('LOCATION')?.w)),
-      type: m?.[1] ?? 'Schieting', organisator: info.organisator, tel: info.tel, mail: info.mail, uren: info.uren, discipline: info.disciplines ?? info.discipline, url: info.web ?? v('URL')?.w, affiche: info.affiche, opmerking: info.opmerking ?? info.opmerkingen });
+      type: m?.[1] ?? 'Schieting', organisator: info.organisator, tel: info.tel, mail: info.mail, uren: info.uren, discipline: info.disciplines ?? info.discipline, url: info.web ?? v('URL')?.w, affiche: info.affiche, opmerking: info.opmerking ?? info.opmerkingen, bevestigd: /^\d{4}-\d\d-\d\d$/.test(info.bevestigd ?? '') ? info.bevestigd : undefined });
   }
   return { events: uit, waarschuwing };
 }
@@ -124,7 +124,7 @@ export function maakIcs(events, stempel) {
     if (e.uur && !e.eind) r.push(`DTSTART:${utc(e.start, e.uur)}`);
     else r.push(`DTSTART;VALUE=DATE:${kaal(e.start)}`, `DTEND;VALUE=DATE:${kaal(plusDag(e.eind ?? e.start, 1))}`);
     if (e.adres ?? e.plaats) r.push(`LOCATION:${esc(e.adres ?? e.plaats)}`);
-    r.push(`DESCRIPTION:${esc([e.type, e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.opmerking, e.tel && `Tel: ${e.tel}`, e.mail && `Mail: ${e.mail}`, e.url && `Info: ${e.url}`, e.affiche && `Affiche: https://www.kleiduif.be/${e.affiche.split('/').map(encodeURIComponent).join('/')}`, 'Controleer de datum bij de organisator.'].filter(Boolean).join('\n'))}`);
+    r.push(`DESCRIPTION:${esc([e.type, e.organisator && `Organisator: ${e.organisator}`, e.uren && `Uren: ${e.uren}`, e.opmerking, e.tel && `Tel: ${e.tel}`, e.mail && `Mail: ${e.mail}`, e.url && `Info: ${e.url}`, e.affiche && `Affiche: https://www.kleiduif.be/${e.affiche.split('/').map(encodeURIComponent).join('/')}`, 'De organisator is verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.'].filter(Boolean).join('\n'))}`);
     if (e.url) r.push(`URL:${e.url}`);
     r.push('END:VEVENT');
   }

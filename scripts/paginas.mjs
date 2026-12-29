@@ -2,6 +2,8 @@
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { BEGINNEN } from './beginnen.mjs';
 import { metVersie } from './versie.mjs';
+import { posters } from './affiche.mjs';
+import { createHash } from 'node:crypto';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const lees = async (n, leeg) => { try { return JSON.parse(await readFile(new URL(`data/${n}.json`, wortel), 'utf8')); } catch (e) { if (leeg && e.code === 'ENOENT') return leeg; throw e; } };
@@ -29,7 +31,7 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => metVersie(
 ${inhoud}
 </article></main><script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script><script type="module" src="/js/app.js"></script></body></html>
 `);
-const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/#.*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
+const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/[#?].*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
 
 // Oude adressen die in Google staan. Al de rest vangt 404.html op.
 const OUD = {
@@ -79,6 +81,13 @@ export async function paginas() {
   };
   // Oudste eerst, zodat een schieting haar adres houdt als ze naar het archief gaat
   const geweest = [...archief].reverse().map(verrijk), komend = agenda.filter(e => (e.eind ?? e.start) >= vandaag).map(verrijk);
+  // Een kort, vast adres per schieting voor de QR-code. Het blijft werken als de naam of de datum wijzigt.
+  const korte = new Map();
+  for (const e of [...geweest, ...komend]) {
+    const code = x => createHash('sha256').update(x).digest('hex').slice(0, 8), basis = code(String(e.id ?? e.pad).replace(/^(eigen-.*)-\d{4}-\d\d-\d\d$/, '$1'));
+    const k = korte.has(basis) ? code((e.id ?? '') + e.pad) : basis; korte.set(k, e.pad); e.kort = `${SITE}/schietingen/${k}.html`;
+  }
+  const poster = await posters(komend.filter(e => !e.affiche && !e.af && String(e.id).startsWith('eigen-')));
   for (const e of geweest) {
     const pdf = /\.pdf$/i.test(e.affiche ?? ''), aff = e.affiche ? '/' + e.affiche.split('/').map(encodeURIComponent).join('/') : '', plek = e.plaats ? ` in ${e.plaats}` : '';
     zet(e.pad, blad({
@@ -101,15 +110,15 @@ ${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naa
   }
   for (const e of komend) {
     const pdf = /\.pdf$/i.test(e.affiche ?? ''), aff = e.affiche ? '/' + e.affiche.split('/').map(encodeURIComponent).join('/') : '';
-    const plek = e.plaats ? ` in ${e.plaats}` : '';
+    const plek = e.plaats ? ` in ${e.plaats}` : '', zelf = poster.get(e.pad);
     zet(e.pad, blad({
       pad: e.pad, titel: `${e.af ? 'Afgelast: ' : ''}${e.naam}, ${datum(e.start, { day: 'numeric', month: 'long', year: 'numeric' })} | Kleiduif.be`, h1: e.naam, terug: ['/schietingen/', 'Schietingen'],
       tekst: `${e.af ? 'Afgelast. ' : ''}${e.type ?? 'Kleiduifschieting'}${plek} op ${e.wanneer}. Adres, uren, contact en route.`, beeld: aff && !pdf ? SITE + aff : undefined,
       ld: { '@type': 'SportsEvent', name: e.naam, sport: 'Kleiduifschieten', startDate: e.start, endDate: e.eind ?? e.start, eventStatus: `https://schema.org/Event${e.af ? 'Cancelled' : 'Scheduled'}`, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', url: SITE + e.pad, image: aff && !pdf ? SITE + aff : undefined, location: { '@type': 'Place', name: e.plaats ?? e.adres ?? e.naam, address: e.adres ?? e.plaats ?? 'België' }, organizer: e.organisator ? { '@type': 'Organization', name: e.organisator } : undefined },
       inhoud: `<p class="intro-art">${e.af ? '<strong>Afgelast.</strong> ' : ''}${esc(e.type ?? 'Kleiduifschieting')}${esc(plek)}, ${esc(e.wanneer)}.</p>
 <dl class="feiten">${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Contact', [contact(e), web(e.url) && `<a href="${esc(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}</dl>
-<p class="acties">${e.adres && !e.af ? navigeer(e.adres) : ''}${pdf ? `<a class="knop lijn" href="${aff}">Bekijk de affiche</a>` : ''}<button class="knop lijn" type="button" data-deel="${SITE}${e.pad}" data-titel="${esc(e.titel)}" data-tekst="${esc([e.titel, e.wanneer, e.plaats].filter(Boolean).join(', '))}">Deel</button></p>
-${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naam)}"></a>` : ''}<p>Vraag de uren na bij de organisator voor je vertrekt.</p>`,
+<p class="acties">${e.adres && !e.af ? navigeer(e.adres) : ''}${pdf ? `<a class="knop lijn" href="${aff}">Bekijk de affiche</a>` : ''}${zelf ? `<a class="knop lijn" href="${zelf.replace(/jpg$/, 'pdf')}">Affiche afdrukken</a>` : ''}<button class="knop lijn" type="button" data-deel="${SITE}${e.pad}" data-titel="${esc(e.titel)}" data-tekst="${esc([e.titel, e.wanneer, e.plaats].filter(Boolean).join(', '))}">Deel</button></p>
+${aff && !pdf ? `<a href="${aff}"><img src="${aff}" alt="Affiche van ${esc(e.naam)}"></a>` : ''}${zelf ? `<a href="${zelf}"><img src="${zelf}" width="1270" height="1797" alt="Affiche van ${esc(e.naam)}"></a><p><small>Affiche gemaakt door Kleiduif.be, met de gegevens van de organisator.</small></p>` : ''}<p>${e.bevestigd && !e.af ? `<strong>De organisator bevestigde op ${datum(e.bevestigd, { day: 'numeric', month: 'long', year: 'numeric' })} dat deze schieting doorgaat.</strong> ` : ''}De gegevens komen van de organisator, die ervoor verantwoordelijk is. Vraag de uren na voor je vertrekt.</p>`,
     }));
   }
   const jaar = +vandaag.slice(0, 4) + (+vandaag.slice(5, 7) > 9 ? 1 : 0);
@@ -133,11 +142,12 @@ ${komend.length ? `<ul class="stapel">${komend.map(e => `<li><a href="${e.pad}">
   }));
   // De kalender op de startpagina kent zo het adres van elke schieting, voor de deelknop
   const adressen = new Map(komend.map(e => [e.id + e.start + e.titel, e.pad]));
-  await writeFile(new URL('data/agenda.json', wortel), JSON.stringify(agenda.map(e => ({ ...e, pagina: adressen.get(e.id + e.start + e.titel) })), null, 1) + '\n');
+  await writeFile(new URL('data/agenda.json', wortel), JSON.stringify(agenda.map(e => ({ ...e, pagina: adressen.get(e.id + e.start + e.titel), poster: poster.get(adressen.get(e.id + e.start + e.titel))?.slice(1) })), null, 1) + '\n');
 
   for (const m of ['standen', 'schietingen', 'clubs', 'index.php']) await rm(new URL(m + '/', wortel), { recursive: true, force: true });
   const schrijf = async (pad, t) => { const u = new URL('.' + pad + (pad.endsWith('/') ? 'index.html' : ''), wortel); await mkdir(new URL('.', u), { recursive: true }); await writeFile(u, t); };
   for (const [p, t] of uit) await schrijf(p, t);
+  for (const [k, p] of korte) await schrijf(`/schietingen/${k}.html`, stuur(p + '?via=affiche'));
   for (const [o, n] of Object.entries(OUD)) await schrijf(o ? `/index.php/${o}.html` : '/index.php/', stuur(n));
   console.log(`${uit.size} pagina's en ${Object.keys(OUD).length} doorverwijzingen`);
   return kaart;

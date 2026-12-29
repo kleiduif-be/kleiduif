@@ -41,7 +41,7 @@ async function meldingen() {
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const toon = aan => {
     kop.textContent = aan ? 'Je meldingen staan aan' : 'Mis geen enkele schieting';
-    tekst.textContent = aan ? 'Komt er een schieting bij of gaat er een niet door, dan krijg je een melding.' : 'Krijg een melding zodra er een schieting bijkomt of er een niet doorgaat.';
+    tekst.textContent = aan ? 'Komt er een schieting bij of gaat er een niet door, dan krijg je een melding. De avond voor een schieting sturen we een herinnering.' : 'Krijg een melding zodra er een schieting bijkomt of er een niet doorgaat, en een herinnering de avond ervoor.';
     knop.textContent = aan ? 'Zet uit' : 'Zet meldingen aan'; knop.className = aan ? 'knop lijn' : 'knop'; knop.dataset.aan = aan ? '1' : '';
   };
   const meldAan = async () => {

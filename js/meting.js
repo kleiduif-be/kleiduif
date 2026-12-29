@@ -11,9 +11,9 @@ if (hash === '#niet-tellen' || hash === '#wel-tellen') { // jezelf of dit toeste
   document.body.append(p); setTimeout(() => p.remove(), 7000); history.replaceState(null, '', location.pathname);
 }
 // Kwam je via een gedeelde schieting? Onthoud hoe, en maak het adres weer schoon.
-const via = { whatsapp: 'WhatsApp', facebook: 'Facebook', link: 'Gekopieerde link', gsm: 'Deelmenu gsm' }[new URLSearchParams(location.search).get('via')];
+const via = { whatsapp: 'WhatsApp', facebook: 'Facebook', link: 'Gekopieerde link', gsm: 'Deelmenu gsm', affiche: 'QR-code op affiche' }[new URLSearchParams(location.search).get('via')];
 if (via) history.replaceState(null, '', location.pathname + location.hash);
-const stil = lees('niet-tellen') || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || hash.startsWith('#goedkeuren') || !/(^|\.)kleiduif\.be$/.test(location.hostname);
+const stil = lees('niet-tellen') || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || /^#(goedkeuren|bevestigen)/.test(hash) || !/(^|\.)kleiduif\.be$/.test(location.hostname);
 if (!stil) fetch(new URL('../data/statistiek.json', import.meta.url)).then(r => r.json()).then(({ umami }) => {
   if (!/^[0-9a-f-]{36}$/.test(umami ?? '')) return;
   let van = ''; try { const u = new URL(document.referrer); if (u.host !== location.host) van = u.origin + '/'; } catch { /* rechtstreeks */ }

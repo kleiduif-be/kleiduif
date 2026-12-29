@@ -28,7 +28,7 @@ De namen kunnen per toestel een beetje verschillen.
 2. Tik op **Zet meldingen aan**.
 3. Kies **Sta toe**. Je krijgt meteen een eerste melding.
 
-Je hoort het als er een schieting bijkomt of als er een niet doorgaat. Tik op de melding en je ziet alle info. ’s Nachts sturen we niets.
+Je hoort het als er een schieting bijkomt of als er een niet doorgaat. De avond voor een schieting krijg je een herinnering met de uren en het weer. Tik op de melding en je ziet alle info. ’s Nachts sturen we niets.
 
 ## Goed om te weten
 

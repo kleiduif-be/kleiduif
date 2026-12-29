@@ -55,10 +55,10 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
       const onder = [fmt(e.start, { weekday: 'long' }), e.start.slice(0, 4), e.uur].filter(Boolean).map(esc).join(' ');
       const w = W[e.stand]?.find(x => x.dag === e.start);
       const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
-      const foto = affiche(e) && !isPdf(e);
-      return `<details class="ev${foto ? ' met' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type, ver(e) != null && ver(e) + ' km'].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
-        <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl>
-        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a>${deel(e)}</p></div>${foto ? `<a class="affiche" href="${affiche(e)}" target="_blank" rel="noopener"><img src="${affiche(e)}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
+      const foto = affiche(e) && !isPdf(e), groot = foto ? affiche(e) : e.poster ? esc(e.poster) : '';
+      return `<details class="ev${foto ? ' met' : groot ? ' groot' : ''}"><summary><time datetime="${esc(e.start)}">${dag}<small>${onder}</small></time><span><strong>${esc(e.titel)}</strong><span>${[e.plaats, e.type, ver(e) != null && ver(e) + ' km'].filter(Boolean).map(esc).join(', ')}</span></span>${foto ? `<img class="mini" src="${affiche(e)}" width="48" height="64" loading="lazy" decoding="async" alt="">` : ''}</summary>
+        <div class="info"><div><dl>${rij('Adres', e.adres ? esc(e.adres) : 'Nog niet bekend, vraag het aan de organisator')}${rij('Uren', esc(e.uren ?? (e.uur ? e.uur + ' uur' : '')))}${rij('Disciplines', esc(e.discipline))}${rij('Organisator', esc(e.organisator))}${rij('Goed om te weten', esc(e.opmerking))}${rij('Bevestigd', e.bevestigd && `Door de organisator, op ${lang(e.bevestigd)}`)}${rij('Contact', [belMail(e), link(e.url) && `<a href="${link(e.url)}">Naar de site van de organisator</a>`].filter(Boolean).join('<br>'))}${rij('Weer', w && `${Math.round(w.max)}°, ${LUCHT(w.code).toLowerCase()}, wind ${Math.round(w.wind)} km/u`)}</dl><p class="bron">Gegevens van de organisator, die ervoor verantwoordelijk is.</p>
+        <p class="acties">${e.adres ? route(e.adres, e.titel) : ''}${isPdf(e) ? `<a class="knop lijn klein" href="${affiche(e)}">Bekijk de affiche</a>` : ''}<a class="knop lijn klein" href="${esc(googleLink(e))}">Zet in Google Agenda</a>${deel(e)}</p></div>${groot ? `<a class="affiche" href="${groot}" target="_blank" rel="noopener"><img src="${groot}" loading="lazy" decoding="async" alt="Affiche van ${esc(e.titel)}"><span>Bekijk de affiche groot</span></a>` : ''}</div></details>`;
     }).join('') + (sel.length > toon.length ? `<button type="button" id="meer" class="knop lijn meer">Toon alle ${sel.length} schietingen</button>` : '') || '<p class="leeg">Geen schietingen gevonden. Zoek ruimer of kies een andere soort.</p>';
   };
   $('lijst').addEventListener('click', x => { if (x.target.id === 'meer') { alles = true; teken(); } });
@@ -201,7 +201,7 @@ $('f-kopie').addEventListener('click', async e => {
 let bijlage = null, formUrl = '', bezig = null;
 const formulierAdres = json('formulier').then(({ url }) => {
   if (!/^https:\/\/script\.google\.com\//.test(url ?? '')) return;
-  formUrl = url; $('f-affichevak').hidden = false; $('affichetip').textContent = 'Heb je een affiche? Voeg ze toe in het formulier, dan tonen we ze bij je schieting.';
+  formUrl = url; $('f-affichevak').hidden = false; $('affichetip').textContent = 'Heb je een affiche? Voeg ze toe in het formulier. Heb je er geen, dan maken wij er een voor je.';
 }).catch(() => {});
 const alsData = b => new Promise((ja, nee) => { const r = new FileReader(); r.onload = () => ja(r.result); r.onerror = nee; r.readAsDataURL(b); });
 const wisAffiche = () => { bijlage = null; $('f-affiche').value = ''; $('f-voorbeeld').hidden = true; $('f-kies').textContent = 'Affiche toevoegen'; };
@@ -399,3 +399,38 @@ async function toonAanvraag() {
   });
 }
 toonAanvraag(); addEventListener('hashchange', toonAanvraag);
+
+// De organisator opent de link uit zijn mail: bevestigen, wijzigen of afgelasten
+async function toonBevestiging() {
+  const id = location.hash.match(/^#bevestigen=([\w-]{36})$/)?.[1];
+  if (!id) return;
+  history.replaceState(null, '', location.pathname);
+  await formulierAdres;
+  const v = document.createElement('dialog'); v.id = 'aanvraag'; v.setAttribute('aria-labelledby', 'bevestigkop');
+  v.innerHTML = '<h2 id="bevestigkop" tabindex="-1">Gaat je schieting door?</h2><div class="inhoud"></div><p class="zeg" role="status">Even geduld…</p><div class="keuze"></div><button class="knop lijn klein sluit" type="button">Sluiten</button>';
+  document.body.append(v); v.showModal(); $('bevestigkop').focus();
+  const q = s => v.querySelector(s), zeg = t => { q('.zeg').textContent = t; }, keuze = h => { q('.keuze').innerHTML = h; };
+  const vraag = async o => { const r = await (await fetch(formUrl, { method: 'POST', body: JSON.stringify({ id, ...o }) })).json(); if (!r.ok) throw 0; return r; };
+  q('.sluit').addEventListener('click', () => v.close()); v.addEventListener('close', () => v.remove());
+  const begin = () => keuze('<p class="acties"><button class="knop" data-w="ja" type="button">Alles gaat door</button><button class="knop lijn" data-w="wijzig" type="button">Er verandert iets</button><button class="knop lijn" data-w="stop" type="button">Ze gaat niet door</button></p>');
+  try {
+    const r = await vraag({ actie: 'bevestig-lees' });
+    if (r.klaar) return zeg('Deze schieting is voorbij, of de link is verlopen. Vragen? Mail naar info@kleiduif.be.');
+    q('.inhoud').innerHTML = `<dl>${r.tekst.split('\n').map(x => x.match(/^([^:]+): (.*)$/)).filter(Boolean).map(m => `<div><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></div>`).join('')}</dl>`;
+    if (r.af) return zeg('Deze schieting staat op afgelast. Klopt dat niet? Mail dan naar info@kleiduif.be.');
+    zeg(r.op ? `Je bevestigde deze schieting op ${lang(r.op)}.` : ''); begin();
+  } catch { return zeg('Dat kon niet geladen worden. Open de link in de mail opnieuw.'); }
+  const KLAAR = { ja: 'Bedankt. Op de site staat nu dat je schieting doorgaat.', nee: 'Je schieting staat binnen enkele minuten als afgelast op de site.', anders: 'Bedankt. We passen het zo snel mogelijk aan.' };
+  q('.keuze').addEventListener('click', async e => {
+    const w = e.target.closest('button')?.dataset.w; if (!w) return;
+    if (w === 'terug') { zeg(''); return begin(); }
+    if (w === 'stop') { zeg('Zeker? Iedereen ziet dan dat je schieting afgelast is. Wie meldingen aan heeft, krijgt een bericht.'); return keuze('<p class="acties"><button class="knop" data-w="nee" type="button">Ja, zet op afgelast</button><button class="knop lijn" data-w="terug" type="button">Terug</button></p>'); }
+    if (w === 'wijzig') { zeg(''); keuze('<div class="veld"><label for="b-tekst">Wat verandert er?</label><textarea id="b-tekst" rows="3" maxlength="500" placeholder="Bijvoorbeeld een andere datum, andere uren of een ander adres"></textarea></div><p class="acties"><button class="knop" data-w="anders" type="button">Doorgeven</button><button class="knop lijn" data-w="terug" type="button">Terug</button></p>'); return $('b-tekst').focus(); }
+    const tekst = $('b-tekst')?.value.trim();
+    if (w === 'anders' && !tekst) { zeg('Vul eerst in wat er verandert.'); return $('b-tekst').focus(); }
+    const oud = q('.keuze').innerHTML; keuze(''); zeg('Even geduld…');
+    try { const r = await vraag({ actie: 'bevestig', wat: w, tekst }); zeg(r.klaar ? 'Deze schieting is voorbij, of de link is verlopen.' : r.af ? 'Deze schieting stond al op afgelast.' : KLAAR[w]); }
+    catch { keuze(oud); if (tekst) $('b-tekst').value = tekst; zeg('Dat lukte niet. Probeer het opnieuw, of mail naar info@kleiduif.be.'); }
+  });
+}
+toonBevestiging(); addEventListener('hashchange', toonBevestiging);

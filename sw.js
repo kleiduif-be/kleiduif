@@ -16,8 +16,10 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   let m = null;
   try { m = e.data ? e.data.json() : await laatste(); } catch { /* dan de algemene tekst */ }
   const url = /^\/(?!\/)/.test(m?.url ?? '') ? m.url : '/#agenda', aantal = Number.isInteger(m?.aantal) ? m.aantal : 1;
+  const route = /^https:\/\/www\.google\.com\/maps\/dir\/\?/.test(m?.route ?? '') ? m.route : ''; // een knop, waar het toestel dat kan tonen
   await self.registration.showNotification(m?.titel || 'Nieuw in de schietkalender', {
-    body: m?.tekst || 'Tik om de kalender te bekijken.', icon: '/merk/icoon-192.png', badge: '/merk/melding-96.png', lang: 'nl-BE', tag: (m?.titel || 'nieuw') + url, data: { url }
+    body: m?.tekst || 'Tik om de kalender te bekijken.', icon: '/merk/icoon-192.png', badge: '/merk/melding-96.png', lang: 'nl-BE', tag: (m?.titel || 'nieuw') + url, data: { url, route },
+    ...(route && { actions: [{ action: 'route', title: 'Route' }] })
   });
   const open = (await self.clients.matchAll({ type: 'window' })).some(c => c.visibilityState === 'visible');
   if (aantal > 0 && !open) await tel(aantal).catch(() => {});
@@ -25,6 +27,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  if (e.action === 'route' && e.notification.data?.route) { e.waitUntil(self.clients.openWindow(e.notification.data.route)); return; }
   const url = new URL(e.notification.data?.url ?? '/#agenda', self.location.origin).href;
   e.waitUntil((async () => {
     await geheugen().then(c => c.delete('/aantal')).catch(() => {});

@@ -16,6 +16,7 @@ function doPost(e) {
   try {
     const ruw = JSON.parse(e.postData.contents);
     if (/^meld-/.test(ruw.actie)) return antwoord(melding(ruw)); // meldingen aan of uit
+    if (/^bevestig/.test(ruw.actie)) return antwoord(bevestig(ruw)); // de organisator zegt of zijn schieting doorgaat
     if (ruw.actie) return antwoord(behandel(ruw)); // goedkeuren of weigeren vanop de site
     if (ruw.fax) return antwoord({ ok: true }); // robot
     const g = nakijken(ruw);
@@ -33,8 +34,10 @@ function doPost(e) {
     if (ruw.affiche && !affiche) return antwoord({ ok: false });
     const bestand = affiche ? map().createFile(affiche) : null;
     p.setProperty('s_' + id, JSON.stringify({ g: g, op: Date.now(), f: bestand ? bestand.getId() : '', n: bestand ? affiche.getName() : '' }));
+    const over = affiche ? 'De affiche zit in de bijlage.' : 'Geen affiche meegestuurd. Keur je goed, dan maakt de site er zelf een en mailen we ze naar de organisator.';
     try { MailApp.sendEmail({ to: MELD_AAN, replyTo: g.indiener, name: 'Kleiduif.be', subject: 'Nieuwe schieting: ' + g.naam, attachments: affiche ? [affiche] : [],
-      body: overzicht(g) + (affiche ? '\n\nDe affiche zit in de bijlage.' : '\n\nGeen affiche meegestuurd.') + '\n\nGoedkeuren of weigeren:\n' + SITE + '#goedkeuren=' + id + '\n\nDeel deze link met niemand.' });
+      body: overzicht(g) + '\n\n' + over + '\n\nGoedkeuren of weigeren:\n' + SITE + '#goedkeuren=' + id + '\n\nDeel deze link met niemand.',
+      htmlBody: opmaak({ kop: 'Nieuwe schieting', intro: [g.naam + ', doorgegeven door ' + g.organisator + '. ' + over], knop: ['Nakijken en beslissen', SITE + '#goedkeuren=' + id], rijen: rijenVan(g), slot: ['Antwoord je op deze mail, dan komt je bericht bij de organisator terecht. Stuur deze mail niet door: met de knop kan iedereen beslissen.'] }) });
     } catch (fout) { p.deleteProperty('s_' + id); if (bestand) weg(bestand.getId()); throw fout; } // dan valt de site terug op e-mail
     return antwoord({ ok: true });
   } catch (fout) { console.error(fout); return antwoord({ ok: false }); }
@@ -60,10 +63,13 @@ function nakijken(r) {
   return g;
 }
 
-function overzicht(g) {
-  return [['Naam', g.naam], ['Soort', g.type], ['Datum', g.start + (g.eind ? ' tot en met ' + g.eind : '')], ['Uren', g.uren], ['Adres', g.adres], ['Disciplines', g.disciplines],
-    ['Organisator', g.organisator], ['Tel', g.tel], ['Web', g.web], ['Opmerkingen', g.opmerking], ['Ingediend door', g.indiener]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+function rijenVan(g) {
+  const DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'], MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  const dag = s => { const x = s.split('-').map(Number); return DAG[new Date(Date.UTC(x[0], x[1] - 1, x[2])).getUTCDay()] + ' ' + x[2] + ' ' + MND[x[1] - 1] + ' ' + x[0]; };
+  return [['Naam', g.naam], ['Soort', g.type], ['Datum', dag(g.start) + (g.eind && g.eind > g.start ? ' tot en met ' + dag(g.eind) : '')], ['Uren', g.uren], ['Adres', g.adres], ['Disciplines', g.disciplines],
+    ['Organisator', g.organisator], ['Tel', g.tel], ['Web', g.web], ['Opmerkingen', g.opmerking], ['Ingediend door', g.indiener]].filter(r => r[1]);
 }
+function overzicht(g) { return rijenVan(g).map(r => r[0] + ': ' + r[1]).join('\n'); }
 
 // Vraagt een aanvraag op of beslist erover. Enkel wie de link uit de mail heeft, kent de code.
 function behandel(r) {
@@ -101,7 +107,7 @@ function doGet(e) {
 
 function beslis(id, ja) {
   const slot = LockService.getScriptLock(); slot.waitLock(10000);
-  let snel = false;
+  let snel = false, gemaakt = null;
   try {
     const p = PropertiesService.getScriptProperties(), ruw = /^[\w-]{36}$/.test(id) && p.getProperty('s_' + id);
     if (!ruw) return 'Deze schieting is al behandeld.';
@@ -112,15 +118,139 @@ function beslis(id, ja) {
       const dag = s => { const d = s.split('-').map(Number); return new Date(d[0], d[1] - 1, d[2]); };
       const info = [['Organisator', g.organisator], ['Uren', g.uren], ['Disciplines', g.disciplines], ['Tel', g.tel], ['Web', g.web], ['Opmerkingen', g.opmerking], ['Affiche', s.n]].filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
       const opties = { location: g.adres, description: info }, titel = '[' + g.type + '] ' + g.naam;
-      if (g.eind && g.eind > g.start) { const na = dag(g.eind); na.setDate(na.getDate() + 1); agenda.createAllDayEvent(titel, dag(g.start), na, opties); }
-      else agenda.createAllDayEvent(titel, dag(g.start), opties);
+      if (g.eind && g.eind > g.start) { const na = dag(g.eind); na.setDate(na.getDate() + 1); gemaakt = agenda.createAllDayEvent(titel, dag(g.start), na, opties); }
+      else gemaakt = agenda.createAllDayEvent(titel, dag(g.start), opties);
       if (s.f) p.setProperty('a_' + s.n, JSON.stringify({ f: s.f, tot: g.eind || g.start }));
       snel = startUpdate();
-      try { MailApp.sendEmail({ to: g.indiener, replyTo: MELD_AAN, name: 'Kleiduif.be', subject: 'Je schieting komt op Kleiduif.be: ' + g.naam,
-        body: 'Dag,\n\nBedankt om je schieting door te geven. Ze is goedgekeurd en verschijnt ' + (snel ? 'binnen enkele minuten' : 'binnen een dag') + ' in de kalender op https://www.kleiduif.be\n\nMet de knop Deel bij je schieting zet je ze meteen op Facebook of WhatsApp.\n\n' + overzicht(g) + '\n\nVerandert er iets, of gaat de schieting niet door? Laat het weten door deze mail te beantwoorden.\n\nKleiduif.be' }); } catch (fout) { console.error(fout); }
+      g.code = Utilities.getUuid(); // hiermee kan de organisator later zelf bevestigen, wijzigen of afgelasten
+      p.setProperty('b_' + g.code, JSON.stringify({ e: gemaakt.getId(), m: g.indiener, r: 0, op: Date.now(), d: g.start }));
+      // Met een eigen affiche vertrekt de mail meteen. Anders wacht hij tot de site er een gemaakt heeft, zodat die mee in de bijlage zit.
+      if (s.f || !snel) mailGoedgekeurd(g, snel);
+      else p.setProperty('w_' + id, JSON.stringify({ g: g, u: 'eigen-' + String(gemaakt.getId()).replace(/[^\w-]/g, '').slice(0, 40) + '-', op: Date.now() }));
     } else weg(s.f);
     p.deleteProperty('s_' + id);
     return ja ? 'Goedgekeurd. De schieting staat in de agenda en verschijnt ' + (snel ? 'binnen enkele minuten' : 'bij de volgende update') + ' op de site.' : 'Geweigerd. De gegevens zijn gewist.';
+  } finally { slot.releaseLock(); }
+}
+
+function mailGoedgekeurd(g, snel, pagina, bijlagen) {
+  const af = !!(bijlagen && bijlagen.length);
+  const klaar = pagina ? 'Ze is goedgekeurd en staat in de kalender.' : 'Ze is goedgekeurd en verschijnt ' + (snel ? 'binnen enkele minuten' : 'binnen een dag') + ' in de kalender.';
+  const gratis = 'Je stuurde geen affiche mee, dus maakten we er gratis een. Ze zit in de bijlage: een pdf om af te drukken en een afbeelding voor Facebook of WhatsApp.';
+  const letOp = ['Kijk de gegevens na. Ze komen letterlijk uit jouw formulier.', 'Afdrukken kan op A4 als affiche of op A5 als flyer. Vul dan onderaan bij V.U. de naam en het adres in van iemand van jullie. Dat is wettelijk verplicht.', 'Als organisator ben je zelf verantwoordelijk voor de inhoud en de verspreiding.'];
+  const slot = af ? 'Klopt er iets niet, heb je zelf een affiche of gaat de schieting niet door? Antwoord op deze mail.' : 'Als organisator ben je zelf verantwoordelijk voor deze gegevens. Verandert er iets, of gaat de schieting niet door? Laat het dan zeker weten.';
+  const mail = { to: g.indiener, replyTo: MELD_AAN, name: 'Kleiduif.be', subject: (pagina ? 'Je schieting staat op Kleiduif.be: ' : 'Je schieting komt op Kleiduif.be: ') + g.naam, attachments: bijlagen || [],
+    body: ['Dag,', 'Bedankt om je schieting door te geven. ' + klaar + '\n' + (pagina || SITE)].concat(af ? [gratis, 'Voor je ze gebruikt:\n' + letOp.map(t => '- ' + t).join('\n')] : [overzicht(g)], [slot + (g.code ? '\nWijzigen of afgelasten kan ook hier: ' + SITE + '#bevestigen=' + g.code : ''), 'Kleiduif.be']).join('\n\n'),
+    htmlBody: opmaak({ kop: pagina ? 'Je schieting staat online' : 'Je schieting is goedgekeurd', intro: ['Bedankt om je schieting door te geven. ' + klaar], knop: pagina ? ['Bekijk je schieting', pagina] : ['Bekijk de kalender', SITE + '#agenda'],
+      affiche: af ? { kop: 'Je gratis affiche', tekst: gratis, lijst: letOp } : null, rijen: af ? [] : rijenVan(g).filter(r => r[0] !== 'Ingediend door'), slot: [slot], link: g.code ? ['Schieting wijzigen of afgelasten', SITE + '#bevestigen=' + g.code] : null }) };
+  if (af) mail.inlineImages = { affiche: bijlagen[1] };
+  try { MailApp.sendEmail(mail); } catch (fout) { console.error(fout); }
+}
+
+// Een mail in de huisstijl. Mailprogramma's kennen weinig opmaak, dus enkel tabellen en stijl per element. Alle tekst wordt onschadelijk gemaakt.
+function opmaak(m) {
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), F = 'font-family:Helvetica,Arial,sans-serif;';
+  const p = (t, st) => '<p style="' + F + 'margin:0 0 16px;font-size:16px;line-height:1.55;color:#24382f;' + (st || '') + '">' + esc(t) + '</p>';
+  const rijen = m.rijen.map(r => '<tr><td valign="top" style="' + F + 'padding:10px 16px 10px 0;border-top:1px solid #dfe5e1;font-size:14px;line-height:1.5;color:#5a6d65;width:112px">' + esc(r[0]) + '</td><td valign="top" style="' + F + 'padding:10px 0;border-top:1px solid #dfe5e1;font-size:15px;line-height:1.5;color:#0d2a22;word-break:break-word">' + esc(r[1]) + '</td></tr>').join('');
+  const vak = (inhoud, st) => '<tr><td style="padding:0 32px;' + (st || '') + '">' + inhoud + '</td></tr>';
+  return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>'
+    + '<body style="margin:0;padding:0;background:#eef1ee"><div style="display:none;max-height:0;overflow:hidden">' + esc(m.intro[m.intro.length - 1]) + '</div>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eef1ee"><tr><td align="center" style="padding:24px 12px">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;border-radius:10px;overflow:hidden;text-align:left">'
+    + '<tr><td bgcolor="#0d2a22" style="padding:26px 32px 30px;border-bottom:4px solid #ff6a13"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:12px"><img src="' + SITE + 'merk/mail-logo.png" width="44" height="44" alt="" style="display:block;border:0"></td><td style="' + F + 'font-size:18px;font-weight:bold;color:#ffffff">Kleiduif.be</td></tr></table>'
+    + '<h1 style="' + F + 'margin:26px 0 0;font-size:30px;line-height:1.15;letter-spacing:-.6px;font-weight:bold;color:#ffffff">' + esc(m.kop) + '</h1></td></tr>'
+    + vak(m.intro.map(t => p(t)).join(''), 'padding-top:30px')
+    + vak('<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ff6a13" style="border-radius:6px"><a href="' + esc(m.knop[1]) + '" style="' + F + 'display:inline-block;padding:15px 26px;font-size:16px;font-weight:bold;color:#14100d;text-decoration:none">' + esc(m.knop[0]) + '</a></td></tr></table>', 'padding-top:6px;padding-bottom:30px')
+    + (m.affiche ? vak('<h2 style="' + F + 'margin:0 0 14px;font-size:21px;line-height:1.25;letter-spacing:-.3px;color:#0d2a22">' + esc(m.affiche.kop) + '</h2><img src="cid:affiche" width="240" alt="Je affiche" style="display:block;width:240px;max-width:100%;height:auto;border:1px solid #dfe5e1;border-radius:6px;margin:0 0 20px">' + p(m.affiche.tekst)
+      + '<ul style="margin:0 0 18px;padding:0 0 0 20px">' + m.affiche.lijst.map(t => '<li style="' + F + 'margin:0 0 8px;font-size:16px;line-height:1.5;color:#24382f">' + esc(t) + '</li>').join('') + '</ul>') : '')
+    + (rijen ? vak('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #dfe5e1">' + rijen + '</table>', 'padding-bottom:24px') : '')
+    + vak(m.slot.map(t => p(t, 'font-size:15px;color:#465a51;')).join('') + (m.link ? '<p style="' + F + 'margin:0 0 16px;font-size:15px;line-height:1.55"><a href="' + esc(m.link[1]) + '" style="color:#0d2a22">' + esc(m.link[0]) + '</a></p>' : ''), 'padding-bottom:14px')
+    + '<tr><td bgcolor="#f3f5f2" style="' + F + 'padding:20px 32px;font-size:13px;line-height:1.6;color:#5a6d65"><a href="' + SITE + '" style="color:#0d2a22;font-weight:bold;text-decoration:none">www.kleiduif.be</a><br>Schietkalender, standen en clubs in en rond Vlaanderen</td></tr>'
+    + '</table></td></tr></table></body></html>';
+}
+
+// Draait mee om de 5 minuten: staat de schieting met haar affiche op de site, dan vertrekt de mail. Na een uur vertrekt hij hoe dan ook.
+function mailAffiches(p, agenda) {
+  p.getKeys().filter(k => k.indexOf('w_') === 0).forEach(k => {
+    const w = JSON.parse(p.getProperty(k)), e = (agenda || []).filter(x => String(x.id).indexOf(w.u) === 0)[0], oud = Date.now() - w.op > 36e5;
+    const pagina = e && /^\/schietingen\/[\w-]+\.html$/.test(e.pagina || '') ? SITE + e.pagina.slice(1) : '';
+    let bijlagen = [];
+    if (e && /^data\/posters\/[\w-]+\.jpg$/.test(e.poster || '')) try {
+      const naam = 'Affiche ' + w.g.naam.replace(/[^\wÀ-ÿ -]/g, '').replace(/ +/g, ' ').trim().slice(0, 60);
+      bijlagen = [['pdf', 'application/pdf', 0x25], ['jpg', 'image/jpeg', 0xff]].map(s => {
+        const r = UrlFetchApp.fetch(SITE + e.poster.replace(/jpg$/, s[0]), { muteHttpExceptions: true }), b = r.getResponseCode() === 200 ? r.getBlob().getBytes() : [];
+        if ((b[0] & 0xff) !== s[2]) throw new Error('affiche nog niet klaar');
+        return Utilities.newBlob(b, s[1], naam + '.' + s[0]);
+      });
+    } catch (fout) { bijlagen = []; console.error(fout); }
+    if (!bijlagen.length && !oud) return; // volgende keer opnieuw kijken
+    p.deleteProperty(k); // eerst wissen, zodat niemand de mail twee keer krijgt
+    mailGoedgekeurd(w.g, false, pagina, bijlagen);
+  });
+}
+
+/* ===== Gaat de schieting door? =====
+ * Vier weken voor de schieting krijgt de organisator een mail met de vraag of alles doorgaat, en zonder antwoord nog een keer tien dagen ervoor.
+ * Blijft het stil, dan blijft alles staan zoals het is. De site wijzigt nooit iets uit zichzelf: enkel een antwoord van de organisator telt.
+ */
+const zonderBevestigd = t => String(t || '').replace(/(\n|<br\s*\/?>)?Bevestigd: ?[\d-]*/gi, '');
+const dagVan = d => Utilities.formatDate(d, 'Europe/Brussels', 'yyyy-MM-dd');
+function schietingVan(b) {
+  let ev = null; try { ev = CalendarApp.getCalendarById(AGENDA_ID).getEventById(b.e); } catch (fout) { console.error(fout); }
+  if (!ev) return null;
+  const heel = ev.isAllDayEvent(), start = dagVan(heel ? ev.getAllDayStartDate() : ev.getStartTime()), eind = dagVan(heel ? new Date(ev.getAllDayEndDate().getTime() - 432e5) : ev.getEndTime());
+  const titel = ev.getTitle().replace(/^\[[^\]]*\]\s*/, ''), uit = String(ev.getDescription() || '').split(/\n|<br\s*\/?>/i).map(x => x.match(/^(Organisator|Uren|Tel): ?(.+)$/i)).filter(Boolean).reduce((o, m) => { o[m[1].toLowerCase()] = m[2].replace(/<[^>]*>/g, ''); return o; }, {});
+  return { ev: ev, af: /^AFGELAST/i.test(titel), g: { naam: titel.replace(/^AFGELAST\s*:?\s*/i, ''), start: start, eind: eind > start ? eind : '', uren: uit.uren, adres: ev.getLocation(), organisator: uit.organisator, tel: uit.tel } };
+}
+
+function vraagBevestiging(p) {
+  const nu = Date.now(), vandaag = dagVan(new Date()), uur = Number(Utilities.formatDate(new Date(), 'Europe/Brussels', 'H'));
+  if (uur < 9 || uur >= 20 || p.getProperty('VRAAG_DAG') === vandaag) return;
+  p.setProperty('VRAAG_DAG', vandaag);
+  p.getKeys().filter(k => k.indexOf('b_') === 0).forEach(k => { try {
+    const b = JSON.parse(p.getProperty(k)), s = schietingVan(b);
+    if (!s || (s.g.eind || s.g.start) < vandaag) { p.deleteProperty(k); return; } // voorbij of gewist: ook het e-mailadres gaat weg
+    if (s.af) return;
+    if (s.g.start !== b.d) { b.d = s.g.start; b.r = 0; b.j = ''; b.op = nu; s.ev.setDescription(zonderBevestigd(s.ev.getDescription())); p.setProperty(k, JSON.stringify(b)); } // andere datum: opnieuw vragen
+    const dagen = Math.round((Date.parse(s.g.start) - Date.parse(vandaag)) / 864e5), dag = 864e5, link = SITE + '#bevestigen=' + k.slice(2);
+    if (b.j || dagen < 1) return;
+    const eerste = !b.r && dagen <= 28 && dagen >= 2 && nu - b.op >= 5 * dag, tweede = b.r === 1 && dagen <= 10 && dagen >= 3 && nu - b.t >= 5 * dag - 36e5;
+    if (eerste || tweede) {
+      b.r++; b.t = nu; p.setProperty(k, JSON.stringify(b));
+      const intro = 'Binnenkort is het zover. Kloppen de gegevens nog, en is de vergunning in orde? Laat het ons weten, dan staan schutters niet voor een lege weide.';
+      const slot = 'Als organisator ben je zelf verantwoordelijk voor de juistheid van deze gegevens. Horen we niets, dan blijft je schieting staan zoals ze is.' + (tweede ? '' : ' Wacht je nog op de vergunning? Bevestig dan zodra je ze hebt.');
+      MailApp.sendEmail({ to: b.m, replyTo: MELD_AAN, name: 'Kleiduif.be', subject: (tweede ? 'Herinnering: gaat' : 'Gaat') + ' je schieting door? ' + s.g.naam,
+        body: ['Dag,', intro, overzicht(s.g), 'Bevestigen, wijzigen of afgelasten:\n' + link, slot, 'Kleiduif.be'].join('\n\n'),
+        htmlBody: opmaak({ kop: 'Gaat je schieting door?', intro: [intro], knop: ['Bevestigen of wijzigen', link], rijen: rijenVan(s.g), slot: [slot] }) });
+    }
+  } catch (fout) { console.error(fout); } });
+}
+
+// De knoppen op de site. Enkel wie de link uit de mail heeft, kent de code.
+function bevestig(r) {
+  const k = 'b_' + String(r.id || ''), slot = LockService.getScriptLock(), p = PropertiesService.getScriptProperties();
+  if (!/^b_[\w-]{36}$/.test(k)) return { ok: true, klaar: true };
+  slot.waitLock(20000);
+  try {
+    const ruw = p.getProperty(k), b = ruw && JSON.parse(ruw), s = b && schietingVan(b);
+    if (!s || (s.g.eind || s.g.start) < dagVan(new Date())) return { ok: true, klaar: true };
+    if (r.actie === 'bevestig-lees') return { ok: true, tekst: overzicht(s.g), af: s.af, op: /^\d/.test(b.j || '') ? b.j : '' };
+    if (s.af) return { ok: true, af: true };
+    const bericht = (onderwerp, zin) => { try { MailApp.sendEmail({ to: MELD_AAN, replyTo: b.m, name: 'Kleiduif.be', subject: onderwerp + ': ' + s.g.naam, body: zin + '\n\n' + overzicht(s.g), htmlBody: opmaak({ kop: onderwerp, intro: zin.split('\n').filter(String), knop: ['Open je Schietkalender', 'https://calendar.google.com/calendar/r'], rijen: rijenVan(s.g), slot: ['Antwoord je op deze mail, dan komt je bericht bij de organisator terecht.'] }) }); return true; } catch (fout) { console.error(fout); return false; } };
+    if (r.wat === 'ja') {
+      b.j = dagVan(new Date()); s.ev.setDescription(zonderBevestigd(s.ev.getDescription()) + '\nBevestigd: ' + b.j); p.setProperty(k, JSON.stringify(b)); startUpdate();
+      return { ok: true };
+    }
+    if (r.wat === 'nee') {
+      s.ev.setTitle(s.ev.getTitle().replace(/^(\[[^\]]*\]\s*)?/, '$1AFGELAST: ')); startUpdate();
+      bericht('Afgelast door de organisator', 'De organisator zette deze schieting op afgelast. Ze staat zo binnen enkele minuten op de site. Was het een vergissing, haal dan AFGELAST: weg uit de titel in je agenda.');
+      return { ok: true };
+    }
+    const tekst = String(r.tekst || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, 500);
+    if (r.wat !== 'anders' || !tekst || (b.w || 0) >= 5) return { ok: false };
+    if (!bericht('Wijziging gevraagd', 'De organisator vraagt een wijziging. Pas ze aan in je agenda, dan volgt de site vanzelf.\n' + tekst)) return { ok: false };
+    b.w = (b.w || 0) + 1; b.j = 'wijziging'; p.setProperty(k, JSON.stringify(b));
+    return { ok: true };
   } finally { slot.releaseLock(); }
 }
 
@@ -164,7 +294,7 @@ function opruimen() {
  * Om de 5 minuten kijkt meldNieuws of er op de site een schieting bijkwam of afgelast werd. Zo klopt de link in de melding altijd.
  * De versleuteling volgt de open standaarden van het web (RFC 8291, 8188 en 8292). De geheime sleutel wordt hier zelf gemaakt en verlaat dit script nooit.
  */
-const MELD_MAX = 1100, MELD_VAN = 8, MELD_TOT = 22; // aantal toestellen, en de uren waartussen we meldingen sturen
+const MELD_MAX = 1100, MELD_VAN = 8, MELD_TOT = 22, MELD_AVOND = 18; // aantal toestellen, de uren waartussen we meldingen sturen, en vanaf wanneer de herinnering voor morgen vertrekt
 const MELD_DIENST = /^https:\/\/(fcm\.googleapis\.com|[\w-]+\.google\.com\/fcm|updates\.push\.services\.mozilla\.com|[\w.-]+\.push\.apple\.com|[\w.-]+\.notify\.windows\.com)\/[\x21-\x7e]+$/;
 
 function melding(r) {
@@ -182,7 +312,7 @@ function melding(r) {
   const n = p.getKeys().filter(k => k.indexOf('m_') === 0).length;
   if (n >= MELD_MAX) return { ok: false, vol: true };
   // Meteen een eerste melding. Komt die niet aan, dan bewaren we het toestel niet.
-  const uit = verstuur([waarde], { titel: 'Je meldingen staan aan', tekst: 'Komt er een schieting bij, dan hoor je het hier.', url: '/#agenda', aantal: 0 });
+  const uit = verstuur([waarde], { titel: 'Je meldingen staan aan', tekst: 'Je hoort het als er een schieting bijkomt, en de avond voor elke schieting.', url: '/#agenda', aantal: 0 });
   if (uit.goed !== 1) return { ok: false };
   p.setProperty(naam, waarde);
   if (n + 1 === MELD_MAX - 200) try { MailApp.sendEmail({ to: MELD_AAN, name: 'Kleiduif.be', subject: 'Bijna vol: meldingen', body: 'Er zijn nu ' + (n + 1) + ' toestellen met meldingen. Er is plaats voor ' + MELD_MAX + '.' }); } catch (fout) { console.error(fout); }
@@ -196,7 +326,7 @@ function meldNieuws() {
   const p = PropertiesService.getScriptProperties();
   try {
     if (p.getProperty('MELD_GEKEND') === null) return; // eerst instellen
-    const agenda = haalAgenda(); if (!agenda) return;
+    const agenda = haalAgenda(); mailAffiches(p, agenda); vraagBevestiging(p); if (!agenda) return;
     const nu = new Date(), vandaag = Utilities.formatDate(nu, 'Europe/Brussels', 'yyyy-MM-dd'), uur = Number(Utilities.formatDate(nu, 'Europe/Brussels', 'H'));
     const gekend = leesGekend(p), nieuw = [], weg = [], mag = uur >= MELD_VAN && uur < MELD_TOT, gezien = {};
     agenda.forEach(e => {
@@ -216,6 +346,14 @@ function meldNieuws() {
     for (const k in gekend) if (gekend[k].tot < vandaag || (gekend[k].s === 'n' && !gezien[k])) delete gekend[k];
     bewaarGekend(p, gekend); // eerst bewaren, dan sturen: liever een melding te weinig dan twee keer dezelfde
     berichten = opstellen(nieuw, weg);
+    // De avond voor een schieting: één herinnering per dag, ook als er meer schietingen zijn
+    const morgen = Utilities.formatDate(new Date(nu.getTime() + 864e5), 'Europe/Brussels', 'yyyy-MM-dd');
+    if (uur >= MELD_AVOND && uur < MELD_TOT && p.getProperty('MELD_HERINNERD') !== morgen) {
+      p.setProperty('MELD_HERINNERD', morgen); // ook hier: eerst bewaren, dan sturen
+      const gehad = {}, net = nieuw.map(sleutelVan);
+      const lijst = agenda.filter(e => { const k = sleutelVan(e); if (e.start !== morgen || isAf(e) || gehad[k] || !gekend[k] || gekend[k].s !== 'k' || net.indexOf(k) >= 0) return false; gehad[k] = true; return true; });
+      if (lijst.length) berichten.push(herinnering(lijst));
+    }
   } finally { slot.releaseLock(); }
   if (!berichten.length) return;
   const alles = p.getProperties(), toestellen = Object.keys(alles).filter(k => k.indexOf('m_') === 0);
@@ -260,6 +398,38 @@ function opstellen(nieuw, weg) {
   return uit;
 }
 
+// "Morgen: ..." met de uren van die dag, het weer ter plaatse en een link naar de route
+function herinnering(lijst) {
+  const kort = (s, n) => s.length > n ? s.slice(0, n - 1).trim() + '…' : s, hoofd = s => s[0].toUpperCase() + s.slice(1);
+  if (lijst.length > 1) {
+    const n = lijst.slice(0, 4).map(e => kort(String(e.plaats || naamVan(e)), 40)), nog = lijst.length - n.length;
+    return { titel: 'Morgen ' + lijst.length + ' schietingen', tekst: (nog ? n.join(', ') + ' en nog ' + nog : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]) + '. Tik voor de uren en de route.', url: '/#agenda', aantal: 0, ttl: 50400 };
+  }
+  const e = lijst[0], uren = urenVan(e), weer = weerMorgen(e), plek = e.plaats ? 'In ' + kort(String(e.plaats), 60) : '';
+  const uit = { titel: 'Morgen: ' + kort(naamVan(e), 80), tekst: [hoofd([plek, uren].filter(String).join(', ') || ' ').trim(), weer, e.adres ? 'Bekijk de route en alle info' : 'Tik voor alle info'].filter(String).join('. ') + '.',
+    url: /^\/schietingen\/[\w-]+\.html$/.test(e.pagina || '') ? e.pagina : '/#agenda', aantal: 0, ttl: 50400 };
+  if (e.adres) uit.route = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(kort(String(e.adres), 150));
+  return uit;
+}
+// Bij een schieting van meer dagen: enkel de uren van de eerste dag
+function urenVan(e) {
+  const t = String(e.uren || (e.uur ? e.uur + ' uur' : '')).trim(); if (!t) return '';
+  const DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'], x = e.start.split('-').map(Number), dag = DAG[new Date(Date.UTC(x[0], x[1] - 1, x[2])).getUTCDay()];
+  const deel = t.split(/\s*[,;]\s*/).filter(d => d.toLowerCase().indexOf(dag + ' ') === 0)[0];
+  const u = deel ? deel.slice(dag.length + 1) : t;
+  return u.length > 60 ? '' : u;
+}
+function weerMorgen(e) {
+  if (!Array.isArray(e.pos) || !e.pos.every(x => typeof x === 'number')) return '';
+  try {
+    const r = UrlFetchApp.fetch('https://api.open-meteo.com/v1/forecast?latitude=' + e.pos[0] + '&longitude=' + e.pos[1] + '&daily=temperature_2m_max,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FBrussels&start_date=' + e.start + '&end_date=' + e.start, { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return '';
+    const d = JSON.parse(r.getContentText()).daily, max = d.temperature_2m_max[0], nat = d.precipitation_probability_max[0], wind = d.wind_speed_10m_max[0];
+    if (typeof max !== 'number') return '';
+    return 'Tot ' + Math.round(max) + '°' + (typeof nat === 'number' ? ', ' + (nat < 20 ? 'droog' : nat + '% kans op regen') : '') + (typeof wind === 'number' && wind >= 30 ? ', wind tot ' + Math.round(wind) + ' km/u' : '');
+  } catch (fout) { console.error(fout); return ''; } // zonder weer vertrekt de herinnering ook
+}
+
 // Stuurt een bericht naar een lijst toestellen ("adres|sleutel|geheim")
 function verstuur(lijst, bericht) {
   const p = PropertiesService.getScriptProperties(), prive = getal(vanWeb(p.getProperty('MELD_PRIVE'))), publiek = p.getProperty('MELD_PUBLIEK'), uit = { goed: 0, fout: 0, dood: [] };
@@ -268,7 +438,7 @@ function verstuur(lijst, bericht) {
     const d = w.split('|'), dienst = d[0].match(/^https:\/\/[^\/]+/)[0];
     if (!tokens[dienst]) tokens[dienst] = bewijs(dienst, prive);
     return { url: d[0], method: 'post', muteHttpExceptions: true, contentType: 'application/octet-stream', payload: metTeken(versleutel(inhoud, vanWeb(d[1]), vanWeb(d[2]), ik, toeval(16))),
-      headers: { Authorization: 'vapid t=' + tokens[dienst] + ', k=' + publiek, TTL: '172800', Urgency: 'high', 'Content-Encoding': 'aes128gcm' } };
+      headers: { Authorization: 'vapid t=' + tokens[dienst] + ', k=' + publiek, TTL: String(bericht.ttl || 172800), Urgency: 'high', 'Content-Encoding': 'aes128gcm' } };
   };
   const leeg = v => { const o = { url: v.url, method: 'post', muteHttpExceptions: true, headers: { Authorization: v.headers.Authorization, TTL: v.headers.TTL, Urgency: 'high' } }; return o; };
   for (let ronde = 0, wie = lijst; ronde < 2 && wie.length; ronde++) {
