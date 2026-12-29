@@ -1,6 +1,7 @@
 // Maakt een eigen pagina per stand en per schieting, overzichten, en doorverwijzingen vanaf de oude site. Wordt gestart door nieuws.mjs.
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { BEGINNEN } from './beginnen.mjs';
+import { BUITENLAND, PAD as GRENS, overDeGrens } from './buitenland.mjs';
 import { metVersie } from './versie.mjs';
 import { posters } from './affiche.mjs';
 import { createHash } from 'node:crypto';
@@ -61,7 +62,7 @@ export async function paginas() {
       ld: { '@type': 'SportsActivityLocation', name: s.naam, url: web(s.web) || undefined, telephone: s.tel, email: s.mail, address: s.adres ?? { '@type': 'PostalAddress', addressLocality: s.plaats, addressCountry: s.land }, geo: zeker ? { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon } : undefined },
       inhoud: `<p class="intro-art">Kleiduifstand in ${esc(waar(s))}.</p>${dicht || tijd ? `<p><strong>${esc(dicht ? s.nota : tijd)}</strong></p>` : ''}
 <dl class="feiten">${rij('Adres', esc(adres))}${rij('Contact', contact(s))}${rij('Goed om te weten', dicht ? '' : esc(s.nota))}${rij('Afstand', `${steden.map(([n, a]) => `${a} km van ${n}`).join(', ')} (in vogelvlucht)`)}${rij('Nagekeken op', s.gezien && datum(s.gezien, { day: 'numeric', month: 'long', year: 'numeric' }))}</dl>
-<p>Openingsuren en tarieven kunnen wijzigen. Kijk op de site van de stand voor je vertrekt.</p>
+${overDeGrens(s.land)}<p>Openingsuren en tarieven kunnen wijzigen. Kijk op de site van de stand voor je vertrekt.</p>
 <p class="acties">${navigeer(s.adres ? `${s.naam}, ${s.adres}` : zeker ? `${s.lat},${s.lon}` : s.naam)}${web(s.web) ? `<a class="knop lijn" href="${esc(s.web)}">Website</a>` : ''}</p>
 <h2>Dichtstbijzijnde andere standen</h2><ul>${buren.map(([x, a]) => `<li><a href="${sPad(x)}">${esc(x.naam)}</a> in ${esc(waar(x))}, ${a} km</li>`).join('')}</ul>`,
     }));
@@ -71,6 +72,7 @@ export async function paginas() {
     tekst: `Overzicht van ${standen.length} kleiduifstanden in België en net over de grens, met adres, contact en route.`,
     inhoud: `<p class="intro-art">Deze ${standen.length} vaste standen in België en net over de grens volgen wij op.</p>
 <ul class="stapel">${standen.map(s => `<li><a href="${sPad(s)}">${esc(s.naam)}</a><span>${esc(waar(s))}${s.status === 'dicht' ? ', gesloten' : ''}</span></li>`).join('')}</ul>
+${standen.some(s => s.land !== 'BE') ? `<p>Ga je met je eigen geweer de grens over? <a href="${GRENS}">Lees wat je vooraf regelt</a></p>` : ''}
 <p class="acties"><a class="knop" href="/#standen">Bekijk de kaart</a><a class="knop lijn" href="/schietingen/">Schietingen</a></p>`,
   }));
 
@@ -139,6 +141,10 @@ ${komend.length ? `<ul class="stapel">${komend.map(e => `<li><a href="${e.pad}">
   zet('/clubs/beginnen-met-kleiduifschieten.html', blad({
     pad: '/clubs/beginnen-met-kleiduifschieten.html', titel: 'Beginnen met kleiduifschieten: proberen, club en licentie | Kleiduif.be', h1: 'Beginnen met kleiduifschieten', terug: ['/clubs/', 'Clubs'],
     tekst: 'Zo begin je met kleiduifschieten in Vlaanderen: één keer proberen met een dagkaart, een club kiezen en je sportschutterslicentie halen.', inhoud: BEGINNEN,
+  }));
+  zet(GRENS, blad({
+    pad: GRENS, titel: 'Kleiduifschieten in het buitenland: pas, papieren en regels | Kleiduif.be', h1: 'Schieten in het buitenland', terug: ['/standen/', 'Standen'],
+    tekst: 'Met je eigen geweer naar een kleiduifstand in Nederland? Zo regel je de Europese vuurwapenpas, de uitnodiging, de munitie en het vervoer.', inhoud: BUITENLAND,
   }));
   // De kalender op de startpagina kent zo het adres van elke schieting, voor de deelknop
   const adressen = new Map(komend.map(e => [e.id + e.start + e.titel, e.pad]));
