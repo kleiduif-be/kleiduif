@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02@kleiduif.be
-DTSTAMP:20261229T105455Z
+DTSTAMP:20261229T121539Z
 SUMMARY:Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270705
@@ -36,5 +36,18 @@ DESCRIPTION:Weideschieting\nOrganisator: Rotary Sint-Jan-in-Eremo Krekenl
  elijk voor deze gegevens. Vraag ze na voor je vertrekt.
 URL:https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/s
  how/20858
+END:VEVENT
+BEGIN:VEVENT
+UID:eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04@kleiduif.be
+DTSTAMP:20261229T121539Z
+SUMMARY:Clayshooting Dirty Pigeons
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270906
+LOCATION:Kamerstraat - Herzele
+DESCRIPTION:Weideschieting\nOrganisator: Clayshooting Dirty Pigeons\nUren
+ : 10 tot 18 uur\nInfo: https://www.facebook.com/groups/2376792606193245\
+ nDe organisator is verantwoordelijk voor deze gegevens. Vraag ze na voor
+  je vertrekt.
+URL:https://www.facebook.com/groups/2376792606193245
 END:VEVENT
 END:VCALENDAR
