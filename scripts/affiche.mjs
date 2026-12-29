@@ -15,7 +15,7 @@ export function gegevens(e, kort) {
   // De naam komt boven de grote titel. Herhaalt ze die titel, dan laten we dat stuk weg.
   const naam = e.naam.replace(new RegExp(`(^|\\s)(${kop}|kleiduifschieting|weideschieting)$`, 'i'), '').replace(/[\s:,-]+$/, '') || e.organisator || '';
   const m = { day: 'numeric', month: 'long' }, j = { ...m, year: 'numeric' }, meer = e.eind && e.eind > e.start;
-  const datum = !meer ? hoofd(f(e.start, { weekday: 'long', ...j })) : `${e.start.slice(0, 7) === e.eind.slice(0, 7) ? +e.start.slice(8) : f(e.start, e.start.slice(0, 4) === e.eind.slice(0, 4) ? m : j)} tot ${f(e.eind, j)}`;
+  const datum = !meer ? hoofd(f(e.start, { weekday: 'long', ...j })) : `${e.start.slice(0, 7) === e.eind.slice(0, 7) ? +e.start.slice(8) : f(e.start, e.start.slice(0, 4) === e.eind.slice(0, 4) ? m : j)} ${new Date(e.eind) - new Date(e.start) === 864e5 ? 'en' : 'tot'} ${f(e.eind, j)}`;
   const uren = e.uren ?? (e.uur ? `Vanaf ${e.uur} uur` : ''), per = uren.split(/\s*,\s*/).map(x => x.match(DAG));
   const rijen = per.length > 1 && per.every(Boolean) ? per.map(x => [hoofd(x[1].toLowerCase()), x[2]]) : uren ? [['Open', hoofd(uren)]] : [];
   if (e.discipline) rijen.push(['Disciplines', hoofd(e.discipline)]);
@@ -72,7 +72,7 @@ async function chrome() {
 async function teken(c, html) {
   const { targetId } = await c.vraag('Target.createTarget', { url: 'about:blank' }), { sessionId: s } = await c.vraag('Target.attachToTarget', { targetId, flatten: true });
   try {
-    await c.vraag('Emulation.setDeviceMetricsOverride', { width: 794, height: 1123, deviceScaleFactor: 1.6, mobile: false }, s);
+    await c.vraag('Emulation.setDeviceMetricsOverride', { width: 794, height: 1122, deviceScaleFactor: 1.6, mobile: false }, s);
     const { frameTree } = await c.vraag('Page.getFrameTree', {}, s);
     await c.vraag('Page.setDocumentContent', { frameId: frameTree.frame.id, html }, s);
     let klaar; for (let i = 0; i < 100 && !klaar; i++) { klaar = (await c.vraag('Runtime.evaluate', { expression: "[...document.images].every(i=>i.complete&&i.naturalWidth)&&document.documentElement.dataset.klaar||''" }, s)).result.value; if (!klaar) await new Promise(k => setTimeout(k, 100)); }

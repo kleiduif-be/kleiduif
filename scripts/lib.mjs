@@ -138,15 +138,19 @@ export const metStand = (events, standen) => events.map(e => {
   return s ? { ...e, stand: s.naam, adres: e.adres ?? (s.adres && `${s.naam}, ${s.adres}`) } : e.id?.startsWith('eigen-') && e.plaats ? { ...e, adres: e.adres ?? e.plaats } : e;
 });
 
-// Zet de ligging bij elke schieting, voor het zoeken op afstand. Zonder Belgische postcode of bekende stand blijft ze weg.
+// Zet de ligging bij elke schieting, voor het zoeken op afstand. Zonder bekende stand, Belgische postcode of gemeente blijft ze weg.
 export const metPlek = (events, codes, standen) => events.map(e => {
   const s = standen.find(s => s.naam === e.stand && s.plaatsZeker !== false);
   if (s) return { ...e, pos: [s.lat, s.lon] };
   const adres = e.adres ?? e.plaats ?? '';
   if (/nederland|frankrijk|france|duitsland|luxemburg \(land|groothertogdom/i.test(adres)) return e;
   const m = [...adres.matchAll(/\b(\d{4})\b(?! ?[A-Z]{2}\b) +(\p{L}[^,\d(]*)/gu)].at(-1), l = m ? codes.filter(c => c[0] === m[1]) : [];
-  if (!l.length) return e;
-  const vlak = t => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase(), juist = l.filter(c => vlak(c[1]) === vlak(m[2])), n = juist.length ? juist : l;
+  const vlak = t => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+  if (!l.length) { // geen postcode: zoek het laatste deel van het adres als gemeente, enkel als die naam maar één keer voorkomt
+    const deel = adres.split(/,|\s[-–]\s/).map(vlak).filter(t => t && t !== 'belgie' && t !== 'belgium').at(-1), g = /\d{4}/.test(adres) ? [] : codes.filter(c => vlak(c[1]) === deel);
+    return g.length === 1 ? { ...e, plaats: g[0][1], pos: [g[0][2], g[0][3]] } : e;
+  }
+  const juist = l.filter(c => vlak(c[1]) === vlak(m[2])), n = juist.length ? juist : l;
   return { ...e, pos: [2, 3].map(i => +(n.reduce((t, c) => t + c[i], 0) / n.length).toFixed(3)) };
 });
 // Voorbije schietingen blijven in het archief, zonder adres, telefoon, mail of opmerkingen
