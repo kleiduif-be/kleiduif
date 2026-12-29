@@ -16,19 +16,6 @@
   }
  },
  {
-  "naam": "Klein Brabantse Shooting Club",
-  "plaats": "Ruisbroek (Puurs)",
-  "land": "BE",
-  "lat": 51.079416,
-  "lon": 4.347642,
-  "web": "https://www.shootingclub.be/",
-  "status": "dicht",
-  "nota": "Gesloten tot nader order wegens herlokalisatie.",
-  "gezien": "2026-12-25",
-  "adres": "Gansbroekstraat 66, 2870 Ruisbroek (Puurs)",
-  "mail": "info@shootingclub.be"
- },
- {
   "naam": "International Shooting Center Bauffe",
   "plaats": "Bauffe (Lens)",
   "land": "BE",
@@ -106,15 +93,5 @@
    "tekst": "Gesloten van 21 december tot en met 7 januari.",
    "tot": "2027-01-07"
   }
- },
- {
-  "naam": "Clayming",
-  "plaats": "Maroeuil",
-  "land": "FR",
-  "lat": 50.3343659,
-  "lon": 2.7383421,
-  "web": "https://www.clayming.com/?lang=nl",
-  "status": "",
-  "nota": ""
  }
 ]

@@ -90,6 +90,7 @@ Als een bron uitvalt of van opbouw verandert, blijft de vorige versie staan. Je 
 ## Wat je zelf nakijkt
 
 - `data/standen.json`: openingsuren en sluitingen. Een tijdelijke sluiting zet je bij `tijdelijk`, met een einddatum. Ze verdwijnt daarna vanzelf. Pas ook de datum bij `gezien` aan.
+- `data/standen-offline.json`: standen die voorlopig niet op de site staan. Verplaats een blok terug naar `standen.json` om de stand weer te tonen.
 
 ## Bron van de postcodes
 

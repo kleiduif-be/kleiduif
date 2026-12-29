@@ -1,0 +1,25 @@
+[
+ {
+  "naam": "Klein Brabantse Shooting Club",
+  "plaats": "Ruisbroek (Puurs)",
+  "land": "BE",
+  "lat": 51.079416,
+  "lon": 4.347642,
+  "web": "https://www.shootingclub.be/",
+  "status": "dicht",
+  "nota": "Gesloten tot nader order wegens herlokalisatie.",
+  "gezien": "2026-12-25",
+  "adres": "Gansbroekstraat 66, 2870 Ruisbroek (Puurs)",
+  "mail": "info@shootingclub.be"
+ },
+ {
+  "naam": "Clayming",
+  "plaats": "Maroeuil",
+  "land": "FR",
+  "lat": 50.3343659,
+  "lon": 2.7383421,
+  "web": "https://www.clayming.com/?lang=nl",
+  "status": "",
+  "nota": ""
+ }
+]
