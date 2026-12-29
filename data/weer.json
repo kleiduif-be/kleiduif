@@ -3,29 +3,29 @@
   {
    "dag": "2026-12-29",
    "code": 51,
-   "max": 9.7,
-   "wind": 27.4,
+   "max": 9.8,
+   "wind": 25.6,
    "neerslag": 84
   },
   {
    "dag": "2026-12-30",
    "code": 63,
-   "max": 10.1,
-   "wind": 29.9,
+   "max": 10,
+   "wind": 30.2,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 61,
-   "max": 7.1,
-   "wind": 31.7,
+   "code": 63,
+   "max": 6.8,
+   "wind": 29.5,
    "neerslag": 82
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 4.6,
-   "wind": 24.3,
+   "wind": 24.8,
    "neerslag": 75
   },
   {
@@ -53,29 +53,29 @@
  "Klein Brabantse Shooting Club": [
   {
    "dag": "2026-12-29",
-   "code": 53,
-   "max": 9.9,
-   "wind": 27,
+   "code": 51,
+   "max": 10,
+   "wind": 27.4,
    "neerslag": 73
   },
   {
    "dag": "2026-12-30",
-   "code": 61,
+   "code": 63,
    "max": 10.3,
-   "wind": 29.9,
+   "wind": 30.6,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
    "code": 61,
-   "max": 7.4,
-   "wind": 33.5,
+   "max": 7.3,
+   "wind": 30.6,
    "neerslag": 82
   },
   {
    "dag": "2027-01-01",
    "code": 86,
-   "max": 4.6,
+   "max": 4.7,
    "wind": 29.1,
    "neerslag": 76
   },
@@ -106,21 +106,21 @@
    "dag": "2026-12-29",
    "code": 53,
    "max": 9.4,
-   "wind": 28.4,
+   "wind": 30.2,
    "neerslag": 58
   },
   {
    "dag": "2026-12-30",
    "code": 61,
    "max": 9.7,
-   "wind": 32.8,
+   "wind": 31.3,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 61,
-   "max": 6.8,
-   "wind": 33.1,
+   "code": 53,
+   "max": 6.4,
+   "wind": 29.5,
    "neerslag": 70
   },
   {
@@ -156,22 +156,22 @@
   {
    "dag": "2026-12-29",
    "code": 53,
-   "max": 8.9,
-   "wind": 23.4,
+   "max": 8.8,
+   "wind": 25.6,
    "neerslag": 38
   },
   {
    "dag": "2026-12-30",
-   "code": 61,
-   "max": 9,
-   "wind": 25.9,
+   "code": 63,
+   "max": 9.2,
+   "wind": 26.6,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
+   "code": 51,
    "max": 6.7,
-   "wind": 28.4,
+   "wind": 27,
    "neerslag": 85
   },
   {
@@ -207,22 +207,22 @@
   {
    "dag": "2026-12-29",
    "code": 53,
-   "max": 8.8,
-   "wind": 24.5,
+   "max": 8.7,
+   "wind": 25.9,
    "neerslag": 38
   },
   {
    "dag": "2026-12-30",
-   "code": 61,
-   "max": 8.8,
-   "wind": 27,
+   "code": 63,
+   "max": 9,
+   "wind": 27.4,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 6.5,
-   "wind": 28.8,
+   "code": 51,
+   "max": 6.4,
+   "wind": 26.3,
    "neerslag": 85
   },
   {
@@ -258,14 +258,14 @@
   {
    "dag": "2026-12-29",
    "code": 53,
-   "max": 8.9,
-   "wind": 20.5,
+   "max": 8.8,
+   "wind": 22,
    "neerslag": 70
   },
   {
    "dag": "2026-12-30",
    "code": 61,
-   "max": 9,
+   "max": 9.2,
    "wind": 22.3,
    "neerslag": 100
   },
@@ -273,7 +273,7 @@
    "dag": "2026-12-31",
    "code": 61,
    "max": 6.6,
-   "wind": 25.6,
+   "wind": 22.3,
    "neerslag": 97
   },
   {
@@ -308,29 +308,29 @@
  "SV De Schutterij": [
   {
    "dag": "2026-12-29",
-   "code": 51,
-   "max": 9.7,
-   "wind": 28.4,
+   "code": 53,
+   "max": 9.9,
+   "wind": 28.8,
    "neerslag": 71
   },
   {
    "dag": "2026-12-30",
    "code": 61,
-   "max": 10,
-   "wind": 32,
+   "max": 10.3,
+   "wind": 31.3,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 61,
-   "max": 6.8,
-   "wind": 31,
+   "code": 55,
+   "max": 6.7,
+   "wind": 33.1,
    "neerslag": 84
   },
   {
    "dag": "2027-01-01",
    "code": 86,
-   "max": 4.3,
+   "max": 4.4,
    "wind": 32,
    "neerslag": 71
   },
@@ -360,22 +360,22 @@
   {
    "dag": "2026-12-29",
    "code": 53,
-   "max": 9.5,
-   "wind": 21.6,
+   "max": 9.6,
+   "wind": 24.5,
    "neerslag": 78
   },
   {
    "dag": "2026-12-30",
-   "code": 63,
-   "max": 9.6,
-   "wind": 27.4,
+   "code": 61,
+   "max": 9.8,
+   "wind": 26.6,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
    "code": 61,
-   "max": 7.1,
-   "wind": 27,
+   "max": 6.8,
+   "wind": 24.5,
    "neerslag": 83
   },
   {
@@ -411,22 +411,22 @@
   {
    "dag": "2026-12-29",
    "code": 53,
-   "max": 9.5,
+   "max": 9.6,
    "wind": 29.9,
    "neerslag": 92
   },
   {
    "dag": "2026-12-30",
-   "code": 63,
-   "max": 9.6,
-   "wind": 29.2,
+   "code": 61,
+   "max": 9.8,
+   "wind": 29.5,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 63,
-   "max": 5.7,
-   "wind": 30.6,
+   "code": 55,
+   "max": 5.9,
+   "wind": 30.2,
    "neerslag": 76
   },
   {
