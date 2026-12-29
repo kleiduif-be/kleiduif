@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02@kleiduif.be
-DTSTAMP:20261229T001116Z
+DTSTAMP:20261229T074003Z
 SUMMARY:Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270705
@@ -32,8 +32,8 @@ LOCATION:Oosthoek - 9968 Oosteeklo
 DESCRIPTION:Weideschieting\nOrganisator: Rotary Sint-Jan-in-Eremo Krekenl
  and\nUren: vrijdag 14 tot 18 uur\, zaterdag 13 tot 18 uur\, zondag 9 tot
   18 uur\nTel: 0473/77.26.17\nInfo: https://sint-jan-in-eremo-krekenland.
- rotary2130.org/nl/content/news/show/20858\nControleer de datum bij de or
- ganisator.
+ rotary2130.org/nl/content/news/show/20858\nDe organisator is verantwoord
+ elijk voor deze gegevens. Vraag ze na voor je vertrekt.
 URL:https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/s
  how/20858
 END:VEVENT
