@@ -58,7 +58,7 @@ if (cfg.googleAgendaIcal) await bron('eigen agenda', async () => {
 await schrijf('agenda-auto.json', auto);
 
 const standen = await lees('standen.json');
-const ruw = L.metPlek(L.metStand(L.samenvoegen([auto.eigen, auto.fbtc, await lees('agenda-handmatig.json', [])], dag), standen), await lees('postcodes.json', []), standen);
+const ruw = L.metPlek(L.metStand(L.samenvoegen([auto.eigen, auto.fbtc.filter(L.isWedstrijd), await lees('agenda-handmatig.json', [])], dag), standen), await lees('postcodes.json', []), standen);
 // Archief: voorbije schietingen uit de eigen agenda, en de rest uit de vorige kalender
 const archief = await lees('archief.json', []), voorbij = auto.eigen.filter(e => (e.eind ?? e.start) < dag), vorige = (await lees('agenda.json', [])).filter(e => !e.id?.startsWith('eigen-'));
 const inMap = async p => (await readdir(new URL('../' + p, import.meta.url)).catch(() => [])).map(b => p + b);

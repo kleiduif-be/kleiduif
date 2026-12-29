@@ -42,6 +42,8 @@ export const fbtcGeldig = html => /eb-category-page/.test(html);
 export const fbtcLinks = (html, pad) =>
   [...new Set([...html.matchAll(new RegExp(`href="(?:https://fbtc-bfk\\.be)?(${pad}/[a-z0-9-]+)"`, 'g'))].map(m => m[1]))];
 
+// De federatie zet ook projecten van maanden in haar agenda. Dat zijn geen schietingen waar je naartoe kan.
+export const isWedstrijd = e => !e.eind || new Date(e.eind) - new Date(e.start) <= 14 * 864e5;
 export function fbtcDetail(html, url, discipline) {
   const titel = tekst(html.match(/id="eb-event-page"[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]);
   const veld = {};
