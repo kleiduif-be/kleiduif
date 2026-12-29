@@ -12,12 +12,12 @@ export const BEGINNEN = `<p class="intro-art">Nog nooit geschoten? Je mag het é
 <h2>3. Vraag een voorlopige licentie aan</h2>
 <p>Dit kan vanaf 16 jaar. Ben je minderjarig, dan moeten je ouders schriftelijk toestemmen. Je vraagt ze aan bij de federatie van je club, meestal via de club zelf. Elke federatie heeft haar eigen formulieren, maar je hebt altijd dit nodig:</p>
 <ul><li>een kopie van je identiteitskaart</li><li>een medisch attest van hoogstens drie maanden oud</li><li>een uittreksel uit het strafregister voor wapens (596.1-5A), ook hoogstens drie maanden oud</li></ul>
-<p>Reken op ongeveer 10 euro voor één wapencategorie. De juiste prijs vind je bij je federatie. De licentie is hoogstens twaalf maanden geldig. Je schiet ermee onder begeleiding en je kunt er geen wapen mee kopen.</p>
+<p>Reken op ongeveer 10 euro voor één wapencategorie. De juiste prijs vind je bij je federatie. De licentie is hoogstens twaalf maanden geldig. Je schiet ermee onder begeleiding en je kan er geen wapen mee kopen.</p>
 <h2>4. Haal je definitieve licentie</h2>
 <p>Daarvoor ben je minstens zes maanden actief lid. Je hebt twaalf schietbeurten in je boekje, op twaalf verschillende dagen en verspreid over minstens twee kwartalen. Je slaagt ook voor een theoretische en een praktische proef.</p>
-<p>De licentie is vijf jaar geldig. Je laat ze elk jaar valideren.</p>
+<p>De licentie is vijf jaar geldig. Je laat ze elk jaar geldig verklaren.</p>
 <h2>Wat neem je mee?</h2>
-<ul><li>gehoorbescherming en een schietbril, of vraag of je ze kunt lenen</li><li>stevige, gesloten schoenen</li><li>kledij voor buiten, want er wordt ook geschoten als het regent</li></ul>
+<ul><li>gehoorbescherming en een schietbril, of vraag of je ze kan lenen</li><li>stevige, gesloten schoenen</li><li>kledij voor buiten, want er wordt ook geschoten als het regent</li></ul>
 <p>Luister altijd naar wie de stand leidt. Raak pas een geweer aan als die persoon het zegt.</p>
 <h2>Lees het na bij de bron</h2>
 <p>Dit is een praktische uitleg, geen juridisch advies. Regels en prijzen kunnen wijzigen. Je federatie, de stand en de wettekst hebben het laatste woord.</p>

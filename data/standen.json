@@ -11,7 +11,7 @@
   "gezien": "2026-12-25",
   "adres": "Duipt 9, 2200 Herentals (Noorderwijk)",
   "tijdelijk": {
-   "tekst": "Gesloten van 25 tot en met 27 december en van 1 tot en met 3 januari.",
+   "tekst": "Gesloten van 1 tot en met 3 januari.",
    "tot": "2027-01-03"
   }
  },
@@ -28,6 +28,19 @@
   "adres": "Rue Delmotte 140, 7870 Bauffe",
   "tel": "+32 492 46 94 69",
   "mail": "info@iscb.be"
+ },
+ {
+  "naam": "Ball Trap d'Aiseau",
+  "plaats": "Aiseau-Presles",
+  "land": "BE",
+  "lat": 50.404,
+  "lon": 4.603,
+  "status": "",
+  "nota": "Compak Sporting en trap. Woensdag 13 tot 17 uur, zaterdag 9 tot 12 en 13 tot 17 uur, zondag 9 tot 12 en 14 tot 17 uur. Geen afspraak nodig met een sportschutterslicentie of jachtverlof. Een initiatie spreek je vooraf af met het secretariaat van Chérimont.",
+  "gezien": "2026-12-30",
+  "adres": "Rue de la Belle-Motte 3, 6250 Aiseau-Presles",
+  "tel": "+32 85 84 92 92",
+  "mail": "info@cherimont.be"
  },
  {
   "naam": "Ranger's Club",

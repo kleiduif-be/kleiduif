@@ -1,0 +1,2 @@
+// Korte voettekst onder elke pagina behalve de startpagina. Staat ook vast in privacy.html, pas ze daar mee aan.
+export const VOET = `<footer class="band voet kort"><nav aria-label="Onderaan"><a href="/schietingen/">Kalender</a><a href="/standen/">Standen</a><a href="/clubs/">Clubs</a><a href="/#indienen">Schieting doorgeven</a><a href="mailto:info@kleiduif.be">Contact</a><a href="/privacy.html">Privacy en gebruik</a></nav></footer>`;

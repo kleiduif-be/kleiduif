@@ -2,6 +2,7 @@
 import { readdir, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { paginas } from './paginas.mjs';
 import { metVersie } from './versie.mjs';
+import { VOET } from './voet.mjs';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be/';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const veilig = u => /^(https?:\/\/|\/|mailto:|\.\.\/)/i.test(u) ? u : '#';
@@ -37,12 +38,12 @@ for (const a of uit) await writeFile(new URL(`nieuws/${a.slug}.html`, wortel), m
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gateway.umami.is; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="${esc(a.intro)}"><link rel="canonical" href="${SITE}nieuws/${a.slug}.html">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(a.titel)}"><meta property="og:description" content="${esc(a.intro)}">
-<meta property="og:image" content="${a.beeld ? new URL(a.beeld, SITE) : SITE + 'merk/deelbeeld.png'}">
+<meta property="og:image" content="${a.beeld ? new URL(a.beeld, SITE) : SITE + 'merk/deelbeeld.jpg'}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kleiduif.be"><link rel="stylesheet" href="../css/site.css"></head>
 <body><header class="top"><a class="merk" href="../index.html"><img src="../merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="../index.html#nieuws">Al het nieuws</a></header>
 <main class="band"><article class="artikel"><time datetime="${a.datum}">${datum(a.datum)}</time><h1>${esc(a.titel)}</h1><p class="intro-art">${esc(a.intro)}</p>${a.beeld ? `<img src="${esc('../' + a.beeld)}" alt="">` : ''}
 ${a.html}
-<p class="deel"><a class="knop" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}nieuws/${a.slug}.html`)}">Deel op Facebook</a></p></article></main><script type="module" src="../js/meting.js"></script><script type="module" src="../js/app.js"></script></body></html>
+<p class="deel"><a class="knop" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}nieuws/${a.slug}.html`)}">Deel op Facebook</a></p></article></main>${VOET}<script type="module" src="../js/meting.js"></script><script type="module" src="../js/app.js"></script></body></html>
 `));
 await writeFile(new URL('data/nieuws.json', wortel), JSON.stringify(uit.map(({ html, ...r }) => r), null, 1) + '\n');
 await writeFile(new URL('nieuws.xml', wortel), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Kleiduif.be nieuws</title><link>${SITE}</link><description>Nieuws over kleiduifschieten</description>${uit.map(a => `<item><title>${esc(a.titel)}</title><link>${SITE}nieuws/${a.slug}.html</link><guid>${SITE}nieuws/${a.slug}.html</guid><pubDate>${new Date(a.datum + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(a.intro)}</description></item>`).join('')}</channel></rss>\n`);

@@ -10,7 +10,7 @@ Zet Kleiduif.be op je beginscherm en je opent de kalender, de standen en de club
 
 1. Open [www.kleiduif.be](https://www.kleiduif.be/) in **Safari**.
 2. Tik op **Deel**, het vierkantje met de pijl omhoog. Zie je dat niet, tik dan eerst op de drie puntjes.
-3. Kies **Zet op beginscherm**. Je moet daarvoor misschien wat naar onder schuiven.
+3. Kies **Zet op beginscherm**. Je moet daarvoor misschien wat naar beneden scrollen.
 4. Laat **Open als webapp** aan staan als je dat ziet, en tik op **Voeg toe**.
 
 ## Op een Android-toestel
@@ -24,11 +24,11 @@ De namen kunnen per toestel een beetje verschillen.
 
 ## Zet daarna je meldingen aan
 
-1. Open **Kleiduif.be** vanop je beginscherm.
+1. Open **Kleiduif.be** vanaf je beginscherm.
 2. Tik op **Zet meldingen aan**.
 3. Kies **Sta toe**. Je krijgt meteen een eerste melding.
 
-Je hoort het als er een schieting bijkomt of als er een niet doorgaat. De avond voor een schieting krijg je een herinnering met de uren en het weer. Tik op de melding en je ziet alle info. ’s Nachts sturen we niets.
+Je hoort het als er een schieting bijkomt of als er een schieting niet doorgaat. De avond voor een schieting krijg je een herinnering met de uren en het weer. Tik op de melding en je ziet alle info. ’s Nachts sturen we niets.
 
 ## Goed om te weten
 

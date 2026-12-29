@@ -3,6 +3,7 @@ import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { BEGINNEN } from './beginnen.mjs';
 import { BUITENLAND, PAD as GRENS, overDeGrens } from './buitenland.mjs';
 import { metVersie } from './versie.mjs';
+import { VOET } from './voet.mjs';
 import { posters } from './affiche.mjs';
 import { createHash } from 'node:crypto';
 const wortel = new URL('../', import.meta.url), SITE = 'https://www.kleiduif.be';
@@ -11,6 +12,7 @@ const lees = async (n, leeg) => { try { return JSON.parse(await readFile(new URL
 const web = u => /^https?:\/\//i.test(u ?? '') ? u : '';
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 const datum = (d, o = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) => new Intl.DateTimeFormat('nl-BE', o).format(new Date(d + 'T12:00:00'));
+const TEL = ['', '', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
 const LAND = { BE: 'België', NL: 'Nederland', FR: 'Frankrijk' };
 const STEDEN = { Antwerpen: [51.219, 4.402], Gent: [51.054, 3.725], Brugge: [51.209, 3.225], Kortrijk: [50.828, 3.265], Hasselt: [50.930, 5.338], Leuven: [50.879, 4.701], Mechelen: [51.028, 4.480], Aalst: [50.938, 4.039], Turnhout: [51.322, 4.948], Brussel: [50.847, 4.352] };
 const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.round(6371 * Math.hypot(x, y)); };
@@ -24,13 +26,13 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => metVersie(
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://gateway.umami.is; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="${esc(tekst)}"><link rel="canonical" href="${SITE}${pad}">
 <meta property="og:type" content="website"><meta property="og:url" content="${SITE}${pad}"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(tekst)}">
-<meta property="og:image" content="${beeld ?? SITE + '/merk/deelbeeld.png'}">
+<meta property="og:image" content="${beeld ?? SITE + '/merk/deelbeeld.jpg'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kleiduif.be"><link rel="stylesheet" href="/css/site.css">${ld ? `
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...ld }).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body><header class="top"><a class="merk" href="/"><img src="/merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="${terug[0]}">${terug[1]}</a></header>
 <main class="band"><article class="artikel"><h1>${esc(h1)}</h1>
 ${inhoud}
-</article></main><script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script><script type="module" src="/js/app.js"></script></body></html>
+</article></main>${VOET}<script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script><script type="module" src="/js/app.js"></script></body></html>
 `);
 const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/[#?].*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
 
@@ -62,15 +64,15 @@ export async function paginas() {
       ld: { '@type': 'SportsActivityLocation', name: s.naam, url: web(s.web) || undefined, telephone: s.tel, email: s.mail, address: s.adres ?? { '@type': 'PostalAddress', addressLocality: s.plaats, addressCountry: s.land }, geo: zeker ? { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon } : undefined },
       inhoud: `<p class="intro-art">Kleiduifstand in ${esc(waar(s))}.</p>${dicht || tijd ? `<p><strong>${esc(dicht ? s.nota : tijd)}</strong></p>` : ''}
 <dl class="feiten">${rij('Adres', esc(adres))}${rij('Contact', contact(s))}${rij('Goed om te weten', dicht ? '' : esc(s.nota))}${rij('Afstand', `${steden.map(([n, a]) => `${a} km van ${n}`).join(', ')} (in vogelvlucht)`)}${rij('Nagekeken op', s.gezien && datum(s.gezien, { day: 'numeric', month: 'long', year: 'numeric' }))}</dl>
-${overDeGrens(s.land)}<p>Openingsuren en tarieven kunnen wijzigen. Kijk op de site van de stand voor je vertrekt.</p>
+${overDeGrens(s.land)}<p>Openingsuren en tarieven kunnen wijzigen. ${web(s.web) ? 'Kijk op de site van de stand' : 'Vraag ze na bij de stand'} voor je vertrekt.</p>
 <p class="acties">${navigeer(s.adres ? `${s.naam}, ${s.adres}` : zeker ? `${s.lat},${s.lon}` : s.naam)}${web(s.web) ? `<a class="knop lijn" href="${esc(s.web)}">Website</a>` : ''}</p>
 <h2>Dichtstbijzijnde andere standen</h2><ul>${buren.map(([x, a]) => `<li><a href="${sPad(x)}">${esc(x.naam)}</a> in ${esc(waar(x))}, ${a} km</li>`).join('')}</ul>`,
     }));
   }
   zet('/standen/', blad({
-    pad: '/standen/', titel: 'Kleiduifschieten: standen in en rond Vlaanderen | Kleiduif.be', h1: 'Waar kun je kleiduifschieten?', terug: ['/#standen', 'Kaart'],
+    pad: '/standen/', titel: 'Kleiduifschieten: standen in en rond Vlaanderen | Kleiduif.be', h1: 'Waar kan je kleiduifschieten?', terug: ['/#standen', 'Kaart'],
     tekst: `Overzicht van ${standen.length} kleiduifstanden in België en net over de grens, met adres, contact en route.`,
-    inhoud: `<p class="intro-art">Deze ${standen.length} vaste standen in België en net over de grens volgen wij op.</p>
+    inhoud: `<p class="intro-art">Deze ${TEL[standen.length] ?? standen.length} vaste standen in België en net over de grens volgen wij op.</p>
 <ul class="stapel">${standen.map(s => `<li><a href="${sPad(s)}">${esc(s.naam)}</a><span>${esc(waar(s))}${s.status === 'dicht' ? ', gesloten' : ''}</span></li>`).join('')}</ul>
 ${standen.some(s => s.land !== 'BE') ? `<p>Ga je met je eigen geweer de grens over? <a href="${GRENS}">Lees wat je vooraf regelt</a></p>` : ''}
 <p class="acties"><a class="knop" href="/#standen">Bekijk de kaart</a><a class="knop lijn" href="/schietingen/">Schietingen</a></p>`,

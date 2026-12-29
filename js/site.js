@@ -30,7 +30,7 @@ const deel = e => e.pagina ? `<button class="knop lijn klein" type="button" data
 // Kalender
 Promise.all([json('agenda'), weer]).then(([alle, W]) => {
   const ev = alle.filter(e => (e.eind ?? e.start) >= nu);
-  $('volgende').innerHTML = ev.slice(0, 3).map(e => `<a href="#agenda"><time datetime="${esc(e.start)}">${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time><b>${esc(e.titel)}</b><span>${esc(e.plaats ?? e.type)}</span></a>`).join('');
+  $('volgende').innerHTML = ev.slice(0, 3).map(e => `<a href="${esc(e.pagina ?? '#agenda')}"><time datetime="${esc(e.start)}">${fmt(e.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time><b>${esc(e.titel)}</b><span>${esc(e.plaats ?? e.type)}</span></a>`).join('');
   const jaar = +nu.slice(0, 4) + (+nu.slice(5, 7) > 9 ? 1 : 0);
   if (!ev.length) { // nog niets bekend
     $('volgende').innerHTML = `<a href="#agenda"><time>Schietkalender ${jaar}</time><b>Wordt samengesteld</b><span>Nieuwe data verschijnen hier vanzelf</span></a><a href="#indienen"><time>Voor organisatoren</time><b>Geef je schieting door</b><span>Gratis in de kalender</span></a><a href="/nieuws/2026-12-27-kleiduif-be-als-app.html"><time>Nieuw</time><b>Kleiduif.be als app</b><span>Met een melding bij elke nieuwe schieting</span></a>`;
@@ -51,8 +51,10 @@ Promise.all([json('agenda'), weer]).then(([alle, W]) => {
     const toon = alles || q || plek ? sel : sel.slice(0, 7);
     $('lijst').innerHTML = toon.map(e => {
       const kort = x => fmt(x, { day: 'numeric', month: 'short' });
-      const dag = e.eind ? (e.eind.slice(0, 7) === e.start.slice(0, 7) ? `${+e.start.slice(8)}–${kort(e.eind)}` : `${kort(e.start)} – ${kort(e.eind)}`) : kort(e.start);
-      const onder = [fmt(e.start, { weekday: 'long' }), e.start.slice(0, 4), e.uur].filter(Boolean).map(esc).join(' ');
+      const jr = ' ' + (e.eind ?? e.start).slice(0, 4);
+      const dag = (e.eind ? (e.eind.slice(0, 7) === e.start.slice(0, 7) ? `${+e.start.slice(8)}–${kort(e.eind)}` : `${kort(e.start)} – ${kort(e.eind)}`) : kort(e.start)) + jr;
+      const wd = x => fmt(x, { weekday: 'long' });
+      const onder = [e.eind && e.eind !== e.start ? `${wd(e.start)} ${e.eind === plus(e.start, 1) ? 'en' : 'tot'} ${wd(e.eind)}` : wd(e.start), e.uur].filter(Boolean).map(esc).join(', ');
       const w = W[e.stand]?.find(x => x.dag === e.start);
       const rij = (n, v) => v ? `<div><dt>${n}</dt><dd>${v}</dd></div>` : '';
       const foto = affiche(e) && !isPdf(e), groot = foto ? affiche(e) : e.poster ? esc(e.poster) : '';
@@ -130,13 +132,15 @@ Promise.all([json('standen'), json('kaart'), weer]).then(([standen, land, W]) =>
     if (s.status !== 'dicht') t.insertAdjacentHTML('beforebegin', `<ellipse class="puls" cx="${x}" cy="${y}" rx="9" ry="5.5"/>`);
     const dagen = (W[s.naam] ?? []).filter(x => x.dag >= nu).slice(0, 4);
     $('detail').innerHTML = `<div><h3><a href="/standen/${standSlug(s.naam)}.html">${esc(s.naam)}</a></h3>${s.status === 'dicht' ? '<span class="merkje">Gesloten</span>' : ''}<p>${esc(s.adres ?? `${s.plaats}, ${({ BE: 'België', NL: 'Nederland', FR: 'Frankrijk' })[s.land] ?? s.land}`)}</p>${belMail(s) ? `<p>${belMail(s)}</p>` : ''}${s.tijdelijk && s.tijdelijk.tot >= nu ? `<p><strong>${esc(s.tijdelijk.tekst)}</strong></p>` : ''}<p class="zacht">${s.nota ? `${esc(s.nota)} Nagekeken op ${lang(s.gezien)}.` : 'Bekijk openingsuren en tarieven op de site van de stand.'}</p>${s.land === 'BE' ? '' : '<p>Eigen geweer mee? <a href="/standen/schieten-in-het-buitenland.html">Regel vooraf je papieren</a></p>'}
-      <nav aria-label="${esc(s.naam)}">${route(s.adres ? `${s.naam}, ${s.adres}` : s.plaatsZeker === false ? s.naam : `${s.lat},${s.lon}`, s.naam)}<a class="knop licht klein" href="${link(s.web)}">Website</a></nav></div>
+      <nav aria-label="${esc(s.naam)}">${route(s.adres ? `${s.naam}, ${s.adres}` : s.plaatsZeker === false ? s.naam : `${s.lat},${s.lon}`, s.naam)}${link(s.web) ? `<a class="knop licht klein" href="${link(s.web)}">Website</a>` : ''}</nav></div>
       <div><div class="weer">${dagen.map(w => `<div>${w.dag === nu ? 'vandaag' : fmt(w.dag, { weekday: 'long' })}<b>${Math.round(w.max)}°</b>${LUCHT(w.code)}<br>Wind ${Math.round(w.wind)} km/u<br>Neerslagkans ${Math.round(w.neerslag ?? 0)}%</div>`).join('')}</div></div>`;
   };
+  // De uitleg staat onder de kaart en de lijst: schuif ernaartoe als ze niet helemaal in beeld is
+  const toon = i => { kies(i); $('detail').scrollIntoView({ block: 'nearest' }); };
   $('vanaf').addEventListener('change', lijst);
-  $('standlijst').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kies(+b.dataset.i); $('standlijst').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
-  $('kaart').addEventListener('click', e => { const g = e.target.closest('.speld'); if (g) kies(+g.dataset.i); });
-  $('kaart').addEventListener('keydown', e => { const g = e.target.closest('.speld'); if (g && /^(Enter| )$/.test(e.key)) { e.preventDefault(); kies(+g.dataset.i); } });
+  $('standlijst').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { toon(+b.dataset.i); $('standlijst').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } });
+  $('kaart').addEventListener('click', e => { const g = e.target.closest('.speld'); if (g) toon(+g.dataset.i); });
+  $('kaart').addEventListener('keydown', e => { const g = e.target.closest('.speld'); if (g && /^(Enter| )$/.test(e.key)) { e.preventDefault(); toon(+g.dataset.i); } });
   kies(0);
 }).catch(() => fout('detail', 'De lijst met standen'));
 
