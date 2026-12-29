@@ -50,57 +50,6 @@
    "neerslag": 27
   }
  ],
- "Klein Brabantse Shooting Club": [
-  {
-   "dag": "2026-12-29",
-   "code": 51,
-   "max": 10,
-   "wind": 27.4,
-   "neerslag": 73
-  },
-  {
-   "dag": "2026-12-30",
-   "code": 63,
-   "max": 10.3,
-   "wind": 30.6,
-   "neerslag": 100
-  },
-  {
-   "dag": "2026-12-31",
-   "code": 61,
-   "max": 7.3,
-   "wind": 30.6,
-   "neerslag": 82
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 86,
-   "max": 4.7,
-   "wind": 29.1,
-   "neerslag": 76
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 53,
-   "max": 4.8,
-   "wind": 21.2,
-   "neerslag": 49
-  },
-  {
-   "dag": "2027-01-03",
-   "code": 51,
-   "max": 5.1,
-   "wind": 13.2,
-   "neerslag": 43
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 85,
-   "max": 4.9,
-   "wind": 26.5,
-   "neerslag": 31
-  }
- ],
  "International Shooting Center Bauffe": [
   {
    "dag": "2026-12-29",
@@ -150,57 +99,6 @@
    "max": 5.1,
    "wind": 28.1,
    "neerslag": 30
-  }
- ],
- "Chérimont": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 8.8,
-   "wind": 25.6,
-   "neerslag": 38
-  },
-  {
-   "dag": "2026-12-30",
-   "code": 63,
-   "max": 9.2,
-   "wind": 26.6,
-   "neerslag": 100
-  },
-  {
-   "dag": "2026-12-31",
-   "code": 51,
-   "max": 6.7,
-   "wind": 27,
-   "neerslag": 85
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 86,
-   "max": 5.1,
-   "wind": 36.7,
-   "neerslag": 88
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 85,
-   "max": 4.5,
-   "wind": 27.9,
-   "neerslag": 65
-  },
-  {
-   "dag": "2027-01-03",
-   "code": 51,
-   "max": 3.9,
-   "wind": 13.9,
-   "neerslag": 35
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 85,
-   "max": 3.8,
-   "wind": 33,
-   "neerslag": 25
   }
  ],
  "Ranger's Club": [
@@ -405,57 +303,6 @@
    "max": 3.6,
    "wind": 26.1,
    "neerslag": 20
-  }
- ],
- "Clayming": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 9.6,
-   "wind": 29.9,
-   "neerslag": 92
-  },
-  {
-   "dag": "2026-12-30",
-   "code": 61,
-   "max": 9.8,
-   "wind": 29.5,
-   "neerslag": 100
-  },
-  {
-   "dag": "2026-12-31",
-   "code": 55,
-   "max": 5.9,
-   "wind": 30.2,
-   "neerslag": 76
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 95,
-   "max": 6.3,
-   "wind": 50.8,
-   "neerslag": 92
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 51,
-   "max": 5.5,
-   "wind": 23.8,
-   "neerslag": 37
-  },
-  {
-   "dag": "2027-01-03",
-   "code": 85,
-   "max": 5.1,
-   "wind": 15,
-   "neerslag": 22
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 71,
-   "max": 5.8,
-   "wind": 26.5,
-   "neerslag": 32
   }
  ]
 }
