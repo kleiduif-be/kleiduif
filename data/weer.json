@@ -1,13 +1,6 @@
 {
  "Tir der Kempen": [
   {
-   "dag": "2026-12-29",
-   "code": 51,
-   "max": 9.8,
-   "wind": 30.2,
-   "neerslag": 84
-  },
-  {
    "dag": "2026-12-30",
    "code": 63,
    "max": 10,
@@ -48,16 +41,16 @@
    "max": 4.5,
    "wind": 26.2,
    "neerslag": 27
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 53,
+   "max": 7.2,
+   "wind": 23.3,
+   "neerslag": 31
   }
  ],
  "International Shooting Center Bauffe": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 9.4,
-   "wind": 29.9,
-   "neerslag": 58
-  },
   {
    "dag": "2026-12-30",
    "code": 61,
@@ -99,16 +92,16 @@
    "max": 5.1,
    "wind": 28.1,
    "neerslag": 30
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 61,
+   "max": 7.3,
+   "wind": 32.1,
+   "neerslag": 35
   }
  ],
  "Ranger's Club": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 8.7,
-   "wind": 25.9,
-   "neerslag": 38
-  },
   {
    "dag": "2026-12-30",
    "code": 61,
@@ -150,16 +143,16 @@
    "max": 3.6,
    "wind": 33,
    "neerslag": 25
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 85,
+   "max": 5.8,
+   "wind": 28.8,
+   "neerslag": 33
   }
  ],
  "Clays Club Bouvignois": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 8.8,
-   "wind": 21.6,
-   "neerslag": 70
-  },
   {
    "dag": "2026-12-30",
    "code": 61,
@@ -201,16 +194,16 @@
    "max": 4.2,
    "wind": 27.3,
    "neerslag": 25
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 61,
+   "max": 6,
+   "wind": 28.8,
+   "neerslag": 33
   }
  ],
  "SV De Schutterij": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 9.7,
-   "wind": 29.9,
-   "neerslag": 71
-  },
   {
    "dag": "2026-12-30",
    "code": 63,
@@ -252,16 +245,16 @@
    "max": 4.9,
    "wind": 27.8,
    "neerslag": 26
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 55,
+   "max": 7.9,
+   "wind": 32.4,
+   "neerslag": 35
   }
  ],
  "De Wildenberg": [
-  {
-   "dag": "2026-12-29",
-   "code": 53,
-   "max": 9.4,
-   "wind": 25.6,
-   "neerslag": 78
-  },
   {
    "dag": "2026-12-30",
    "code": 63,
@@ -303,6 +296,13 @@
    "max": 3.6,
    "wind": 26.1,
    "neerslag": 20
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 53,
+   "max": 7.5,
+   "wind": 23.3,
+   "neerslag": 31
   }
  ]
 }
