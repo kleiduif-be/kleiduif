@@ -152,7 +152,7 @@ json('partners').catch(() => []).then(p => {
 });
 
 json('clubs').then(c => {
-  $('clubstand').textContent = `${c.length} kleiclubs, waarvan ${c.filter(x => !x.eigenStand).length} zonder eigen stand.`;
+  $('clubstand').textContent = `${c.length} clubs bij VSK, waarvan ${c.filter(x => !x.eigenStand).length} zonder eigen stand.`;
   $('clublijst').innerHTML = c.map(x => `<div><b>${link(x.web) ? `<a href="${link(x.web)}">${esc(x.naam)}</a>` : esc(x.naam)}</b><span>Clubnummer ${esc(x.nr ?? 'onbekend')}${x.eigenStand ? '' : ', geen eigen stand'}</span></div>`).join('');
   const alle = $('alleclubs'); alle.hidden = c.length < 9; alle.textContent = `Toon alle ${c.length} clubs`; // enkel op een smal scherm
   alle.addEventListener('click', () => { $('clublijst').classList.add('alle'); alle.hidden = true; const n = $('clublijst').children[6]; n.tabIndex = -1; n.focus({ preventScroll: true }); });

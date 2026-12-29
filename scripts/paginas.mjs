@@ -134,7 +134,7 @@ ${komend.length ? `<ul class="stapel">${komend.map(e => `<li><a href="${e.pad}">
   zet('/clubs/', blad({
     pad: '/clubs/', titel: 'Kleiduifclubs in en rond Vlaanderen | Kleiduif.be', h1: 'Kleiduifclubs', terug: ['/#clubs', 'Kaart en clubs'],
     tekst: `Lijst van ${clubs.length} kleiclubs bij de Vlaamse Schietsportkoepel (VSK), met hun website als wij die kennen.`,
-    inhoud: `<p class="intro-art">Deze ${clubs.length} kleiclubs zijn aangesloten bij de Vlaamse Schietsportkoepel (VSK).</p>
+    inhoud: `<p class="intro-art">Deze ${clubs.length} kleiclubs zijn aangesloten bij de Vlaamse Schietsportkoepel (VSK).</p> <p>Er zijn ook clubs bij andere federaties, zoals <a href="https://fros.be/sporten/sportschieten/">Fros</a>.</p>
 <ul class="stapel">${clubs.map(c => `<li>${web(c.web) ? `<a href="${esc(c.web)}">${esc(c.naam)}</a>` : `<b>${esc(c.naam)}</b>`}</li>`).join('')}</ul>
 <p class="acties"><a class="knop" href="/clubs/beginnen-met-kleiduifschieten.html">Hoe begin je?</a><a class="knop lijn" href="/standen/">Bekijk de standen</a></p>`,
   }));
