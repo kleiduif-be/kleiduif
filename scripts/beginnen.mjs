@@ -21,5 +21,5 @@ export const BEGINNEN = `<p class="intro-art">Nog nooit geschoten? Je mag het é
 <p>Luister altijd naar wie de stand leidt. Raak pas een geweer aan als die persoon het zegt.</p>
 <h2>Lees het na bij de bron</h2>
 <p>Dit is een praktische uitleg, geen juridisch advies. Regels en prijzen kunnen wijzigen. Je federatie, de stand en de wettekst hebben het laatste woord.</p>
-<ul><li><a href="https://www.sportschieten.be/faq">Veelgestelde vragen bij VSK</a></li><li><a href="https://www.sportschieten.be/voorlopige">Voorlopige licentie bij VSK</a></li><li><a href="https://www.sportschieten.be/definitieve-1">Definitieve licentie bij VSK</a></li><li><a href="https://www.limburg.be/wonen-samenleven/veiligheid/wapenwet">Eén keer schieten met een dagkaart, provincie Limburg</a></li><li><a href="https://www.fros.be">FROS</a></li></ul>
+<ul><li><a href="https://www.sportschieten.be/faq">Veelgestelde vragen bij VSK</a></li><li><a href="https://www.sportschieten.be/voorlopige">Voorlopige licentie bij VSK</a></li><li><a href="https://www.sportschieten.be/definitieve-1">Definitieve licentie bij VSK</a></li><li><a href="https://www.fros.be">FROS</a></li></ul>
 <p>Nagekeken op ${NAGEKEKEN}.</p>`;
