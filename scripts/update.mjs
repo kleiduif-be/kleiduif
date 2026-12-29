@@ -34,7 +34,9 @@ await bron('clubs', async () => {
 });
 
 const auto = await lees('agenda-auto.json', { fbtc: [], eigen: [] });
-await bron('fbtc', async () => {
+// Enkel met toestemming van de federatie: zet fbtcToestemming in data/config.json op true.
+if (!cfg.fbtcToestemming) { auto.fbtc = []; delete status.fbtc; }
+else await bron('fbtc', async () => {
   const uit = [];
   for (const [pad, discipline] of Object.entries(cfg.fbtc)) {
     const html = await (await haal('https://fbtc-bfk.be' + pad)).text();

@@ -79,7 +79,7 @@ De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je h
 | Gegeven | Bron |
 |---|---|
 | Kleiclubs | Clubkaart van VSK |
-| Federatiewedstrijden | fbtc-bfk.be |
+| Federatiewedstrijden | fbtc-bfk.be, staat uit tot de FBTC toestemming geeft (`fbtcToestemming` in `data/config.json`) |
 | Eigen schietingen | Jouw Google Agenda |
 | Wijzigingsdatum wetgeving | Justel en Vlaamse Codex |
 | Weer per stand | Open-Meteo, drie keer per dag |

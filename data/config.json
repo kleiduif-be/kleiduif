@@ -1,6 +1,7 @@
 {
  "googleAgendaIcal": "https://calendar.google.com/calendar/ical/44865c3fd05795b6b62e5acbafde179bcf5d9a774a07cb2fc78a61fa944a1afb%40group.calendar.google.com/public/basic.ics",
  "vskKaart": "https://www.google.com/maps/d/kml?mid=19TIXlyeUbutzSpnhLypOFabJN9bxafw&forcekml=1",
+ "fbtcToestemming": false,
  "fbtc": {
   "/nl/wedstrijden/agenda-trap": "Trap",
   "/nl/wedstrijden/agenda-skeet": "Skeet",
