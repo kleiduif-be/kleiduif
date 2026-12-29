@@ -1,9 +1,4 @@
 {
- "clubs": {
-  "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z",
-  "info": "18 clubs"
- },
  "wet wapenwet": {
   "ok": false,
   "gelukt": "2026-12-29T22:24:57.857Z",
@@ -12,26 +7,26 @@
  },
  "wet decreet": {
   "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z",
+  "gelukt": "2026-12-29T23:16:58.619Z",
   "info": "2016-07-01"
  },
  "wet besluit": {
   "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z",
+  "gelukt": "2026-12-29T23:16:58.619Z",
   "info": "2016-10-01"
  },
  "weer": {
   "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z"
+  "gelukt": "2026-12-29T23:16:58.619Z"
  },
  "links": {
   "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z",
+  "gelukt": "2026-12-29T23:16:58.619Z",
   "info": "alles bereikbaar"
  },
  "eigen agenda": {
   "ok": true,
-  "gelukt": "2026-12-29T23:07:34.089Z",
+  "gelukt": "2026-12-29T23:16:58.619Z",
   "info": "2 activiteiten"
  },
  "affiches": {
