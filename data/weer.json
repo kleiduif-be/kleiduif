@@ -12,42 +12,42 @@
    "code": 55,
    "max": 6.8,
    "wind": 30.2,
-   "neerslag": 82
+   "neerslag": 86
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 4.8,
    "wind": 25.9,
-   "neerslag": 75
+   "neerslag": 89
   },
   {
    "dag": "2027-01-02",
    "code": 53,
    "max": 4.8,
    "wind": 21.6,
-   "neerslag": 58
+   "neerslag": 52
   },
   {
    "dag": "2027-01-03",
    "code": 3,
    "max": 4.9,
    "wind": 13.3,
-   "neerslag": 41
+   "neerslag": 25
   },
   {
    "dag": "2027-01-04",
    "code": 85,
    "max": 4.5,
    "wind": 26.2,
-   "neerslag": 27
+   "neerslag": 29
   },
   {
    "dag": "2027-01-05",
    "code": 53,
    "max": 7.2,
    "wind": 23.3,
-   "neerslag": 31
+   "neerslag": 32
   }
  ],
  "International Shooting Center Bauffe": [
@@ -63,28 +63,28 @@
    "code": 61,
    "max": 6.7,
    "wind": 32,
-   "neerslag": 70
+   "neerslag": 65
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 5.6,
    "wind": 38,
-   "neerslag": 89
+   "neerslag": 96
   },
   {
    "dag": "2027-01-02",
    "code": 85,
    "max": 5.3,
    "wind": 26,
-   "neerslag": 52
+   "neerslag": 56
   },
   {
    "dag": "2027-01-03",
    "code": 85,
    "max": 4.3,
    "wind": 13,
-   "neerslag": 27
+   "neerslag": 25
   },
   {
    "dag": "2027-01-04",
@@ -114,35 +114,35 @@
    "code": 61,
    "max": 6.5,
    "wind": 28.4,
-   "neerslag": 85
+   "neerslag": 91
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 4.9,
    "wind": 36.7,
-   "neerslag": 88
+   "neerslag": 94
   },
   {
    "dag": "2027-01-02",
    "code": 85,
    "max": 4.3,
    "wind": 27.9,
-   "neerslag": 65
+   "neerslag": 70
   },
   {
    "dag": "2027-01-03",
    "code": 51,
    "max": 3.7,
    "wind": 13.9,
-   "neerslag": 35
+   "neerslag": 24
   },
   {
    "dag": "2027-01-04",
    "code": 85,
    "max": 3.6,
    "wind": 33,
-   "neerslag": 25
+   "neerslag": 26
   },
   {
    "dag": "2027-01-05",
@@ -165,42 +165,42 @@
    "code": 53,
    "max": 6.8,
    "wind": 24.8,
-   "neerslag": 97
+   "neerslag": 98
   },
   {
    "dag": "2027-01-01",
    "code": 81,
    "max": 5.1,
    "wind": 37.7,
-   "neerslag": 86
+   "neerslag": 94
   },
   {
    "dag": "2027-01-02",
    "code": 53,
    "max": 4.1,
    "wind": 26.7,
-   "neerslag": 67
+   "neerslag": 78
   },
   {
    "dag": "2027-01-03",
    "code": 3,
    "max": 3.8,
    "wind": 13.6,
-   "neerslag": 26
+   "neerslag": 18
   },
   {
    "dag": "2027-01-04",
    "code": 51,
    "max": 4.2,
    "wind": 27.3,
-   "neerslag": 25
+   "neerslag": 20
   },
   {
    "dag": "2027-01-05",
    "code": 61,
    "max": 6,
    "wind": 28.8,
-   "neerslag": 33
+   "neerslag": 32
   }
  ],
  "SV De Schutterij": [
@@ -216,35 +216,35 @@
    "code": 61,
    "max": 6.6,
    "wind": 33.1,
-   "neerslag": 84
+   "neerslag": 80
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 4.8,
    "wind": 32,
-   "neerslag": 71
+   "neerslag": 90
   },
   {
    "dag": "2027-01-02",
    "code": 53,
    "max": 4.5,
    "wind": 20.2,
-   "neerslag": 61
+   "neerslag": 55
   },
   {
    "dag": "2027-01-03",
    "code": 86,
    "max": 4.8,
    "wind": 15,
-   "neerslag": 53
+   "neerslag": 41
   },
   {
    "dag": "2027-01-04",
    "code": 85,
    "max": 4.9,
    "wind": 27.8,
-   "neerslag": 26
+   "neerslag": 34
   },
   {
    "dag": "2027-01-05",
@@ -267,35 +267,35 @@
    "code": 51,
    "max": 7,
    "wind": 27,
-   "neerslag": 83
+   "neerslag": 78
   },
   {
    "dag": "2027-01-01",
    "code": 86,
    "max": 5.1,
    "wind": 28.4,
-   "neerslag": 76
+   "neerslag": 86
   },
   {
    "dag": "2027-01-02",
    "code": 85,
    "max": 4.3,
    "wind": 25.2,
-   "neerslag": 62
+   "neerslag": 67
   },
   {
    "dag": "2027-01-03",
    "code": 51,
    "max": 4.9,
    "wind": 13.5,
-   "neerslag": 29
+   "neerslag": 22
   },
   {
    "dag": "2027-01-04",
    "code": 85,
    "max": 3.6,
    "wind": 26.1,
-   "neerslag": 20
+   "neerslag": 24
   },
   {
    "dag": "2027-01-05",
