@@ -1,18 +1,18 @@
 {
- "fbtc": [],
- "eigen": [
+ "fbtc": [
   {
-   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
-   "titel": "Clayshooting Dirty Pigeons",
-   "start": "2027-09-04",
-   "eind": "2027-09-05",
-   "plaats": "Kamerstraat - Herzele",
-   "type": "Weideschieting",
-   "organisator": "Clayshooting Dirty Pigeons",
-   "uren": "10 tot 18 uur",
-   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
-   "url": "https://www.facebook.com/groups/2376792606193245"
-  },
+   "id": "fbtc-junda-project-2027",
+   "titel": "JUNDA PROJECT 2027",
+   "start": "2026-12-31",
+   "uur": "23:55",
+   "eind": "2027-11-30",
+   "type": "Wedstrijd",
+   "discipline": "Trap",
+   "organisator": "FBTC-BFK",
+   "url": "https://fbtc-bfk.be/nl/wedstrijden/agenda-trap/junda-project-2027"
+  }
+ ],
+ "eigen": [
   {
    "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
    "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
@@ -26,6 +26,18 @@
    "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
    "discipline": "trap-, jacht- en oefenstanden",
    "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
+  },
+  {
+   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
+   "titel": "Clayshooting Dirty Pigeons",
+   "start": "2027-09-04",
+   "eind": "2027-09-05",
+   "plaats": "Kamerstraat - Herzele",
+   "type": "Weideschieting",
+   "organisator": "Clayshooting Dirty Pigeons",
+   "uren": "10 tot 18 uur",
+   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
+   "url": "https://www.facebook.com/groups/2376792606193245"
   }
  ]
 }
