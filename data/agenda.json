@@ -87,8 +87,8 @@
   "titel": "2de Editie Grand Prix Breaking Targets",
   "start": "2027-07-17",
   "eind": "2027-07-18",
-  "plaats": "Antwerpse Heirweg Beernem",
-  "adres": "Antwerpse Heirweg Beernem",
+  "plaats": "Beernem",
+  "adres": "Antwerpse Heirweg, Beernem, België",
   "type": "Weideschieting",
   "organisator": "de Cuyper Maarten",
   "tel": "0491 52 25 41",
@@ -96,6 +96,10 @@
   "discipline": "initiatie, trap, jachtparcour",
   "url": "https://www.breakingtargets.be",
   "opmerking": "Naturaprijzen Wedstrijd trap/ jacht parcour. Prijzen in Patronen.",
+  "pos": [
+   51.128,
+   3.314
+  ],
   "affiche": "data/affiches/4d8af79d-a391-463c-af3c-81d5ddd14818.jpg",
   "pagina": "/schietingen/2027-07-17-2de-editie-grand-prix-breaking-targets.html"
  },
