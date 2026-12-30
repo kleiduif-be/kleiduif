@@ -2,19 +2,18 @@
  "fbtc": [],
  "eigen": [
   {
-   "id": "eigen-3mlplnf7fe5lufkiv05kikt5dcgooglecom-2027-07-17",
-   "titel": "2de Editie Grand Prix Breaking Targets",
-   "start": "2027-07-17",
-   "eind": "2027-07-18",
-   "plaats": "Antwerpse Heirweg, Beernem, België",
+   "id": "eigen-onok289a3tlihrbh6sjuql62bogooglecom-2027-09-10",
+   "titel": "Weideschieting HOF TER DAELE - Een unieke driedaagse - i.s.m. MD Sport & Event",
+   "start": "2027-09-10",
+   "eind": "2027-09-12",
+   "plaats": "Veurne",
+   "adres": "boonakkerstraat 5, 8630 Veurne",
    "type": "Weideschieting",
-   "organisator": "de Cuyper Maarten",
-   "tel": "0491 52 25 41",
-   "uren": "zaterdag 13 tot 19 uur, zondag 10 tot 19 uur",
-   "discipline": "initiatie, trap, jachtparcour",
-   "url": "https://www.breakingtargets.be",
-   "affiche": "4d8af79d-a391-463c-af3c-81d5ddd14818.jpg",
-   "opmerking": "Naturaprijzen Wedstrijd trap/ jacht parcour. Prijzen in Patronen."
+   "organisator": "MD Sport & Event",
+   "tel": "0485/161320",
+   "uren": "vrijdag 13.30 tot 18 uur, zaterdag 13.30 tot 18 uur, zondag 10 tot 16 uur",
+   "discipline": "Schietstanden: Trap • Rabbit • Hoogtestand",
+   "url": "https://www.facebook.com/profile.php?id=61553635056747"
   },
   {
    "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
@@ -29,6 +28,21 @@
    "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
    "discipline": "trap-, jacht- en oefenstanden",
    "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
+  },
+  {
+   "id": "eigen-3mlplnf7fe5lufkiv05kikt5dcgooglecom-2027-07-17",
+   "titel": "2de Editie Grand Prix Breaking Targets",
+   "start": "2027-07-17",
+   "eind": "2027-07-18",
+   "plaats": "Antwerpse Heirweg, Beernem, België",
+   "type": "Weideschieting",
+   "organisator": "de Cuyper Maarten",
+   "tel": "0491 52 25 41",
+   "uren": "zaterdag 13 tot 19 uur, zondag 10 tot 19 uur",
+   "discipline": "initiatie, trap, jachtparcour",
+   "url": "https://www.breakingtargets.be",
+   "affiche": "4d8af79d-a391-463c-af3c-81d5ddd14818.jpg",
+   "opmerking": "Naturaprijzen Wedstrijd trap/ jacht parcour. Prijzen in Patronen."
   },
   {
    "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",

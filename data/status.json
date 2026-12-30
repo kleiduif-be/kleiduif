@@ -7,32 +7,31 @@
  },
  "wet decreet": {
   "ok": true,
-  "gelukt": "2026-12-30T18:38:00.132Z",
+  "gelukt": "2026-12-30T19:38:06.512Z",
   "info": "2016-07-01"
  },
  "wet besluit": {
   "ok": true,
-  "gelukt": "2026-12-30T18:38:00.132Z",
+  "gelukt": "2026-12-30T19:38:06.512Z",
   "info": "2016-10-01"
  },
  "weer": {
-  "ok": false,
-  "gelukt": "2026-12-30T18:23:11.579Z",
-  "fout": "HTTP 429"
+  "ok": true,
+  "gelukt": "2026-12-30T19:38:06.512Z"
  },
  "links": {
   "ok": true,
-  "gelukt": "2026-12-30T18:38:00.132Z",
+  "gelukt": "2026-12-30T19:38:06.512Z",
   "info": "alles bereikbaar"
  },
  "eigen agenda": {
   "ok": true,
-  "gelukt": "2026-12-30T18:38:00.132Z",
-  "info": "4 activiteiten"
+  "gelukt": "2026-12-30T19:38:06.512Z",
+  "info": "5 activiteiten"
  },
  "affiches": {
   "ok": true,
-  "gelukt": "2026-12-30T18:38:00.132Z",
+  "gelukt": "2026-12-30T19:38:06.512Z",
   "info": "1 affiches"
  }
 }
