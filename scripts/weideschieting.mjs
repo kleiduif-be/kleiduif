@@ -6,6 +6,8 @@ export const WEIDE = `<p class="intro-art">Een weideschieting is een kleiduifsch
 <ul><li><strong>Sportschutters</strong> brengen hun sportschutterslicentie mee.</li><li><strong>Jagers</strong> brengen hun jachtverlof mee.</li><li><strong>Beginners</strong> kunnen terecht als de organisator daar plaats voor voorziet. Je schiet dan onder begeleiding, met een dagkaart.</li><li><strong>Kijkers</strong> zijn meestal ook welkom. Vaak is er iets te eten en te drinken.</li></ul>
 <h2>Mag je schieten zonder licentie?</h2>
 <p>Ja, hoogstens één keer per kalenderjaar en vanaf 18 jaar. De organisator maakt een dagkaart voor je op, dus neem je identiteitskaart mee. Vraag vooraf of er een stand voor beginners is. Meer daarover lees je bij <a href="/clubs/beginnen-met-kleiduifschieten.html">beginnen met kleiduifschieten</a>.</p>
+<h2>Telt een weideschieting mee als schietbeurt?</h2>
+<p>Dat kan. Organiseert een club van een Vlaamse schietsportfederatie de schieting, of werkt ze eraan mee, dan kan je als sportschutter een geldige schietbeurt (categorie C) laten noteren in je schietboekje. Vraag het vooraf aan de organisator en neem je boekje mee.</p>
 <h2>Hoe verloopt het?</h2>
 <ol><li>Je meldt je aan met je papieren.</li><li>Je kiest een stand en koopt een reeks kleiduiven. Een reeks telt vaak 25 kleiduiven.</li><li>Je wacht achter de stand op je beurt, met je geweer gebroken en ongeladen.</li><li>Je schiet je reeks en maakt daarna plaats voor de volgende.</li></ol>
 <p>Elke organisator doet het op zijn manier. Soms zijn er prijzen te winnen, soms kan je met een groep een eigen stand huren.</p>
@@ -25,5 +27,5 @@ export const WEIDE = `<p class="intro-art">Een weideschieting is een kleiduifsch
 <p class="acties"><a class="knop" href="/schietingen/">Bekijk de komende schietingen</a></p>
 <h2>Lees het na bij de bron</h2>
 <p>Dit is een praktische uitleg, geen juridisch advies. De organisator en de wettekst hebben het laatste woord.</p>
-<ul><li><a href="https://justitie.belgium.be/sites/default/files/downloads/Wapenwetgeving-Omzendbrief%20versie%20BS.pdf">Omzendbrief over de wapenwet, FOD Justitie (hoofdstuk 15: occasionele schutters)</a></li><li><a href="https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&amp;la=N&amp;cn=2000071333&amp;table_name=wet">Koninklijk besluit van 13 juli 2000 over de erkenning van schietstanden</a></li></ul>
+<ul><li><a href="https://justitie.belgium.be/sites/default/files/downloads/Wapenwetgeving-Omzendbrief%20versie%20BS.pdf">Omzendbrief over de wapenwet, FOD Justitie (hoofdstuk 15: occasionele schutters)</a></li><li><a href="https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&amp;la=N&amp;cn=2000071333&amp;table_name=wet">Koninklijk besluit van 13 juli 2000 over de erkenning van schietstanden</a></li><li><a href="https://www.sportschieten.be/kleischieten">Weideschietingen en schietbeurten, VSK</a></li></ul>
 <p>Nagekeken op ${NAGEKEKEN}.</p>`;
