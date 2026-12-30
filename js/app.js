@@ -59,22 +59,52 @@ async function meldingen() {
   if (!aan) $('agenda').querySelector('.kop').after(vak); // nog niet aan: bovenaan bij de kalender
   if (!kan) { knop.hidden = true; zeg(ios ? 'Meldingen werken vanaf iOS 16.4. Werk je toestel bij en open de app opnieuw.' : 'Deze browser kan geen meldingen tonen.'); return; }
   if (aan && Date.now() - onthoud.lees().op > 7 * 864e5) meldAan().catch(() => {}); // af en toe nakijken of alles nog klopt
-  knop.addEventListener('click', async () => {
+  let kaart = null; // de vraag onderaan het scherm, zie verder
+  const zegt = (t, fout) => {
+    zeg(t, fout); if (!kaart) return;
+    const p = kaart.querySelector('[role=status]'); p.textContent = t; p.className = fout ? 'fout' : ''; p.hidden = false;
+  };
+  const wissel = async () => {
     if (knop.disabled) return;
     const uit = !!knop.dataset.aan;
     // De vraag om toestemming moet meteen na de tik komen, anders weigert de iPhone ze.
     const mag = uit ? 'granted' : await Notification.requestPermission();
-    if (mag !== 'granted') { zeg(ios ? 'Je toestel blokkeert meldingen. Zet ze aan bij Instellingen > Meldingen > Kleiduif.be en probeer opnieuw.' : 'Je toestel blokkeert meldingen. Hou het icoon van Kleiduif.be ingedrukt, kies App-info en zet daar meldingen aan.', true); return; }
-    knop.disabled = true; zeg('Even geduld…');
+    if (mag !== 'granted') { zegt(ios ? 'Je toestel blokkeert meldingen. Zet ze aan bij Instellingen > Meldingen > Kleiduif.be en probeer opnieuw.' : 'Je toestel blokkeert meldingen. Hou het icoon van Kleiduif.be ingedrukt, kies App-info en zet daar meldingen aan.', true); return; }
+    knop.disabled = true; zegt('Even geduld…');
     try {
       if (uit) {
         const sub = await (await navigator.serviceWorker.getRegistration('/'))?.pushManager.getSubscription();
         if (sub) { const r = await dienst({ actie: 'meld-uit', e: sub.endpoint }); if (!r.ok) throw 0; await sub.unsubscribe(); }
         onthoud.zet(null); toon(false); zeg('Je krijgt geen meldingen meer.'); meld('Meldingen uit');
-      } else { await meldAan(); toon(true); zeg('Gelukt. Je krijgt nu meteen een eerste melding.'); meld('Meldingen aan'); }
-    } catch (f) { zeg(f === 'vol' ? 'Er zijn nu te veel toestellen aangemeld. Laat het ons weten via info@kleiduif.be.' : 'Dat lukte niet. Kijk je internet na en probeer het opnieuw.', true); }
+      } else { await meldAan(); toon(true); zegt('Gelukt. Je krijgt nu meteen een eerste melding.'); meld('Meldingen aan'); }
+    } catch (f) { zegt(f === 'vol' ? 'Er zijn nu te veel toestellen aangemeld. Laat het ons weten via info@kleiduif.be.' : 'Dat lukte niet. Kijk je internet na en probeer het opnieuw.', true); }
     knop.disabled = false;
-  });
+  };
+  knop.addEventListener('click', wissel);
+
+  // Opent iemand een schieting en staan de meldingen nog niet aan, dan vragen we het een keer. Daarna nooit meer.
+  if (aan || Notification.permission === 'denied') return;
+  const gevraagd = { lees: () => { try { return localStorage.getItem('meldvraag'); } catch { return '1'; } }, zet: () => { try { localStorage.setItem('meldvraag', '1'); } catch { /* geen opslag */ } } };
+  let wacht = 0;
+  const vraag = () => {
+    wacht = 0;
+    if (kaart || knop.dataset.aan || bezig || document.hidden || document.querySelector('dialog[open]') || gevraagd.lees()) return;
+    gevraagd.zet();
+    kaart = document.createElement('section'); kaart.className = 'meldvraag'; kaart.setAttribute('aria-labelledby', 'meldvraagkop');
+    kaart.innerHTML = '<h2 id="meldvraagkop">Een seintje bij een nieuwe schieting?</h2><p>Dan mis je er geen. Je kan het altijd weer uitzetten.</p><p role="status" hidden></p><div class="acties"><button class="knop" type="button">Zet meldingen aan</button><button class="knop lijn" type="button">Nee, bedankt</button></div>';
+    const [ja, nee] = kaart.querySelectorAll('button'), sluit = () => { kaart?.remove(); kaart = null; };
+    nee.addEventListener('click', sluit);
+    kaart.addEventListener('keydown', e => { if (e.key === 'Escape') sluit(); });
+    ja.addEventListener('click', async () => {
+      ja.hidden = true; nee.hidden = true; kaart.querySelector('p').remove();
+      await wissel();
+      nee.textContent = 'Sluiten'; nee.hidden = false; nee.focus();
+      if (knop.dataset.aan) setTimeout(sluit, 6000);
+    });
+    document.body.append(kaart); meld('Meldingen gevraagd');
+  };
+  // "toggle" borrelt niet op, daarom luisteren we in de vangfase. Eerst even tijd om te lezen.
+  $('lijst').addEventListener('toggle', e => { if (e.target.open && !wacht) wacht = setTimeout(vraag, 2500); }, true);
 }
 
 // ----- Cijfer op het icoon wissen, meldingen openen, en vers blijven -----
