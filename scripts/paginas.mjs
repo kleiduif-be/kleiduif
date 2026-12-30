@@ -77,8 +77,8 @@ ${overDeGrens(s.land)}<p>Openingsuren en tarieven kunnen wijzigen. ${web(s.web) 
   }
   zet('/standen/', blad({
     pad: '/standen/', titel: 'Kleiduifschieten: standen in en rond Vlaanderen | Kleiduif.be', h1: 'Waar kan je kleiduifschieten?', terug: ['/#standen', 'Kaart'],
-    tekst: `Overzicht van ${standen.length} kleiduifstanden in België en net over de grens, met adres, contact en route.`,
-    inhoud: `<p class="intro-art">Deze ${TEL[standen.length] ?? standen.length} vaste standen in België en net over de grens volgen wij op.</p>
+    tekst: `Overzicht van ${standen.length} kleiduifstanden in België en over de grens, met adres, contact en route.`,
+    inhoud: `<p class="intro-art">Deze ${TEL[standen.length] ?? standen.length} vaste standen in België en over de grens volgen wij op.</p>
 <ul class="stapel">${standen.map(s => `<li><a href="${sPad(s)}">${esc(s.naam)}</a><span>${esc(waar(s))}${s.status === 'dicht' ? ', gesloten' : ''}</span></li>`).join('')}</ul>
 ${standen.some(s => s.land !== 'BE') ? `<p>Ga je met je eigen geweer de grens over? <a href="${GRENS}">Lees wat je vooraf regelt</a></p>` : ''}
 <p class="acties"><a class="knop" href="/#standen">Bekijk de kaart</a><a class="knop lijn" href="/schietingen/">Schietingen</a></p>`,
