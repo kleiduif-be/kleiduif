@@ -39,7 +39,8 @@ for (const a of uit) await writeFile(new URL(`nieuws/${a.slug}.html`, wortel), m
 <meta name="description" content="${esc(a.intro)}"><link rel="canonical" href="${SITE}nieuws/${a.slug}.html">
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(a.titel)}"><meta property="og:description" content="${esc(a.intro)}">
 <meta property="og:image" content="${a.beeld ? new URL(a.beeld, SITE) : SITE + 'merk/deelbeeld.jpg'}">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kleiduif.be"><link rel="stylesheet" href="../css/site.css"></head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/merk/icoon-180.png"><link rel="manifest" href="/merk/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kleiduif.be"><link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.titel, description: a.intro, datePublished: a.datum, inLanguage: 'nl-BE', image: a.beeld ? String(new URL(a.beeld, SITE)) : SITE + 'merk/deelbeeld.jpg', mainEntityOfPage: `${SITE}nieuws/${a.slug}.html`, author: { '@type': 'Organization', name: 'Kleiduif.be', url: SITE }, publisher: { '@type': 'Organization', name: 'Kleiduif.be', url: SITE } }).replace(/</g, '\\u003c')}</script></head>
 <body><header class="top"><a class="merk" href="../index.html"><img src="../merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="../index.html#nieuws">Al het nieuws</a></header>
 <main class="band"><article class="artikel"><time datetime="${a.datum}">${datum(a.datum)}</time><h1>${esc(a.titel)}</h1><p class="intro-art">${esc(a.intro)}</p>${a.beeld ? `<img src="${esc('../' + a.beeld)}" alt="">` : ''}
 ${a.html}

@@ -1,14 +1,15 @@
 // Tekst van de beginnerspagina. Pas NAGEKEKEN aan als je de bronnen opnieuw naleest.
 export const NAGEKEKEN = '30 december 2026';
-export const BEGINNEN = `<p class="intro-art">Nog nooit geschoten? Je mag het één keer per jaar proberen zonder licentie. Heb je de smaak te pakken, dan sluit je aan bij een club.</p>
+export const BEGINNEN = `<p class="intro-art">Nog nooit aan kleiduifschieten of kleiduivenschieten gedaan? Je mag het één keer per jaar proberen zonder licentie. Heb je de smaak te pakken, dan sluit je aan bij een club.</p>
 <h2>1. Probeer het een keer</h2>
-<p>Ben je 18 of ouder, dan mag je hoogstens één keer per kalenderjaar schieten zonder eigen licentie of vergunning. Dat kan op een erkende schietstand, en ook op een weideschieting als die daar plaats voor voorziet.</p>
+<p>Ben je 18 of ouder, dan mag je hoogstens één keer per kalenderjaar schieten zonder eigen licentie of vergunning. Dat kan op een erkende schietstand, en ook op een <a href="/schietingen/wat-is-een-weideschieting.html">weideschieting</a> als die daar plaats voor voorziet.</p>
 <ul><li>De uitbater maakt een <strong>dagkaart</strong> voor je op. Neem je identiteitskaart mee.</li><li>Je schiet altijd onder begeleiding.</li><li>Die ene keer telt voor alle standen en schietingen samen, niet per stand.</li></ul>
 <p>Niet elke stand of schieting ontvangt beginners. Bel of mail vooraf. <a href="/standen/">Bekijk de standen</a> of <a href="/schietingen/">zoek een schieting</a>.</p>
 <h2>2. Kies een club</h2>
 <p>Wil je vaker schieten, dan heb je een sportschutterslicentie nodig. Daarvoor moet je lid zijn van een club die bij een schietsportfederatie hoort, zoals Fros, Vlas of VSK. Ga eerst eens kijken en vraag:</p>
 <ul><li>Waar en wanneer schiet de club? Niet elke club heeft een eigen stand.</li><li>Wat kosten het lidgeld, een reeks kleiduiven en de munitie?</li><li>Kan ik een geweer lenen om te leren?</li><li>Wie begeleidt mij?</li></ul>
 <p><a href="/clubs/">Bekijk de clubs</a></p>
+<p>Benieuwd naar het verschil tussen trap, skeet en compak? <a href="/schietingen/disciplines.html">Lees meer over de disciplines</a></p>
 <h2>3. Vraag een voorlopige licentie aan</h2>
 <p>Dit kan vanaf 16 jaar. Ben je minderjarig, dan moeten je ouders schriftelijk toestemmen. Je vraagt ze aan bij de federatie van je club, meestal via de club zelf. Elke federatie heeft haar eigen formulieren, maar je hebt altijd dit nodig:</p>
 <ul><li>een kopie van je identiteitskaart</li><li>een medisch attest van hoogstens drie maanden oud</li><li>een uittreksel uit het strafregister voor wapens (596.1-5A), ook hoogstens drie maanden oud</li></ul>

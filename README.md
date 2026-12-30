@@ -74,6 +74,10 @@ Zet de *Website ID* van Umami in `data/statistiek.json`. Leeg betekent: er wordt
 
 De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je het logo als SVG en PNG, een omslag voor Facebook, het deelbeeld en prompts voor sfeerbeelden.
 
+## Uitlegpagina's
+
+De teksten staan in `scripts/beginnen.mjs`, `scripts/buitenland.mjs`, `scripts/weideschieting.mjs` en `scripts/disciplines.mjs`. Lees ze elk jaar na en pas dan `NAGEKEKEN` aan.
+
 ## Wat gaat vanzelf
 
 | Gegeven | Bron |

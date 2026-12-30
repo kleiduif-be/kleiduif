@@ -38,6 +38,9 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:2.6mm 6mm;font-size:13
 .qr{position:absolute;right:14mm;top:160mm;width:56mm}.qr svg{display:block;width:56mm;height:56mm}
 .qr b{display:block;font-size:16pt;font-weight:600;margin-top:5mm;line-height:1.15}.qr p{font-size:11.5pt;line-height:1.35;color:#465a51;margin-top:1.5mm}
 .voet{position:absolute;left:14mm;right:14mm;bottom:10mm;padding-top:4mm;border-top:.35mm solid #cfd8d3;display:flex;align-items:center;gap:4mm;font-size:12pt;color:#465a51}.voet img{width:12mm}.voet b{color:#0D2A22;font-weight:600}.voet div{flex:1}.voet small{display:block;font-size:9pt;margin-top:.8mm}.vu{flex:0 0 88mm!important;font-size:9pt;line-height:1.3}.vu i{display:block;height:7.5mm;border-bottom:.3mm solid #0D2A22;margin-bottom:1mm}.scherm .vu{display:none}
+/* Liggend beeld voor wie de schieting deelt op Facebook of WhatsApp */
+.deel body{width:1200px;height:630px;background:#0D2A22}.deel .top{left:auto;right:0;width:880px;height:630px;object-position:100% 100%}.deel :is(dl,.qr,.voet){display:none}
+.deel .naam{left:70px;top:54px;width:1060px;height:76px;font-size:36px!important}.deel h1{left:66px;top:140px;width:auto;font-size:112px!important}.deel .links{left:70px;top:350px;width:600px;height:auto}.deel .datum{color:#fff;font-size:50px!important;white-space:normal}.deel .plek{color:#ffb088;font-size:32px!important;margin-top:14px}
 </style><img class="top" src="data:image/jpeg;base64,${x.beeld}"><p class="naam"><span>${esc(g.naam)}</span></p><h1>${esc(g.kop)}</h1>
 <div class="links"><p class="datum">${esc(g.datum)}</p><p class="plek">${esc(g.plek)}</p><dl>${g.rijen.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
 <div class="qr">${qrSvg(g.kort, '#0D2A22')}<b>Scan voor de route</b><p>Met alle info en eventuele wijzigingen.</p></div>
@@ -83,8 +86,11 @@ async function teken(c, html) {
     const jpg = Buffer.from((await c.vraag('Page.captureScreenshot', { format: 'jpeg', quality: 86 }, s)).data, 'base64');
     await klas('');
     const pdf = Buffer.from((await c.vraag('Page.printToPDF', { preferCSSPageSize: true, printBackground: true }, s)).data, 'base64');
+    await klas('deel'); await c.vraag('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false }, s);
+    const deel = Buffer.from((await c.vraag('Page.captureScreenshot', { format: 'jpeg', quality: 84 }, s)).data, 'base64');
+    if (deel[0] !== 0xff || deel.length < 10000) throw new Error('het deelbeeld is leeg');
     if (jpg[0] !== 0xff || jpg.length < 20000 || pdf.subarray(0, 4).toString() !== '%PDF') throw new Error('de affiche is leeg');
-    return { jpg, pdf };
+    return { jpg, pdf, deel };
   } finally { await c.vraag('Target.closeTarget', { targetId }).catch(() => {}); }
 }
 
@@ -99,20 +105,20 @@ export async function posters(schietingen) {
     const werk = []; // eerst alles wat nog klopt, zodat een hapering van Chrome dat nooit wist
     for (const e of schietingen) {
       const n = naamVan(e), g = gegevens(e, e.kort), h = createHash('sha256').update(eigen + JSON.stringify(g)).digest('hex').slice(0, 12);
-      if (oud[n] === h && heb.has(n + '.jpg') && heb.has(n + '.pdf')) { nu[n] = h; uit.set(e.pad, `/data/posters/${n}.jpg`); } else werk.push({ e, n, g, h });
+      if (oud[n] === h && ['.jpg', '.pdf', '-deel.jpg'].every(x => heb.has(n + x))) { nu[n] = h; uit.set(e.pad, `/data/posters/${n}.jpg`); } else werk.push({ e, n, g, h });
     }
     for (const { e, n, g, h } of werk.slice(0, 40)) { // de rest volgt bij de volgende update
       x ??= { font: (await readFile(new URL('fonts/geist.woff2', wortel))).toString('base64'), beeld: (await readFile(new URL('merk/affiche-beeld.jpg', wortel))).toString('base64'), logo: (await readFile(new URL('merk/logo-vol.svg', wortel))).toString('base64') };
       c ??= await chrome();
-      const { jpg, pdf } = await teken(c, blad(g, x)); nieuw++;
+      const { jpg, pdf, deel } = await teken(c, blad(g, x)); nieuw++;
       await mkdir(MAP, { recursive: true });
-      await writeFile(new URL(n + '.jpg', MAP), jpg); await writeFile(new URL(n + '.pdf', MAP), pdf);
+      await writeFile(new URL(n + '.jpg', MAP), jpg); await writeFile(new URL(n + '.pdf', MAP), pdf); await writeFile(new URL(n + '-deel.jpg', MAP), deel);
       nu[n] = h; uit.set(e.pad, `/data/posters/${n}.jpg`);
     }
   } catch (fout) { console.log(`::warning::affiches maken: ${fout.message}`); }
   finally { await c?.sluit().catch(() => {}); }
   // Wat niet meer nodig is, gaat weg: schietingen die voorbij zijn, of waarvoor er nu een echte affiche is
-  for (const b of heb) if (b !== 'posters.json' && !nu[b.replace(/\.(jpg|pdf)$/, '')]) await rm(new URL(b, MAP), { force: true });
+  for (const b of heb) if (b !== 'posters.json' && !nu[b.replace(/(-deel)?\.(jpg|pdf)$/, '')]) await rm(new URL(b, MAP), { force: true });
   if (heb.size || nieuw) await writeFile(new URL('posters.json', MAP), JSON.stringify(nu, null, 1) + '\n');
   if (nieuw) console.log(`${nieuw} affiche(s) gemaakt`);
   return uit;
