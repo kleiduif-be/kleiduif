@@ -2,18 +2,6 @@
  "fbtc": [],
  "eigen": [
   {
-   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
-   "titel": "Clayshooting Dirty Pigeons",
-   "start": "2027-09-04",
-   "eind": "2027-09-05",
-   "plaats": "Kamerstraat - Herzele",
-   "type": "Weideschieting",
-   "organisator": "Clayshooting Dirty Pigeons",
-   "uren": "10 tot 18 uur",
-   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
-   "url": "https://www.facebook.com/groups/2376792606193245"
-  },
-  {
    "id": "eigen-onok289a3tlihrbh6sjuql62bogooglecom-2027-09-10",
    "titel": "Weideschieting HOF TER DAELE - Een unieke driedaagse - i.s.m. MD Sport & Event",
    "start": "2027-09-10",
@@ -55,6 +43,18 @@
    "uren": "vrijdag 13 tot 18 uur, zaterdag 13 tot 18 uur, zondag 10 tot 12 uur",
    "discipline": "Trap, Jachtparkoers, Hoogtestand",
    "url": "https://www.facebook.com/profile.php?id=61553635056747"
+  },
+  {
+   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
+   "titel": "Clayshooting Dirty Pigeons",
+   "start": "2027-09-04",
+   "eind": "2027-09-05",
+   "plaats": "Kamerstraat - Herzele",
+   "type": "Weideschieting",
+   "organisator": "Clayshooting Dirty Pigeons",
+   "uren": "10 tot 18 uur",
+   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
+   "url": "https://www.facebook.com/groups/2376792606193245"
   },
   {
    "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
