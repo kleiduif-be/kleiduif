@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:hand-prutsers-2027-02-27@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers Compak Sporting
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -40,7 +40,7 @@ URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-prutsers-2027-05-01@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers English Sporting
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
@@ -55,8 +55,22 @@ DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
 URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 BEGIN:VEVENT
+UID:eigen-o9q3hc0744i0g7db7insu7i000googlecom-2027-06-25@kleiduif.be
+DTSTAMP:20261230T140335Z
+SUMMARY:Kleiduifschieting\, zomerbar DE VOART te Lo-Reninge
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270628
+LOCATION:Lobrug 1\, 8647 Lo-Reninge
+DESCRIPTION:Weideschieting\nOrganisator: MD Sport & Event\nUren: vrijdag 
+ 13 tot 18 uur\, zaterdag 13 tot 18 uur\, zondag 10 tot 12 uur\nTel: 0485
+ /161320\nInfo: https://www.facebook.com/profile.php?id=61553635056747\nD
+ e organisator is verantwoordelijk voor deze gegevens. Vraag ze na voor j
+ e vertrekt.
+URL:https://www.facebook.com/profile.php?id=61553635056747
+END:VEVENT
+BEGIN:VEVENT
 UID:eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270705
@@ -71,7 +85,7 @@ URL:https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/s
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-prutsers-2027-07-31@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers Compak en English Sporting
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270801
@@ -87,7 +101,7 @@ URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 BEGIN:VEVENT
 UID:eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:Clayshooting Dirty Pigeons
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270906
@@ -100,7 +114,7 @@ URL:https://www.facebook.com/groups/2376792606193245
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-prutsers-2027-09-25@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers English Sporting
 DTSTART;VALUE=DATE:20270925
 DTEND;VALUE=DATE:20270926
@@ -116,7 +130,7 @@ URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-prutsers-2027-11-06@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers Compak en English Sporting
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
@@ -132,7 +146,7 @@ URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 BEGIN:VEVENT
 UID:hand-prutsers-2027-12-04@kleiduif.be
-DTSTAMP:20261230T104114Z
+DTSTAMP:20261230T140335Z
 SUMMARY:De Prutsers Compak Sporting
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
