@@ -23,8 +23,40 @@ TZNAME:CET
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:hand-prutsers-2027-02-27@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers Compak Sporting
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+LOCATION:International Shooting Center Bauffe\, Rue Delmotte 140\, 7870 B
+ auffe
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nDeelnemen kost 80 euro\, ter plaatse te betalen. Sc
+ hrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen
+  vooraf ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@gm
+ ail.com\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is 
+ verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
+END:VEVENT
+BEGIN:VEVENT
+UID:hand-prutsers-2027-05-01@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers English Sporting
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+LOCATION:Chérimont\, Rue Chérimont 372\, 5300 Andenne
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nOnder voorbehoud: het is nog afwachten of Chérimon
+ t dan open is. Deelnemen kost 130 euro\, ter plaatse te betalen. Schrijf
+  vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen voor
+ af ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@gmail.c
+ om\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is veran
+ twoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
+END:VEVENT
+BEGIN:VEVENT
 UID:eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02@kleiduif.be
-DTSTAMP:20261229T235207Z
+DTSTAMP:20261230T083031Z
 SUMMARY:Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting
 DTSTART;VALUE=DATE:20270702
 DTEND;VALUE=DATE:20270705
@@ -38,8 +70,24 @@ URL:https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/s
  how/20858
 END:VEVENT
 BEGIN:VEVENT
+UID:hand-prutsers-2027-07-31@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers Compak en English Sporting
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+LOCATION:Clays Shooting\, Le Dievre\, 62860 Sains-lès-Marquion\, Frankri
+ jk
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nDeelnemen kost 150 euro\, ter plaatse te betalen. S
+ chrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dage
+ n vooraf ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@g
+ mail.com\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is
+  verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
+END:VEVENT
+BEGIN:VEVENT
 UID:eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04@kleiduif.be
-DTSTAMP:20261229T235207Z
+DTSTAMP:20261230T083031Z
 SUMMARY:Clayshooting Dirty Pigeons
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270906
@@ -49,5 +97,53 @@ DESCRIPTION:Weideschieting\nOrganisator: Clayshooting Dirty Pigeons\nUren
  nDe organisator is verantwoordelijk voor deze gegevens. Vraag ze na voor
   je vertrekt.
 URL:https://www.facebook.com/groups/2376792606193245
+END:VEVENT
+BEGIN:VEVENT
+UID:hand-prutsers-2027-09-25@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers English Sporting
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+LOCATION:Clays Shooting\, Le Dievre\, 62860 Sains-lès-Marquion\, Frankri
+ jk
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nDeelnemen kost 130 euro\, ter plaatse te betalen. S
+ chrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dage
+ n vooraf ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@g
+ mail.com\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is
+  verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
+END:VEVENT
+BEGIN:VEVENT
+UID:hand-prutsers-2027-11-06@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers Compak en English Sporting
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+LOCATION:International Shooting Center Bauffe\, Rue Delmotte 140\, 7870 B
+ auffe
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nDeelnemen kost 80 euro\, ter plaatse te betalen. Sc
+ hrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen
+  vooraf ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@gm
+ ail.com\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is 
+ verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
+END:VEVENT
+BEGIN:VEVENT
+UID:hand-prutsers-2027-12-04@kleiduif.be
+DTSTAMP:20261230T083031Z
+SUMMARY:De Prutsers Compak Sporting
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+LOCATION:International Shooting Center Bauffe\, Rue Delmotte 140\, 7870 B
+ auffe
+DESCRIPTION:Wedstrijd\nOrganisator: De Prutsers\nUren: Meestal vanaf 9.30
+  uur\, soms vroeger\nDeelnemen kost 80 euro\, ter plaatse te betalen. Sc
+ hrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen
+  vooraf ook het uurschema.\nTel: 0473 43 31 73\nMail: deprutsers.clay@gm
+ ail.com\nInfo: https://sportingkleiduif.be/412225388\nDe organisator is 
+ verantwoordelijk voor deze gegevens. Vraag ze na voor je vertrekt.
+URL:https://sportingkleiduif.be/412225388
 END:VEVENT
 END:VCALENDAR

@@ -1,5 +1,48 @@
 [
  {
+  "id": "hand-prutsers-2027-02-27",
+  "titel": "De Prutsers Compak Sporting",
+  "start": "2027-02-27",
+  "plaats": "Bauffe (Lens)",
+  "adres": "International Shooting Center Bauffe, Rue Delmotte 140, 7870 Bauffe",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "Compak Sporting, 100 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Deelnemen kost 80 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "stand": "International Shooting Center Bauffe",
+  "pos": [
+   50.572,
+   3.846
+  ],
+  "pagina": "/schietingen/2027-02-27-de-prutsers-compak-sporting.html",
+  "poster": "data/posters/2027-02-27-de-prutsers-compak-sporting.jpg"
+ },
+ {
+  "id": "hand-prutsers-2027-05-01",
+  "titel": "De Prutsers English Sporting",
+  "start": "2027-05-01",
+  "plaats": "Andenne",
+  "adres": "Chérimont, Rue Chérimont 372, 5300 Andenne",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "English Sporting, 160 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Onder voorbehoud: het is nog afwachten of Chérimont dan open is. Deelnemen kost 130 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "pos": [
+   50.49,
+   5.104
+  ],
+  "pagina": "/schietingen/2027-05-01-de-prutsers-english-sporting.html",
+  "poster": "data/posters/2027-05-01-de-prutsers-english-sporting.jpg"
+ },
+ {
   "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
   "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
   "start": "2027-07-02",
@@ -20,6 +63,27 @@
   "poster": "data/posters/2027-07-02-rotary-sint-jan-in-eremo-krekenland-kleiduifschieting.jpg"
  },
  {
+  "id": "hand-prutsers-2027-07-31",
+  "titel": "De Prutsers Compak en English Sporting",
+  "start": "2027-07-31",
+  "plaats": "Sains-lès-Marquion (Frankrijk)",
+  "adres": "Clays Shooting, Le Dievre, 62860 Sains-lès-Marquion, Frankrijk",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "Compak en English Sporting, 180 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Deelnemen kost 150 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "pos": [
+   50.194,
+   3.071
+  ],
+  "pagina": "/schietingen/2027-07-31-de-prutsers-compak-en-english-sporting.html",
+  "poster": "data/posters/2027-07-31-de-prutsers-compak-en-english-sporting.jpg"
+ },
+ {
   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
   "titel": "Clayshooting Dirty Pigeons",
   "start": "2027-09-04",
@@ -37,5 +101,70 @@
   ],
   "pagina": "/schietingen/2027-09-04-clayshooting-dirty-pigeons.html",
   "poster": "data/posters/2027-09-04-clayshooting-dirty-pigeons.jpg"
+ },
+ {
+  "id": "hand-prutsers-2027-09-25",
+  "titel": "De Prutsers English Sporting",
+  "start": "2027-09-25",
+  "plaats": "Sains-lès-Marquion (Frankrijk)",
+  "adres": "Clays Shooting, Le Dievre, 62860 Sains-lès-Marquion, Frankrijk",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "English Sporting, 160 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Deelnemen kost 130 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "pos": [
+   50.194,
+   3.071
+  ],
+  "pagina": "/schietingen/2027-09-25-de-prutsers-english-sporting.html",
+  "poster": "data/posters/2027-09-25-de-prutsers-english-sporting.jpg"
+ },
+ {
+  "id": "hand-prutsers-2027-11-06",
+  "titel": "De Prutsers Compak en English Sporting",
+  "start": "2027-11-06",
+  "plaats": "Bauffe (Lens)",
+  "adres": "International Shooting Center Bauffe, Rue Delmotte 140, 7870 Bauffe",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "Compak, English Sporting en jachtparcours, 100 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Deelnemen kost 80 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "stand": "International Shooting Center Bauffe",
+  "pos": [
+   50.572,
+   3.846
+  ],
+  "pagina": "/schietingen/2027-11-06-de-prutsers-compak-en-english-sporting.html",
+  "poster": "data/posters/2027-11-06-de-prutsers-compak-en-english-sporting.jpg"
+ },
+ {
+  "id": "hand-prutsers-2027-12-04",
+  "titel": "De Prutsers Compak Sporting",
+  "start": "2027-12-04",
+  "plaats": "Bauffe (Lens)",
+  "adres": "International Shooting Center Bauffe, Rue Delmotte 140, 7870 Bauffe",
+  "type": "Wedstrijd",
+  "organisator": "De Prutsers",
+  "tel": "0473 43 31 73",
+  "mail": "deprutsers.clay@gmail.com",
+  "discipline": "Compak Sporting, 100 kleiduiven",
+  "uren": "Meestal vanaf 9.30 uur, soms vroeger",
+  "url": "https://sportingkleiduif.be/412225388",
+  "opmerking": "Deelnemen kost 80 euro, ter plaatse te betalen. Schrijf vooraf in op de site van De Prutsers. Daar verschijnt enkele dagen vooraf ook het uurschema.",
+  "stand": "International Shooting Center Bauffe",
+  "pos": [
+   50.572,
+   3.846
+  ],
+  "pagina": "/schietingen/2027-12-04-de-prutsers-compak-sporting.html",
+  "poster": "data/posters/2027-12-04-de-prutsers-compak-sporting.jpg"
  }
 ]
