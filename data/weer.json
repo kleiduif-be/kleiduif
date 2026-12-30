@@ -2,23 +2,23 @@
  "Tir der Kempen": [
   {
    "dag": "2026-12-30",
-   "code": 61,
+   "code": 63,
    "max": 10.2,
    "wind": 30.6,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 61,
-   "max": 7.2,
-   "wind": 33.1,
+   "code": 53,
+   "max": 7.3,
+   "wind": 30.6,
    "neerslag": 91
   },
   {
    "dag": "2027-01-01",
    "code": 71,
-   "max": 4.6,
-   "wind": 25.2,
+   "max": 4.4,
+   "wind": 23.8,
    "neerslag": 92
   },
   {
@@ -53,23 +53,23 @@
  "International Shooting Center Bauffe": [
   {
    "dag": "2026-12-30",
-   "code": 61,
+   "code": 63,
    "max": 9.8,
-   "wind": 33.5,
+   "wind": 31.7,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 7.3,
-   "wind": 32.8,
+   "code": 61,
+   "max": 7.1,
+   "wind": 30.2,
    "neerslag": 75
   },
   {
    "dag": "2027-01-01",
    "code": 73,
-   "max": 5.4,
-   "wind": 32.8,
+   "max": 4.6,
+   "wind": 28.9,
    "neerslag": 98
   },
   {
@@ -104,16 +104,16 @@
  "Ball Trap d'Aiseau": [
   {
    "dag": "2026-12-30",
-   "code": 63,
+   "code": 61,
    "max": 8.8,
    "wind": 28.4,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 6.3,
-   "wind": 28.1,
+   "code": 61,
+   "max": 6.8,
+   "wind": 27,
    "neerslag": 84
   },
   {
@@ -155,16 +155,16 @@
  "Ranger's Club": [
   {
    "dag": "2026-12-30",
-   "code": 63,
+   "code": 61,
    "max": 8.9,
    "wind": 26.6,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 6.5,
-   "wind": 29.2,
+   "code": 55,
+   "max": 6.8,
+   "wind": 28.8,
    "neerslag": 98
   },
   {
@@ -213,9 +213,9 @@
   },
   {
    "dag": "2026-12-31",
-   "code": 53,
-   "max": 6.8,
-   "wind": 24.1,
+   "code": 61,
+   "max": 6.9,
+   "wind": 22.7,
    "neerslag": 99
   },
   {
@@ -264,16 +264,16 @@
   },
   {
    "dag": "2026-12-31",
-   "code": 61,
-   "max": 6.6,
-   "wind": 31.7,
+   "code": 55,
+   "max": 6.7,
+   "wind": 36.4,
    "neerslag": 86
   },
   {
    "dag": "2027-01-01",
    "code": 71,
-   "max": 4.7,
-   "wind": 27.4,
+   "max": 4.6,
+   "wind": 24.2,
    "neerslag": 88
   },
   {
@@ -308,22 +308,22 @@
  "De Wildenberg": [
   {
    "dag": "2026-12-30",
-   "code": 61,
+   "code": 63,
    "max": 10,
    "wind": 28.8,
    "neerslag": 100
   },
   {
    "dag": "2026-12-31",
-   "code": 55,
-   "max": 6.8,
-   "wind": 28.4,
+   "code": 63,
+   "max": 7.2,
+   "wind": 26.3,
    "neerslag": 85
   },
   {
    "dag": "2027-01-01",
    "code": 71,
-   "max": 4.5,
+   "max": 5,
    "wind": 27.5,
    "neerslag": 89
   },
