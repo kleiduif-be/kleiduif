@@ -2,6 +2,18 @@
  "fbtc": [],
  "eigen": [
   {
+   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
+   "titel": "Clayshooting Dirty Pigeons",
+   "start": "2027-09-04",
+   "eind": "2027-09-05",
+   "plaats": "Kamerstraat - Herzele",
+   "type": "Weideschieting",
+   "organisator": "Clayshooting Dirty Pigeons",
+   "uren": "10 tot 18 uur",
+   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
+   "url": "https://www.facebook.com/groups/2376792606193245"
+  },
+  {
    "id": "eigen-onok289a3tlihrbh6sjuql62bogooglecom-2027-09-10",
    "titel": "Weideschieting HOF TER DAELE - Een unieke driedaagse - i.s.m. MD Sport & Event",
    "start": "2027-09-10",
@@ -14,20 +26,6 @@
    "uren": "vrijdag 13.30 tot 18 uur, zaterdag 13.30 tot 18 uur, zondag 10 tot 16 uur",
    "discipline": "Schietstanden: Trap • Rabbit • Hoogtestand",
    "url": "https://www.facebook.com/profile.php?id=61553635056747"
-  },
-  {
-   "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
-   "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
-   "start": "2027-07-02",
-   "eind": "2027-07-04",
-   "plaats": "Oosteeklo",
-   "adres": "Oosthoek - 9968 Oosteeklo",
-   "type": "Weideschieting",
-   "organisator": "Rotary Sint-Jan-in-Eremo Krekenland",
-   "tel": "0473/77.26.17",
-   "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
-   "discipline": "trap-, jacht- en oefenstanden",
-   "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
   },
   {
    "id": "eigen-3mlplnf7fe5lufkiv05kikt5dcgooglecom-2027-07-17",
@@ -45,18 +43,6 @@
    "opmerking": "Naturaprijzen Wedstrijd trap/ jacht parcour. Prijzen in Patronen."
   },
   {
-   "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
-   "titel": "Clayshooting Dirty Pigeons",
-   "start": "2027-09-04",
-   "eind": "2027-09-05",
-   "plaats": "Kamerstraat - Herzele",
-   "type": "Weideschieting",
-   "organisator": "Clayshooting Dirty Pigeons",
-   "uren": "10 tot 18 uur",
-   "discipline": "Initiatie, oefenstand, trapstand en jachtstand",
-   "url": "https://www.facebook.com/groups/2376792606193245"
-  },
-  {
    "id": "eigen-o9q3hc0744i0g7db7insu7i000googlecom-2027-06-25",
    "titel": "Kleiduifschieting, zomerbar DE VOART te Lo-Reninge",
    "start": "2027-06-25",
@@ -69,6 +55,20 @@
    "uren": "vrijdag 13 tot 18 uur, zaterdag 13 tot 18 uur, zondag 10 tot 12 uur",
    "discipline": "Trap, Jachtparkoers, Hoogtestand",
    "url": "https://www.facebook.com/profile.php?id=61553635056747"
+  },
+  {
+   "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
+   "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
+   "start": "2027-07-02",
+   "eind": "2027-07-04",
+   "plaats": "Oosteeklo",
+   "adres": "Oosthoek - 9968 Oosteeklo",
+   "type": "Weideschieting",
+   "organisator": "Rotary Sint-Jan-in-Eremo Krekenland",
+   "tel": "0473/77.26.17",
+   "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
+   "discipline": "trap-, jacht- en oefenstanden",
+   "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
   }
  ]
 }
