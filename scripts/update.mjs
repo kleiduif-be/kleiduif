@@ -1,6 +1,7 @@
 // Haalt drie keer per dag de gegevens op. Valt een bron uit, dan blijft de vorige versie staan.
 // Gebruik: node scripts/update.mjs
 import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
+import { netjes } from './netjes.mjs';
 import * as L from './lib.mjs';
 
 const map = new URL('../data/', import.meta.url);
@@ -53,8 +54,8 @@ if (cfg.googleAgendaIcal) await bron('eigen agenda', async () => {
 });
 await schrijf('agenda-auto.json', auto);
 
-const standen = await lees('standen.json');
-const ruw = L.metPlek(L.metStand(L.samenvoegen([auto.eigen, auto.fbtc.filter(L.isWedstrijd), await lees('agenda-handmatig.json', [])], dag), standen), await lees('postcodes.json', []), standen);
+const standen = await lees('standen.json'), postcodes = await lees('postcodes.json', []);
+const ruw = L.metPlek(L.metStand(L.samenvoegen([netjes(auto.eigen, postcodes), auto.fbtc.filter(L.isWedstrijd), await lees('agenda-handmatig.json', [])], dag), standen), postcodes, standen);
 // Archief: voorbije schietingen uit de eigen agenda, en de rest uit de vorige kalender
 const archief = await lees('archief.json', []), voorbij = auto.eigen.filter(e => (e.eind ?? e.start) < dag), vorige = (await lees('agenda.json', [])).filter(e => !e.id?.startsWith('eigen-'));
 const inMap = async p => (await readdir(new URL('../' + p, import.meta.url)).catch(() => [])).map(b => p + b);

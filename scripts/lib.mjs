@@ -132,7 +132,12 @@ export const metPlek = (events, codes, standen) => events.map(e => {
   const m = [...adres.matchAll(/\b(\d{4})\b(?! ?[A-Z]{2}\b) +(\p{L}[^,\d(]*)/gu)].at(-1), l = m ? codes.filter(c => c[0] === m[1]) : [];
   const vlak = t => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
   if (!l.length) { // geen postcode: zoek het laatste deel van het adres als gemeente, enkel als die naam maar één keer voorkomt
-    const deel = adres.split(/,|\s[-–]\s/).map(vlak).filter(t => t && t !== 'belgie' && t !== 'belgium').at(-1), g = /\d{4}/.test(adres) ? [] : codes.filter(c => vlak(c[1]) === deel);
+    const deel = adres.split(/,|\s[-–]\s/).map(vlak).filter(t => t && t !== 'belgie' && t !== 'belgium').at(-1);
+    const zoek = t => /\d{4}/.test(adres) ? [] : codes.filter(c => vlak(c[1]) === t);
+    let g = zoek(deel);
+    // "Antwerpse Heirweg Beernem": de gemeente staat achteraan zonder komma. "Steenweg op Gent" is een straat en telt niet.
+    const w = adres.replace(/[\s,]+(belgi[eë]|belgium)\s*$/i, '').split(',').at(-1).trim().split(/\s+/);
+    for (let i = 1; !g.length && i < w.length; i++) if (!/^(op|naar|van|tot|bij)$/i.test(w[i - 1])) g = zoek(vlak(w.slice(i).join('')));
     return g.length === 1 ? { ...e, plaats: g[0][1], pos: [g[0][2], g[0][3]] } : e;
   }
   const juist = l.filter(c => vlak(c[1]) === vlak(m[2])), n = juist.length ? juist : l;

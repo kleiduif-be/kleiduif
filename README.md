@@ -78,6 +78,10 @@ De kleuren en lettertypes staan bovenaan in `css/site.css`. In `merk/` vind je h
 
 De teksten staan in `scripts/beginnen.mjs`, `scripts/buitenland.mjs`, `scripts/weideschieting.mjs` en `scripts/disciplines.mjs`. Lees ze elk jaar na en pas dan `NAGEKEKEN` aan.
 
+## Schrijfwijze
+
+`scripts/netjes.mjs` maakt de gegevens uit de Google-agenda netjes: hoofdletters, spaties, telefoonnummers, gemeentenamen en bekende disciplines. De agenda zelf blijft ongewijzigd.
+
 ## Wat gaat vanzelf
 
 | Gegeven | Bron |

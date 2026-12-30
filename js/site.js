@@ -193,6 +193,7 @@ const form = $('formulier'), meld = (t, fout) => { $('f-melding').textContent = 
 // Toont de fout ook bij het veld zelf, zodat je ze op een telefoon meteen ziet
 const wijs = (veld, t) => { form.querySelector('.veldfout')?.remove(); const p = document.createElement('p'); p.className = 'veldfout'; p.id = 'veldfout'; p.textContent = t; veld.closest('.veld').append(p); veld.setAttribute('aria-describedby', 'veldfout'); veld.focus(); };
 form.addEventListener('input', e => { if (e.target.closest('.veld')?.querySelector('.veldfout') && e.target.checkValidity()) form.querySelector('.veldfout').remove(); });
+let postcodeGevraagd = false, urenGevraagd = false; // we vragen er een keer naar, daarna kan je toch versturen
 $('f-start').min = nu;
 const leeg = () => { for (const x of form.querySelectorAll('.dagveld input')) x.parentNode.classList.toggle('nogleeg', !x.value && !x.validity.badInput); };
 form.addEventListener('input', leeg); form.addEventListener('change', leeg); form.addEventListener('reset', () => setTimeout(leeg)); leeg();
@@ -269,6 +270,15 @@ form.addEventListener('submit', async ev => {
   if (g.fax) return;
   const uur = x => parseFloat(x.value.replace('.3', '.5')), scheef = rijen().find(x => uur(x.querySelector('.uurtot')) <= uur(x.querySelector('.uurvan')));
   if (scheef) { wijs(scheef.querySelector('.uurtot'), 'Het einduur moet na het beginuur liggen.'); return meld('Nog niet verstuurd. Kijk de uren na.', true); }
+  if (!/\b\d{4,5}\b/.test(g.adres) && !postcodeGevraagd) {
+    postcodeGevraagd = true; wijs($('f-adres'), 'Voeg nog de postcode en de gemeente toe, dan vinden schutters je schieting ook op afstand. Ken je ze niet? Verstuur dan gewoon opnieuw.');
+    return meld('Nog niet verstuurd. Kijk het adres na.', true);
+  }
+  const kort = !urenGevraagd && rijen().find(x => uur(x.querySelector('.uurtot')) - uur(x.querySelector('.uurvan')) <= 2);
+  if (kort) {
+    urenGevraagd = true; wijs(kort.querySelector('.uurtot'), 'Klopt dit einduur? Het terrein is dan hoogstens twee uur open. Is het juist, verstuur dan gewoon opnieuw.');
+    return meld('Nog niet verstuurd. Kijk de uren na.', true);
+  }
   g.uren = urenTekst(g.start); g.eind = rijen().length > 1 ? plus(g.start, rijen().length - 1) : '';
   const knop = form.querySelector('button[type=submit]'); knop.disabled = true; meld('Bezig met versturen…');
   await formulierAdres; await bezig;
@@ -277,7 +287,7 @@ form.addEventListener('submit', async ev => {
     try {
       const r = await (await fetch(formUrl, { method: 'POST', body: JSON.stringify(g) })).json(); // tekst, dus geen preflight
       if (!r.ok) throw 0;
-      dispatchEvent(new Event('schieting-doorgegeven')); form.reset(); wisAffiche(); form.classList.remove('nagekeken'); knop.disabled = false;
+      dispatchEvent(new Event('schieting-doorgegeven')); postcodeGevraagd = urenGevraagd = false; form.reset(); wisAffiche(); form.classList.remove('nagekeken'); knop.disabled = false;
       return meld(g.affiche ? 'Bedankt, je schieting en affiche zijn doorgegeven. Na controle verschijnen ze in de kalender.' : 'Bedankt, je schieting is doorgegeven. Na controle verschijnt ze in de kalender.');
     } catch { /* dan via e-mail */ }
   }
