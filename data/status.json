@@ -1,36 +1,37 @@
 {
  "wet wapenwet": {
-  "ok": true,
+  "ok": false,
   "gelukt": "2026-12-30T14:03:35.546Z",
-  "info": "2026-03-26"
+  "info": "2026-03-26",
+  "fout": "fetch failed"
  },
  "wet decreet": {
   "ok": true,
-  "gelukt": "2026-12-30T14:03:35.546Z",
+  "gelukt": "2026-12-30T18:23:11.579Z",
   "info": "2016-07-01"
  },
  "wet besluit": {
   "ok": true,
-  "gelukt": "2026-12-30T14:03:35.546Z",
+  "gelukt": "2026-12-30T18:23:11.579Z",
   "info": "2016-10-01"
  },
  "weer": {
   "ok": true,
-  "gelukt": "2026-12-30T14:03:35.546Z"
+  "gelukt": "2026-12-30T18:23:11.579Z"
  },
  "links": {
   "ok": true,
-  "gelukt": "2026-12-30T14:03:35.546Z",
+  "gelukt": "2026-12-30T18:23:11.579Z",
   "info": "alles bereikbaar"
  },
  "eigen agenda": {
   "ok": true,
-  "gelukt": "2026-12-30T14:03:35.546Z",
-  "info": "3 activiteiten"
+  "gelukt": "2026-12-30T18:23:11.579Z",
+  "info": "4 activiteiten"
  },
  "affiches": {
   "ok": true,
-  "gelukt": "2026-12-26T21:25:54.132Z",
+  "gelukt": "2026-12-30T18:23:11.579Z",
   "info": "1 affiches"
  }
 }
