@@ -1,410 +1,410 @@
 {
  "Tir der Kempen": [
   {
-   "dag": "2026-12-31",
-   "code": 53,
-   "max": 7.5,
-   "wind": 29.9,
-   "neerslag": 100
-  },
-  {
    "dag": "2027-01-01",
    "code": 63,
-   "max": 5,
-   "wind": 23.8,
+   "max": 4.9,
+   "wind": 25.6,
    "neerslag": 100
   },
   {
    "dag": "2027-01-02",
    "code": 63,
-   "max": 6.1,
-   "wind": 21.2,
-   "neerslag": 61
+   "max": 5,
+   "wind": 23.8,
+   "neerslag": 76
   },
   {
    "dag": "2027-01-03",
-   "code": 63,
-   "max": 3.7,
-   "wind": 20.1,
-   "neerslag": 49
+   "code": 85,
+   "max": 5.8,
+   "wind": 22.2,
+   "neerslag": 54
   },
   {
    "dag": "2027-01-04",
-   "code": 51,
-   "max": 4.9,
-   "wind": 12.4,
-   "neerslag": 29
+   "code": 86,
+   "max": 5.2,
+   "wind": 18,
+   "neerslag": 53
   },
   {
    "dag": "2027-01-05",
-   "code": 51,
-   "max": 6.4,
-   "wind": 20.5,
-   "neerslag": 43
+   "code": 55,
+   "max": 6.2,
+   "wind": 18.7,
+   "neerslag": 31
   },
   {
    "dag": "2027-01-06",
-   "code": 51,
-   "max": 8.5,
-   "wind": 18,
-   "neerslag": 49
+   "code": 80,
+   "max": 11,
+   "wind": 24.8,
+   "neerslag": 51
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 3,
+   "max": 7.6,
+   "wind": 20.8,
+   "neerslag": 40
   }
  ],
  "International Shooting Center Bauffe": [
   {
-   "dag": "2026-12-31",
-   "code": 61,
-   "max": 7.3,
-   "wind": 31.7,
-   "neerslag": 100
-  },
-  {
    "dag": "2027-01-01",
    "code": 63,
-   "max": 6.3,
-   "wind": 34.2,
+   "max": 6.9,
+   "wind": 36.7,
    "neerslag": 100
   },
   {
    "dag": "2027-01-02",
-   "code": 53,
-   "max": 5.7,
-   "wind": 22.7,
-   "neerslag": 37
+   "code": 61,
+   "max": 4.4,
+   "wind": 25.9,
+   "neerslag": 43
   },
   {
    "dag": "2027-01-03",
    "code": 85,
-   "max": 4.3,
-   "wind": 17.8,
-   "neerslag": 33
+   "max": 5.3,
+   "wind": 23,
+   "neerslag": 65
   },
   {
    "dag": "2027-01-04",
-   "code": 71,
-   "max": 5,
-   "wind": 11.2,
-   "neerslag": 28
+   "code": 85,
+   "max": 3.9,
+   "wind": 15,
+   "neerslag": 59
   },
   {
    "dag": "2027-01-05",
-   "code": 51,
-   "max": 8.4,
-   "wind": 25.6,
-   "neerslag": 53
+   "code": 80,
+   "max": 8.1,
+   "wind": 23.9,
+   "neerslag": 37
   },
   {
    "dag": "2027-01-06",
    "code": 80,
-   "max": 8.9,
-   "wind": 21.4,
-   "neerslag": 40
+   "max": 11.3,
+   "wind": 26.4,
+   "neerslag": 61
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 3,
+   "max": 7.9,
+   "wind": 21.7,
+   "neerslag": 43
   }
  ],
  "Ball Trap d'Aiseau": [
   {
-   "dag": "2026-12-31",
-   "code": 55,
-   "max": 7,
-   "wind": 27.7,
+   "dag": "2027-01-01",
+   "code": 63,
+   "max": 5.8,
+   "wind": 33.8,
    "neerslag": 100
   },
   {
+   "dag": "2027-01-02",
+   "code": 53,
+   "max": 3,
+   "wind": 24.8,
+   "neerslag": 72
+  },
+  {
+   "dag": "2027-01-03",
+   "code": 85,
+   "max": 4.6,
+   "wind": 22.4,
+   "neerslag": 47
+  },
+  {
+   "dag": "2027-01-04",
+   "code": 85,
+   "max": 3.2,
+   "wind": 18.1,
+   "neerslag": 57
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 55,
+   "max": 6.3,
+   "wind": 24,
+   "neerslag": 32
+  },
+  {
+   "dag": "2027-01-06",
+   "code": 80,
+   "max": 10.3,
+   "wind": 26.8,
+   "neerslag": 61
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 51,
+   "max": 7.1,
+   "wind": 23.8,
+   "neerslag": 47
+  }
+ ],
+ "Ranger's Club": [
+  {
    "dag": "2027-01-01",
    "code": 63,
-   "max": 5.6,
-   "wind": 35.6,
+   "max": 5.7,
+   "wind": 33.8,
    "neerslag": 100
   },
   {
    "dag": "2027-01-02",
    "code": 61,
-   "max": 4.1,
-   "wind": 24.1,
-   "neerslag": 65
+   "max": 3.2,
+   "wind": 22.7,
+   "neerslag": 85
   },
   {
    "dag": "2027-01-03",
    "code": 85,
-   "max": 3.4,
-   "wind": 18.6,
-   "neerslag": 39
+   "max": 4.8,
+   "wind": 24.1,
+   "neerslag": 45
   },
   {
    "dag": "2027-01-04",
-   "code": 73,
-   "max": 4,
-   "wind": 15.5,
-   "neerslag": 25
+   "code": 86,
+   "max": 3.6,
+   "wind": 21.1,
+   "neerslag": 53
   },
   {
    "dag": "2027-01-05",
-   "code": 71,
-   "max": 5.9,
-   "wind": 25.3,
-   "neerslag": 57
+   "code": 53,
+   "max": 5.5,
+   "wind": 25.9,
+   "neerslag": 31
   },
   {
    "dag": "2027-01-06",
-   "code": 80,
-   "max": 7.8,
-   "wind": 22.9,
-   "neerslag": 41
-  }
- ],
- "Ranger's Club": [
-  {
-   "dag": "2026-12-31",
-   "code": 53,
-   "max": 6.9,
-   "wind": 29.2,
-   "neerslag": 100
+   "code": 55,
+   "max": 10.5,
+   "wind": 27.9,
+   "neerslag": 56
   },
   {
+   "dag": "2027-01-07",
+   "code": 51,
+   "max": 7.4,
+   "wind": 23.5,
+   "neerslag": 54
+  }
+ ],
+ "Clays Club Bouvignois": [
+  {
    "dag": "2027-01-01",
-   "code": 63,
-   "max": 5.5,
+   "code": 61,
+   "max": 6.3,
    "wind": 31.7,
    "neerslag": 100
   },
   {
    "dag": "2027-01-02",
    "code": 61,
-   "max": 4.3,
-   "wind": 26.6,
-   "neerslag": 82
+   "max": 3.5,
+   "wind": 21.6,
+   "neerslag": 85
   },
   {
    "dag": "2027-01-03",
-   "code": 71,
-   "max": 3.8,
-   "wind": 20.4,
-   "neerslag": 45
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 85,
-   "max": 4.1,
-   "wind": 17.9,
-   "neerslag": 25
-  },
-  {
-   "dag": "2027-01-05",
-   "code": 71,
-   "max": 4.5,
-   "wind": 26.8,
-   "neerslag": 49
-  },
-  {
-   "dag": "2027-01-06",
-   "code": 55,
-   "max": 7.7,
-   "wind": 22.9,
-   "neerslag": 55
-  }
- ],
- "Clays Club Bouvignois": [
-  {
-   "dag": "2026-12-31",
-   "code": 61,
-   "max": 7.3,
-   "wind": 24.5,
-   "neerslag": 100
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 63,
-   "max": 5.8,
-   "wind": 31,
-   "neerslag": 100
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 55,
-   "max": 4.1,
-   "wind": 23.4,
-   "neerslag": 86
-  },
-  {
-   "dag": "2027-01-03",
-   "code": 53,
-   "max": 4.2,
-   "wind": 17.6,
-   "neerslag": 31
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 55,
-   "max": 4.3,
-   "wind": 16.9,
-   "neerslag": 25
-  },
-  {
-   "dag": "2027-01-05",
    "code": 51,
    "max": 4.7,
-   "wind": 23.7,
-   "neerslag": 45
+   "wind": 21.1,
+   "neerslag": 38
+  },
+  {
+   "dag": "2027-01-04",
+   "code": 80,
+   "max": 3.6,
+   "wind": 20.2,
+   "neerslag": 50
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 55,
+   "max": 5.8,
+   "wind": 22.9,
+   "neerslag": 41
   },
   {
    "dag": "2027-01-06",
-   "code": 55,
-   "max": 8.4,
-   "wind": 18.4,
-   "neerslag": 51
+   "code": 80,
+   "max": 10.7,
+   "wind": 24.6,
+   "neerslag": 63
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 51,
+   "max": 7.4,
+   "wind": 21.5,
+   "neerslag": 60
   }
  ],
  "SV De Schutterij": [
   {
-   "dag": "2026-12-31",
-   "code": 63,
-   "max": 7.2,
-   "wind": 30.2,
-   "neerslag": 100
-  },
-  {
    "dag": "2027-01-01",
-   "code": 63,
-   "max": 5.4,
-   "wind": 26.3,
+   "code": 71,
+   "max": 5,
+   "wind": 28.8,
    "neerslag": 100
   },
   {
    "dag": "2027-01-02",
-   "code": 61,
-   "max": 6,
-   "wind": 23.8,
-   "neerslag": 79
+   "code": 51,
+   "max": 5.9,
+   "wind": 20.9,
+   "neerslag": 88
   },
   {
    "dag": "2027-01-03",
-   "code": 86,
-   "max": 4.7,
-   "wind": 33.8,
-   "neerslag": 82
+   "code": 85,
+   "max": 5.6,
+   "wind": 24,
+   "neerslag": 86
   },
   {
    "dag": "2027-01-04",
-   "code": 86,
-   "max": 4.2,
-   "wind": 9.9,
-   "neerslag": 34
+   "code": 73,
+   "max": 6.4,
+   "wind": 14.4,
+   "neerslag": 69
   },
   {
    "dag": "2027-01-05",
-   "code": 51,
-   "max": 7.4,
-   "wind": 25.1,
-   "neerslag": 48
+   "code": 80,
+   "max": 7.9,
+   "wind": 21.6,
+   "neerslag": 31
   },
   {
    "dag": "2027-01-06",
+   "code": 80,
+   "max": 11.2,
+   "wind": 26.9,
+   "neerslag": 51
+  },
+  {
+   "dag": "2027-01-07",
    "code": 51,
-   "max": 9,
-   "wind": 19.9,
+   "max": 7.5,
+   "wind": 24.7,
    "neerslag": 45
   }
  ],
  "De Wildenberg": [
   {
-   "dag": "2026-12-31",
+   "dag": "2027-01-01",
+   "code": 63,
+   "max": 4.8,
+   "wind": 23,
+   "neerslag": 100
+  },
+  {
+   "dag": "2027-01-02",
    "code": 61,
-   "max": 7.4,
-   "wind": 25.6,
-   "neerslag": 98
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 63,
-   "max": 5,
-   "wind": 22.7,
-   "neerslag": 100
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 51,
-   "max": 5.2,
-   "wind": 20.2,
-   "neerslag": 58
-  },
-  {
-   "dag": "2027-01-03",
-   "code": 51,
    "max": 4,
-   "wind": 18.4,
-   "neerslag": 28
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 51,
-   "max": 3.8,
-   "wind": 13.5,
-   "neerslag": 20
-  },
-  {
-   "dag": "2027-01-05",
-   "code": 51,
-   "max": 5.4,
-   "wind": 23.2,
-   "neerslag": 39
-  },
-  {
-   "dag": "2027-01-06",
-   "code": 51,
-   "max": 8.3,
-   "wind": 22.2,
-   "neerslag": 49
-  }
- ],
- "Clays Shooting": [
-  {
-   "dag": "2026-12-31",
-   "code": 63,
-   "max": 7.4,
-   "wind": 36.4,
-   "neerslag": 100
-  },
-  {
-   "dag": "2027-01-01",
-   "code": 63,
-   "max": 6.9,
-   "wind": 42.1,
-   "neerslag": 100
-  },
-  {
-   "dag": "2027-01-02",
-   "code": 3,
-   "max": 5.9,
-   "wind": 20.5,
-   "neerslag": 21
+   "wind": 19.8,
+   "neerslag": 80
   },
   {
    "dag": "2027-01-03",
-   "code": 86,
-   "max": 5.3,
-   "wind": 22,
-   "neerslag": 38
-  },
-  {
-   "dag": "2027-01-04",
-   "code": 3,
-   "max": 5.3,
-   "wind": 14.1,
+   "code": 85,
+   "max": 5.6,
+   "wind": 20.6,
    "neerslag": 39
   },
   {
+   "dag": "2027-01-04",
+   "code": 85,
+   "max": 4.9,
+   "wind": 19.8,
+   "neerslag": 45
+  },
+  {
    "dag": "2027-01-05",
-   "code": 73,
-   "max": 9.4,
-   "wind": 28.2,
-   "neerslag": 51
+   "code": 53,
+   "max": 5,
+   "wind": 18.8,
+   "neerslag": 29
   },
   {
    "dag": "2027-01-06",
    "code": 55,
-   "max": 9.7,
-   "wind": 23.4,
-   "neerslag": 39
+   "max": 10.7,
+   "wind": 26.7,
+   "neerslag": 53
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 51,
+   "max": 7.3,
+   "wind": 22.5,
+   "neerslag": 41
+  }
+ ],
+ "Clays Shooting": [
+  {
+   "dag": "2027-01-01",
+   "code": 63,
+   "max": 7.6,
+   "wind": 48.2,
+   "neerslag": 100
+  },
+  {
+   "dag": "2027-01-02",
+   "code": 3,
+   "max": 4.4,
+   "wind": 20.2,
+   "neerslag": 24
+  },
+  {
+   "dag": "2027-01-03",
+   "code": 85,
+   "max": 4.9,
+   "wind": 23.5,
+   "neerslag": 63
+  },
+  {
+   "dag": "2027-01-04",
+   "code": 51,
+   "max": 3.4,
+   "wind": 14.7,
+   "neerslag": 60
+  },
+  {
+   "dag": "2027-01-05",
+   "code": 53,
+   "max": 10.3,
+   "wind": 26.4,
+   "neerslag": 36
+  },
+  {
+   "dag": "2027-01-06",
+   "code": 53,
+   "max": 11.4,
+   "wind": 27.4,
+   "neerslag": 56
+  },
+  {
+   "dag": "2027-01-07",
+   "code": 51,
+   "max": 8.2,
+   "wind": 19.9,
+   "neerslag": 47
   }
  ]
 }
