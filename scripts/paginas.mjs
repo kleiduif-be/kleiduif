@@ -37,7 +37,7 @@ const blad = ({ pad, titel, tekst, h1, terug, inhoud, ld, beeld }) => metVersie(
 <body><header class="top"><a class="merk" href="/"><img src="/merk/logo.svg" alt="" width="52" height="52">Kleiduif.be</a><a href="${terug[0]}">${terug[1]}</a></header>
 <main class="band"><article class="artikel"><h1>${esc(h1)}</h1>
 ${inhoud}
-</article></main>${VOET}<script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script><script type="module" src="/js/app.js"></script></body></html>
+</article></main>${VOET}<script type="module" src="/js/meting.js"></script><script type="module" src="/js/deel.js"></script><script type="module" src="/js/app.js"></script><script type="module" src="/js/scores.js"></script></body></html>
 `);
 const stuur = naar => `<!DOCTYPE html><html lang="nl-BE"><head><meta charset="utf-8"><title>Kleiduif.be</title><meta http-equiv="refresh" content="0; url=${naar}"><link rel="canonical" href="${SITE}${naar.replace(/[#?].*/, '')}"></head><body><p><a href="${naar}">Ga verder naar Kleiduif.be</a></p></body></html>\n`;
 
@@ -49,6 +49,7 @@ const OUD = {
 };
 for (const o of ['282-kleiduiftreffen-tielen-3', '289-weideschieting-tielt', '291-weideschieting-passendale-2', '292-kleiduifschieting-clions-club-tielt', '295-kleiduifschieting-zomerbar-de-voart-in-lo-lo-reninge-5', '299-h-s-v-kleiduifweekend-3', '308-kleiduifschieting-kleiveld', '301-kleiduif-treffen-kasperlee', '73-weideschieting-bellem', '75-weideschieting-sleidinge', '83-weideschieting-zarlardinge', '89-kleiduifschieting-stalhille-2019', '149-kleiduifschieten', '193-weideschieting-zomergem', '195-weideschieting-stalhille-jabbeke', '244-kleiduifschieting-passendale']) OUD['evenementen/overzicht/' + o] = OUD['component/icagenda/' + o] = '/schietingen/';
 OUD['accommodaties/buitenland/11-info/17-procedure-vuurwapen-jagers'] = '/#wetgeving';
+OUD['22-de-prutsers-ontstaan-door-vrienden-met-als-doel-wedstrijden-organiseren'] = '/schietingen/';
 
 export async function paginas() {
   const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Brussels' }).format(new Date());

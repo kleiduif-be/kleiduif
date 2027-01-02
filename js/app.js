@@ -8,6 +8,7 @@ const meld = n => dispatchEvent(new CustomEvent('app-gebruikt', { detail: n }));
 let bezig = false; // iets aan het invullen? Dan nooit herladen of wegspringen.
 document.addEventListener('input', e => { if (e.target.closest('form')) bezig = true; });
 addEventListener('schieting-doorgegeven', () => { bezig = false; });
+addEventListener('scores-bezig', e => { bezig = e.detail; }); // een reeks aan het invullen
 
 if (ios) { // op een iPhone hoort de Apple-agenda eerst
   const [g, a] = document.querySelectorAll('#abonneer a.knop');
