@@ -16,35 +16,6 @@
    "url": "https://www.facebook.com/profile.php?id=61553635056747"
   },
   {
-   "id": "eigen-onok289a3tlihrbh6sjuql62bogooglecom-2027-09-10",
-   "titel": "Weideschieting HOF TER DAELE - Een unieke driedaagse - i.s.m. MD Sport & Event",
-   "start": "2027-09-10",
-   "eind": "2027-09-12",
-   "plaats": "Veurne",
-   "adres": "boonakkerstraat 5, 8630 Veurne",
-   "type": "Weideschieting",
-   "organisator": "MD Sport & Event",
-   "tel": "0485/161320",
-   "uren": "vrijdag 13.30 tot 18 uur, zaterdag 13.30 tot 18 uur, zondag 10 tot 16 uur",
-   "discipline": "Schietstanden: Trap • Rabbit • Hoogtestand",
-   "url": "https://www.facebook.com/profile.php?id=61553635056747"
-  },
-  {
-   "id": "eigen-qbcinnhnl2ive950hlmmsq61fsgooglecom-2027-08-21",
-   "titel": "Weideschieting Clayhunters Meldert vzw",
-   "start": "2027-08-21",
-   "eind": "2027-08-22",
-   "plaats": "Meldert (Hoegaarden)",
-   "adres": "Waversesteenweg, 3320 Meldert (Hoegaarden)",
-   "type": "Weideschieting",
-   "organisator": "Clayhunters Meldert vzw",
-   "tel": "0476/925440, 0475/384760",
-   "uren": "10 tot 18 uur",
-   "discipline": "Jachtparcours JPC, funtrap, initiatie",
-   "url": "https://fb.me/e/jlZ4kVMGe",
-   "opmerking": "Weideschieting voor goed doel Wedstrijd met prijzentafel ter waarde van +/- 3.500 EUR"
-  },
-  {
    "id": "eigen-lt4egassc8k0g63n3tq76tssk8googlecom-2027-09-04",
    "titel": "Clayshooting Dirty Pigeons",
    "start": "2027-09-04",
@@ -72,6 +43,21 @@
    "opmerking": "Naturaprijzen Wedstrijd trap/ jacht parcour. Prijzen in Patronen."
   },
   {
+   "id": "eigen-qbcinnhnl2ive950hlmmsq61fsgooglecom-2027-08-21",
+   "titel": "Weideschieting Clayhunters Meldert vzw",
+   "start": "2027-08-21",
+   "eind": "2027-08-22",
+   "plaats": "Meldert (Hoegaarden)",
+   "adres": "Waversesteenweg, 3320 Meldert (Hoegaarden)",
+   "type": "Weideschieting",
+   "organisator": "Clayhunters Meldert vzw",
+   "tel": "0476/925440, 0475/384760",
+   "uren": "10 tot 18 uur",
+   "discipline": "Jachtparcours JPC, funtrap, initiatie",
+   "url": "https://fb.me/e/jlZ4kVMGe",
+   "opmerking": "Weideschieting voor goed doel Wedstrijd met prijzentafel ter waarde van +/- 3.500 EUR"
+  },
+  {
    "id": "eigen-76agd53oavfcj2k80df64ihrpogooglecom-2027-07-02",
    "titel": "Rotary Sint-Jan-in-Eremo Krekenland Kleiduifschieting",
    "start": "2027-07-02",
@@ -84,6 +70,20 @@
    "uren": "vrijdag 14 tot 18 uur, zaterdag 13 tot 18 uur, zondag 9 tot 18 uur",
    "discipline": "trap-, jacht- en oefenstanden",
    "url": "https://sint-jan-in-eremo-krekenland.rotary2130.org/nl/content/news/show/20858"
+  },
+  {
+   "id": "eigen-onok289a3tlihrbh6sjuql62bogooglecom-2027-09-10",
+   "titel": "Weideschieting HOF TER DAELE - Een unieke driedaagse - i.s.m. MD Sport & Event",
+   "start": "2027-09-10",
+   "eind": "2027-09-12",
+   "plaats": "Veurne",
+   "adres": "boonakkerstraat 5, 8630 Veurne",
+   "type": "Weideschieting",
+   "organisator": "MD Sport & Event",
+   "tel": "0485/161320",
+   "uren": "vrijdag 13.30 tot 18 uur, zaterdag 13.30 tot 18 uur, zondag 10 tot 16 uur",
+   "discipline": "Schietstanden: Trap • Rabbit • Hoogtestand",
+   "url": "https://www.facebook.com/profile.php?id=61553635056747"
   }
  ]
 }
